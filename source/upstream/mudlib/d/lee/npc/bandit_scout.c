@@ -1,6 +1,7 @@
 // /d/lee/npc/bandit_scout.c — 野羊山探子（李家村事件「野羊山山賊洗劫李家村」，設計見 docs/LEE_BANDIT_RAID.md）。
 //
-// 躲在上山小路的暗處。聽了李嘯天交代、前來接頭的玩家走進來，他就跳出來盤問、討孝敬：
+// 平時不在上山小路；聽了李嘯天交代的玩家走進來，房間才把他叫出來，跳出來盤問、討孝敬
+// （使用者指示，2026-12-13）。放完煙火、或交錢失敗、或接頭的人走掉，他就離開（銷毀）：
 //   問完銀兩之後，玩家說任何話、或對他做任何表情，他再催一次；交出足夠的銀兩（give bandit N silver）
 //   就放煙火通知山寨。問完 60 秒內沒交錢，就算失敗（由 raid_d 計時）。
 // 說話用 say、神情用 emote，每句間隔 1 tick（2 秒）。
@@ -41,13 +42,16 @@ private string price_text(object who)
 }
 
 private void fireworks();
+void vanish();
 
 // 依序做事：lines 每項是一個指令字串；全部做完後呼叫 after（可為 0）。
 void play(object who, string *lines, int i, string after)
 {
     if( !living(this_object()) ) return;
     if( i >= sizeof(lines) ) {
-        if( stringp(after) && here(who) ) call_other(this_object(), after, who);
+        if( !stringp(after) ) return;
+        if( after == "after_signal" || here(who) ) call_other(this_object(), after, who);
+        else vanish();      // 接頭的人話沒聽完就走了
         return;
     }
     if( lines[i] == "@fireworks" ) fireworks();
@@ -60,16 +64,9 @@ private void talk(object who, string *lines, string after)
     call_out("play", 2, who, lines, 0, after);
 }
 
-// 帶著李嘯天的交代前來接頭的玩家走進來：跳出來盤問。
-void init()
+// 帶著李嘯天的交代前來接頭的玩家走進來：房間把探子叫出來，由這裡開始盤問。
+void greet(object who)
 {
-    object who = this_player();
-
-    ::init();
-    if( !userp(who) || !living(this_object()) ) return;
-    if( !who->query_temp("lee_raid/ok") ) return;     // 沒聽過李嘯天交代的，他躲著不出聲
-    if( RAID_D->query_state() != 0 ) return;          // 事件已經開了
-    if( query_temp(TALK) ) return;
     set_temp(TALK, who);
     talk(who, ({
         "emote 從暗處跳了出來。",
@@ -79,15 +76,19 @@ void init()
     }), "ask_money");
 }
 
+// 事情辦完（或沒辦成）就鑽回樹叢裡。
+void vanish()
+{
+    remove_call_out("play");
+    if( environment() && living(this_object()) ) command("emote 一閃身鑽進樹叢裡，轉眼就不見了。");
+    destruct(this_object());
+}
+
 // 問銀兩，同時開始 60 秒的計時。
 void ask_money(object who)
 {
-    if( !here(who) || RAID_D->query_state() != 0 ) {
-        delete_temp(TALK);
-        return;
-    }
-    if( !RAID_D->begin_pay(who, this_object()) ) {
-        delete_temp(TALK);
+    if( !here(who) || RAID_D->query_state() != 0 || !RAID_D->begin_pay(who, this_object()) ) {
+        vanish();
         return;
     }
     command("say 說好的" + price_text(who) + "兩白銀帶來了嗎？");
@@ -159,7 +160,7 @@ private void fireworks()
 
 void after_signal(object who)
 {
-    delete_temp(TALK);
+    vanish();
 }
 
 // 超過 60 秒沒交錢：任務失敗，要重新來過。
@@ -173,4 +174,5 @@ void pay_failed()
     if( objectp(who) ) who->delete_temp("lee_raid/ok");
     command("say 耍老子是吧？回去告訴你們掌櫃，這事沒完！");
     command("emote 啐了一口，轉身鑽進樹叢裡不見了。");
+    destruct(this_object());
 }
