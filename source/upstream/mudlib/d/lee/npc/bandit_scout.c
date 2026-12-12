@@ -68,7 +68,8 @@ private void talk(object who, string *lines, string after)
 void greet(object who)
 {
     set_temp(TALK, who);
-    talk(who, ({
+    // 一出場就馬上說第一句（從暗處跳出來），後面每句隔 1 tick。
+    play(who, ({
         "emote 從暗處跳了出來。",
         "say 此山是我開，此樹是我栽、若要過此路... 咦？",
         "emote 正盯著你看，不知道打些什麼主意。",

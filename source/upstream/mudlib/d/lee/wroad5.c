@@ -23,11 +23,21 @@ LONG
 
 void init()
 {
-    object who = this_player(), scout;
+    object who = this_player();
 
     ::init();
     if( !userp(who) || !who->query_temp("lee_raid/ok") ) return;
-    if( RAID_D->query_state() != 0 ) return;          // 劫掠已經開了
+    // 等玩家先看完房間（這時還空無一人），一秒後探子才從暗處跳出來。
+    call_out("summon_scout", 1, who);
+}
+
+void summon_scout(object who)
+{
+    object scout;
+
+    if( !objectp(who) || environment(who) != this_object() ) return;
+    if( !who->query_temp("lee_raid/ok") ) return;
+    if( RAID_D->query_state() != 0 ) return;              // 劫掠已經開了
     if( present("bandit scout", this_object()) ) return;  // 探子已經出來了
     scout = new(SCOUT);
     if( !scout->move(this_object()) ) {
