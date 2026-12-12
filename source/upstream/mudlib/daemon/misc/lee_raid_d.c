@@ -189,8 +189,10 @@ private void spawn_raider(string file)
     string room;
 
     room = "/d/lee/" + VILLAGE_ROOMS[random(sizeof(VILLAGE_ROOMS))];
-    ob = new(file);
-    if( !objectp(ob) ) return;
+    // 檔案搬家或改名後照搬家對照表找新位置；某一個載入失敗也只略過它，
+    // 不讓整場入侵中斷、事件卡在進行中（探子因此不再理人）。
+    file = MOVED_PATH_D->resolve(file);
+    if( catch(ob = new(file)) || !objectp(ob) ) return;
     if( !ob->move(room) ) {
         destruct(ob);
         return;
@@ -207,6 +209,9 @@ void launch()
     if( state != ST_SIGNAL ) return;
     state = ST_RAID;
     invaders = ({});
+    // 先排好定時清點：就算下面生不出任何人，事件也會自己收尾，不會卡住。
+    remove_call_out("watch");
+    call_out("watch", 10);
 
     // 四位當家每次隨機出兩位。
     bosses = BOSSES;
@@ -219,9 +224,6 @@ void launch()
     for( i = 0; i < 3; i++ )  spawn_raider("/d/lee/npc/rough_bandit");
     for( i = 0; i < 7; i++ )  spawn_raider("/d/lee/npc/fierce_bandit");
     for( i = 0; i < 10; i++ ) spawn_raider("/d/lee/npc/bandit_thug");
-
-    remove_call_out("watch");
-    call_out("watch", 10);
 }
 
 // 入侵者死亡時回報（在屍體產生之前）。
