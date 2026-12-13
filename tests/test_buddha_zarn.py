@@ -36,8 +36,8 @@ def test_learn_conditions():
 
 def test_specials():
     s = read('daemon/skill/buddha_zarn.c')
-    assert '#define SMASH_LEVEL    100' in s and '#define SMASH_CHANCE    10' in s and '#define SMASH_PCT      150' in s
-    assert '#define LEAF_LEVEL     120' in s and '#define LEAF_PCT_MIN    50' in s and '#define LEAF_PCT_MAX    75' in s
+    assert '#define SMASH_LEVEL    100' in s and '#define SMASH_CHANCE    15' in s and '#define SMASH_PCT      150' in s
+    assert '#define LEAF_LEVEL     120' in s and '#define LEAF_PCT_MIN    25' in s and '#define LEAF_PCT_MAX    37' in s
     assert 'HIR "$N臉上慈容倏地一斂﹐" HIW "「碎 骨 痛 心 打」" HIR' in s
     # 多羅葉掌：空一行，HIG 起手句；打幾掌就報幾次體力狀態（使用者定案，2026-12-11）
     assert '"\\n" HIG "$N雙掌合十復又一分﹐使出慈顏除障手的絕學「多羅葉掌」！\\n" NOR' in s
@@ -45,7 +45,7 @@ def test_specials():
     assert 'n = 1 + random(me->query_attr("wis") / 6 + 1);' in s
     assert '#define LEAF_MAX         6' in s and 'if( n > LEAF_MAX ) n = LEAF_MAX;' in s
     assert 'HIT_NO_ARMOR' not in s.split('void do_leaf_palms')[1].split('\n}\n')[0]
-    assert 'return random(100) < me->query_attr("wis") / 2;' in s
+    assert 'return random(100) < me->query_attr("wis");' in s
     assert 'HIT_NO_PARRY | HIT_SILENT' in s
     # 多羅葉掌在打中之後才判斷；沒有施展指令
     assert 'if( damage > 0 && can_follow(me, opponent) && leaf_triggered(me, opponent) )' in s
