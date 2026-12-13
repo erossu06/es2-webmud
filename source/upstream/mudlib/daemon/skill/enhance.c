@@ -3,7 +3,7 @@ description: 強化之術（enhance）。劍甲門的法術類技能，安裝在
              （enable magic with enhance），以 conjure 施展銀咒（silver mark）、
              金咒（gold mark），重新隨機決定武器的傷害力。
 design: docs/martial_arts/劍甲門_強化之術.md（2026-11-14）
-note: 只強化這次的握法：裝備著看目前握法，沒裝備看第一種握法；單手與副手共用同一組素質，
+note: 只強化裝備中的武器，依目前裝備的握法強化；單手與副手共用同一組素質，
       雙手是另一組，各自強化（2026-12-13）。
       兩種咒每次都消耗 20 點神，金咒另付 2.5 兩黃金；金咒不會損毀武器、不給技能經驗。
       銀咒非獨一無二的武器有機會損毀，機率 50% - 靈性/4 - 技能/5，最低 10%。
@@ -94,19 +94,21 @@ private string *wield_types(object ob)
     return ({});
 }
 
-// 這次要強化的握法（使用者指示，2026-12-13）：裝備著就看目前的握法，
-// 沒裝備就看武器的第一種握法；只強化這一種，不把所有握法一起改。
+// 這次要強化的握法（使用者指示，2026-12-13）：看武器目前裝備的方式，
+// 只強化這一種，不把所有握法一起改。例如同時能當劍與錘的武器，直接裝備就照
+// 第一種握法（劍）強化；當錘裝備（wield ... as blunt）就照錘的標準強化。
+// 沒裝備的武器不能強化（呼叫端先擋）。
 // 傳回 ({ 這組要寫入的技能... })；單手與副手共用同一組，所以兩個一起寫。
 // 這種握法不在強度表裡（例如單手槍、單手杖）傳回空陣列。
 private string *target_skills(object ob)
 {
     mapping dmg = ob->query("damage");
-    string sk, base, *res, *usable = wield_types(ob);
+    string sk, base, *res;
 
     if( !mapp(dmg) ) return ({});
     sk = ob->query("equipped");
-    if( stringp(sk) && sk[0..6] == "weapon/" ) sk = sk[7..];
-    else sk = sizeof(usable) ? usable[0] : 0;
+    if( !stringp(sk) || sk[0..6] != "weapon/" ) return ({});
+    sk = sk[7..];
     if( !stringp(sk) || undefinedp(limits[sk]) || !classp(dmg[sk]) ) return ({});
 
     if( sk[0..9] == "twohanded " ) return ({ sk });
@@ -149,6 +151,10 @@ int conjure_magic(object me, string spell, object target)
 
     if( environment(target) != me || !mapp(target->query("damage")) || !sizeof(wield_types(target)) )
         return notify_fail(gender_self(me) + "所施展的" + cname + "，只能施用在身上的兵刃上。\n");
+    // 強化前先確認武器裝備著，再依裝備的方式強化（使用者指示，2026-12-13）。
+    sk = target->query("equipped");
+    if( !stringp(sk) || sk[0..6] != "weapon/" )
+        return notify_fail(target->query("name") + "須握在手中，" + cname + "才能施展其上。\n");
     sks = target_skills(target);
     if( !sizeof(sks) )
         return notify_fail(target->query("name") + "這般用法，強化之術使不上力。\n");
