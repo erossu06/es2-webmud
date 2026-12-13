@@ -106,10 +106,12 @@ def test_chang_ba():
               'set_attr("cor", 45);', 'set_attr("str", 40);', 'set_attr("con", 60);',
               'set_stat_maximum("gin", 1500);', 'set_stat_maximum("kee", 2000);', 'set_recovery(3);',
               'exert_function("powerup")', '/custom/weapon/blade/tiger_blade', '/custom/weapon/blade/reckless_blade',
-              'CYN "$N說道﹕想我張霸縱橫一世', '往自己脖子上一抹', '/d/blackwind/npc/obj/chang_ba_head']:
+              'CYN "$N說道﹕想我張霸縱橫一世', 'reveal_later(env, corpse)', '/d/blackwind/npc/obj/chang_ba_head']:
         assert x in s, x
     h = read(B / 'npc/obj/chang_ba_head.c')
     assert 'HIR "張霸的人頭" NOR' in h and '"head of chang ba"' in h
+    # 張霸被銷毀後，由人頭計時 2 秒顯示自刎訊息，再放出屍體與人頭。
+    assert '往自己脖子上一抹' in h and 'call_out("reveal", 2, env);' in h
 
 
 def test_puzzle_pieces():
