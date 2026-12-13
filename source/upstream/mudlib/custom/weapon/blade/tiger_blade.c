@@ -42,7 +42,7 @@ void attack_with(object me, object opponent, string skill_type)
     // skill_type 是對應的武功（例如 tiger-blade），不是裝備欄位，所以看刀是否還握在手上。
     if( environment() != me || !query("equipped") ) return;
 
-    message_vision(HIR "$N一口熱血灑在刀身﹐虎紋刀黑紋盡赤﹐咆哮著朝$n當頭再斬！\n" NOR,
+    message_vision(HIY "$N一口熱血灑在刀身﹐虎紋刀黑紋盡赤﹐咆哮著朝$n當頭再斬！\n" NOR,
         me, opponent, 1);
     ::attack_with(me, opponent, skill_type);
 }
