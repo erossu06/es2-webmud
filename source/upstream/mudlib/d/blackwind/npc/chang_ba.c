@@ -89,7 +89,7 @@ private object find_player_killer()
 
 void die()
 {
-    object env = environment(), killer;
+    object env = environment(), killer, corpse, head;
 
     if( query_temp("blackwind/dying") ) return;   // 遺言說完前不重複處理
     killer = find_player_killer();
@@ -108,25 +108,14 @@ void die()
     if( !living(this_object()) ) revive(1);
 
     set_temp("blackwind/dying", 1);
-    start_busy(10);
     // 2026-12-13 使用者指示：遺言整句一行不換行，停 1 tick（2 秒）才自刎。
     message_vision(CYN "$N說道﹕想我張霸縱橫一世﹐竟栽在你這毛頭小子手上﹐這顆人頭就拿去吧﹗\n" NOR, this_object(), 0, 1);   // 最後的 1：整句一行不換行
-    call_out("finish_death", 2, killer);
-}
 
-void finish_death(object killer)
-{
-    object env = environment(), corpse, head;
-
-    if( !objectp(env) ) {
-        destruct(this_object());
-        return;
-    }
-    message_vision(HIR "\n$N把刀一橫﹐往自己脖子上一抹﹐鮮血噴濺﹐頹然倒地。\n\n" NOR, this_object());
-
-    if( objectp(corpse = CHAR_D->make_corpse(this_object(), killer)) )
-        corpse->move(env);
+    // die() 回來後系統會立刻銷毀 NPC（std/race/humanoid.c），張霸自己等不了 2 秒；
+    // 所以屍體先做好、暫時收在人頭物件裡（還沒放進房間），由人頭計時 2 秒後顯示自刎訊息，
+    // 再把屍體和人頭放進房間。
+    corpse = CHAR_D->make_corpse(this_object(), killer);
     head = new("/d/blackwind/npc/obj/chang_ba_head");
-    if( objectp(head) ) head->move(env);
-    destruct(this_object());
+    if( objectp(head) ) head->reveal_later(env, corpse);
+    else if( objectp(corpse) ) corpse->move(env);
 }
