@@ -93,8 +93,8 @@ void die()
 
     set_temp("blackwind/dying", 1);
     start_busy(10);
-    // 2026-12-13 使用者指示：遺言一行說完，停 1 tick（2 秒）才自刎。
-    message_vision(CYN "$N說道﹕想我張霸縱橫一世﹐竟栽在你這毛頭小子手上﹐人頭拿去吧﹗\n" NOR, this_object());
+    // 2026-12-13 使用者指示：遺言整句一行不換行，停 1 tick（2 秒）才自刎。
+    message_vision(CYN "$N說道﹕想我張霸縱橫一世﹐竟栽在你這毛頭小子手上﹐這顆人頭就拿去吧﹗\n" NOR, this_object(), 0, 1);   // 最後的 1：整句一行不換行
     call_out("finish_death", 2, killer);
 }
 
