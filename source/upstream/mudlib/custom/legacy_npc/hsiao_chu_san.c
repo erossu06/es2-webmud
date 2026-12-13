@@ -22,6 +22,8 @@ void create()
         "同意, 若未經許可偷學習武功, 通常命運是相當悲慘的, 他同時也是\n"
         "黑風寨中高手之一, 所以整個山寨的人也都很怕他。\n");
     set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    // 擊殺者獲得戰場功勳。
+    set("bounty", ([ "military service": 250 ]));
     set_power("B");
     setup();
     carry_object("/custom/weapon/sword/hero_sword")->wield();   // 英雄劍

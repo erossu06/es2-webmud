@@ -24,6 +24,8 @@ void create()
         "時絕對不留活口 。\n");
     set("custom_faction", "fighter.fonxan");   // 封山派（docs/martial_arts/門派武功對照表.md）
     set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    // 擊殺者獲得戰場功勳。
+    set("bounty", ([ "military service": 400 ]));
     set_power("B");
     setup();
     carry_object("/custom/weapon/sword/snake_sword")->wield();   // 金蛇劍
