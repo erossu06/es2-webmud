@@ -1,4 +1,4 @@
-/* 破蠡虎皮 — ES2 參考資料（es2tips 等）。所屬 NPC 另行設定。 */
+// /d/chin/npc/obj/tiger_armor.c — 破蠡虎皮：青邪宮狻猊破蠡身上的虎皮（原自訂裝備庫 custom/armor/armor/tiger_armor，2026-12-13 搬來）。
 #include <ansi.h>
 #include <armor.h>
 

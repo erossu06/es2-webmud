@@ -43,6 +43,9 @@ void create()
         ([ "action": "$N揮起巨掌往$n的$l橫掃過去", "damage_type": "抓傷" ]),
         ([ "action": "$N弓身一躍，整個身子往$n的$l撲壓下來", "damage_type": "瘀傷" ]),
     }));
+    set("beast_can_wear", 1);   // 野獸種族的例外：讓牠披上破蠡虎皮（daemon/race/beast.c）
     set_beast(8);   // 野獸強度（1～10），數值見 daemon/race/beast.c
     setup();
+    carry_object("/d/chin/npc/obj/tiger_armor")->wear();   // 破蠡虎皮
+    carry_object("/d/chin/npc/obj/tiger_heart");   // 虎心
 }
