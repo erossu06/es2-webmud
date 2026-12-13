@@ -6,7 +6,8 @@ MUD = Path(__file__).resolve().parents[1] / 'source' / 'upstream' / 'mudlib'
 W = MUD / 'd' / 'wutang'
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east', 'northeast': 'southwest',
        'southwest': 'northeast', 'northwest': 'southeast', 'southeast': 'northwest', 'up': 'down', 'down': 'up',
-       'in': 'out', 'out': 'in', 'enter': 'out', 'northdown': 'southup', 'southup': 'northdown'}
+       'in': 'out', 'out': 'in', 'enter': 'out', 'northdown': 'southup', 'southup': 'northdown',
+       'northup': 'southdown', 'southdown': 'northup'}
 
 
 def read(p):
@@ -56,7 +57,10 @@ def test_special_moves():
     assert 'add_action("do_enter", "enter")' in read(W / 'temple_road_n.c')
     assert 'add_action("do_pass", "pass")' in read(W / 'gravel_road_n.c')
     assert 'add_action("do_swim", "swim")' in read(W / 'boat.c')
-    assert '"northdown" : __DIR__"ferry_dock"' in read(W / 'ferry.c')
+    # 2026-12-13 照舊站：鯉君渡在渡口北邊（渡口 northup 上去、鯉君渡 southdown 下來），三岔路口往西南接木道
+    assert '"southdown" : __DIR__"ferry_dock"' in read(W / 'ferry.c')
+    assert '"northup" : __DIR__"ferry"' in read(W / 'ferry_dock.c')
+    assert '"southwest" : __DIR__"boardwalk_e"' in read(W / 'three_way.c')
     assert '"south" : "/d/wutang/entrance"' in read(MUD / 'custom/zhenwu/room/gate.c')
 
 

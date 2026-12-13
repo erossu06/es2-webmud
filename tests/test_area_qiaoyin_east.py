@@ -146,8 +146,9 @@ def test_tianfong_quest():
 
 
 def test_egate_text():
+    # 2026-12-13 照舊站改回東大街最東一格，敘述全文引用舊站（三畏先生的精舍、天水齋）
     t = long_of(MUD / 'd/qiaoyin/egate.c')
-    assert '黑風山' in t and '平陽山' not in t and '小徑' in t
+    assert '三畏先生' in t and '天水齋' in t and '平陽山' not in t
 
 
 def test_web_map():

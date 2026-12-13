@@ -1016,63 +1016,63 @@
       "label": "草原",
       "area": "五堂鎮",
       "x": -2,
-      "y": 3
+      "y": 4
     },
     {
       "id": "/d/wutang/grass_ne",
       "label": "草原",
       "area": "五堂鎮",
       "x": -1,
-      "y": 3
+      "y": 4
     },
     {
       "id": "/d/wutang/grass_sw",
       "label": "草原",
       "area": "五堂鎮",
       "x": -2,
-      "y": 4
+      "y": 5
     },
     {
       "id": "/d/wutang/grass_se",
       "label": "草原",
       "area": "五堂鎮",
       "x": -1,
-      "y": 4
+      "y": 5
     },
     {
       "id": "/d/wutang/ferry",
       "label": "鯉君渡",
       "area": "五堂鎮",
       "x": -3,
-      "y": 5
+      "y": 6
     },
     {
       "id": "/d/wutang/boardwalk_w",
       "label": "木道",
       "area": "五堂鎮",
       "x": -2,
-      "y": 5
+      "y": 6
     },
     {
       "id": "/d/wutang/boardwalk_e",
       "label": "木道",
       "area": "五堂鎮",
       "x": -1,
-      "y": 5
+      "y": 6
     },
     {
       "id": "/d/wutang/ferry_dock",
       "label": "鯉君渡口",
       "area": "五堂鎮",
       "x": -3,
-      "y": 6
+      "y": 7
     },
     {
       "id": "/d/wutang/river_bank",
       "label": "羿水河邊",
       "area": "五堂鎮",
       "x": -2,
-      "y": 7
+      "y": 8
     },
     {
       "id": "/d/wutang/hut",
@@ -1671,7 +1671,7 @@
     },
     {
       "id": "/d/qiaoyin/egate",
-      "label": "喬陰縣城東門",
+      "label": "東大街",
       "area": "喬陰縣",
       "x": 4,
       "y": 0
@@ -6246,7 +6246,7 @@
     {
       "from": "/d/wutang/three_way",
       "to": "/d/wutang/boardwalk_e",
-      "direction": "west",
+      "direction": "southwest",
       "resolved": true
     },
     {
@@ -6312,7 +6312,7 @@
     {
       "from": "/d/wutang/ferry",
       "to": "/d/wutang/ferry_dock",
-      "direction": "northdown",
+      "direction": "southdown",
       "resolved": true
     },
     {
@@ -6336,7 +6336,7 @@
     {
       "from": "/d/wutang/boardwalk_e",
       "to": "/d/wutang/three_way",
-      "direction": "east",
+      "direction": "northeast",
       "resolved": true
     },
     {
@@ -6348,7 +6348,7 @@
     {
       "from": "/d/wutang/ferry_dock",
       "to": "/d/wutang/ferry",
-      "direction": "southup",
+      "direction": "northup",
       "resolved": true
     },
     {
@@ -7331,8 +7331,8 @@
     },
     {
       "from": "/d/qiaoyin/fonxan_hall",
-      "to": "/d/qiaoyin/east_street3",
-      "direction": "southwest",
+      "to": "/d/qiaoyin/egate",
+      "direction": "south",
       "resolved": true
     },
     {
@@ -7469,12 +7469,6 @@
     },
     {
       "from": "/d/qiaoyin/east_street3",
-      "to": "/d/qiaoyin/fonxan_hall",
-      "direction": "northeast",
-      "resolved": true
-    },
-    {
-      "from": "/d/qiaoyin/east_street3",
       "to": "/d/qiaoyin/pharmacy",
       "direction": "south",
       "resolved": true
@@ -7483,6 +7477,12 @@
       "from": "/d/qiaoyin/egate",
       "to": "/d/qiaoyin/east_street3",
       "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/qiaoyin/egate",
+      "to": "/d/qiaoyin/fonxan_hall",
+      "direction": "north",
       "resolved": true
     },
     {
