@@ -5,6 +5,7 @@
 //   第二拜再受一掌（不骰）；第三拜不出掌，他改跟隨、保護這位玩家，問要不要聽「普心斷慾咒」；
 //   60 秒內說「好」就念經，聽完回復精、氣各 50 + random(慧根)，第一次另外學會慈顏除障手。
 //   拜完第三拜的人之後每次都只跑第三拜。每行敘述停 1 tick，敘述跑完前不受跪（這就是冷卻）。
+// 跟隨送行（使用者定案，2026-12-13）：跟到太乙觀前庭，跟隨的人往觀門走時，他留話、取消跟隨與保護，回氣穴房。
 #include <ansi.h>
 
 inherit "/custom/legacy_npc/legacy_npc";
@@ -190,6 +191,35 @@ int follow_who(object who)
     message_vision(CYN "$N決定開始跟隨$n一起行動。\n" NOR, this_object(), who, 1);
     guard_ob(who);   // 顯示「二念老僧開始保護你。」；原本保護的人會看到「不再保護你了」
     return 1;
+}
+
+// 送到太乙觀前庭為止（使用者定案，2026-12-13）：跟隨的人從前庭往觀門走，二念不跟上，
+// 留下一句話，取消跟隨與保護，回到氣穴房。
+#define SEND_OFF_FROM "/d/taiyi/courtyard"
+#define SEND_OFF_TO   "/d/taiyi/gate"
+#define HOME_ROOM     "/d/chin/maze3"
+
+int follow_me(object ob, string dir)
+{
+    object here = environment(), home;
+    string line = "施主此去已是萬惡源﹐老衲就不跟上了﹐這就回去替施主祈福消災。";
+
+    if( ob != query_leader() || !living(this_object()) || !here
+    ||  base_name(here) != SEND_OFF_FROM
+    ||  !environment(ob) || base_name(environment(ob)) != SEND_OFF_TO )
+        return ::follow_me(ob, dir);
+
+    command("say " + line);
+    tell_object(ob, CYN "你聽見身後的二念老僧說道﹕" + line + "\n" NOR);
+    set_leader(0);
+    guard_ob(0);   // 顯示「二念老僧不再保護你了。」
+    if( query_temp(ASKED) == ob ) delete_temp(ASKED);
+
+    if( !objectp(home = load_object(HOME_ROOM)) ) return 0;
+    message("vision", "二念老僧雙手合十﹐轉身往來路緩步而去。\n", here, this_object());
+    if( move(home) )
+        message("vision", "二念老僧緩步走了過來﹐在牆下盤膝坐下。\n", home, this_object());
+    return 0;
 }
 
 int ask_chant(object who)
