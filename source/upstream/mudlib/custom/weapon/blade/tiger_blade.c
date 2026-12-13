@@ -41,7 +41,7 @@ void attack_with(object me, object opponent, string skill_type)
     if( environment(me) != environment(opponent) ) return;
     if( me->query_temp("weapon/" + skill_type) != this_object() ) return;
 
-    message_vision(HIR "$N口噴鮮血﹐虎紋刀飲血暴鳴﹐黑紋如猛虎出柙﹐挾著腥風撲向$n！\n" NOR,
+    message_vision(HIR "$N一口熱血灑在刀身﹐虎紋刀黑紋盡赤﹐咆哮著朝$n當頭再斬！\n" NOR,
         me, opponent, 1);
     ::attack_with(me, opponent, skill_type);
 }
