@@ -120,21 +120,6 @@ private string *target_skills(object ob)
     return res;
 }
 
-// 握法的中文標示：只列這把武器真的能用的握法。
-private string hand_label(object ob, string *sks)
-{
-    string *usable = wield_types(ob), *names = ({}), sk;
-
-    foreach(sk in sks) {
-        if( member_array(sk, usable) < 0 ) continue;
-        if( sk[0..9] == "twohanded " ) names += ({ "雙手" });
-        else if( sk[0..10] == "secondhand " ) names += ({ "副手" });
-        else names += ({ "單手" });
-    }
-    if( !sizeof(names) ) names = ({ sks[0][0..9] == "twohanded " ? "雙手" : "單手" });
-    return implode(names, "、");
-}
-
 int conjure_magic(object me, string spell, object target)
 {
     string cname, name, sk, *sks;
@@ -177,8 +162,9 @@ int conjure_magic(object me, string spell, object target)
     // 單手與副手只抽一次、共用同一組，雙手另外一組，彼此互不影響。
     dp = reroll(limits[sks[0]]);
     foreach(sk in sks) target->set("damage/" + sk, dp);
-    tell_object(me, sprintf("%s的品質變了，%s：傷害力 %d - %d（力量修正 %d%%，乘數等級 %d）。\n",
-        name, hand_label(target, sks), dp->roll + dp->multipler,
+    // 顯示不提裝備方式（使用者指示，2026-12-13）。
+    tell_object(me, sprintf("%s的品質變為 傷害力 %d - %d（力量修正 %d%%，乘數等級 %d）\n",
+        name, dp->roll + dp->multipler,
         dp->roll + dp->multipler * dp->range, dp->bonus, dp->multipler));
 
     if( gold ) return 1;
