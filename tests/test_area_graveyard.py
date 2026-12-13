@@ -10,7 +10,8 @@ G = MUD / 'd' / 'graveyard'
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east', 'northeast': 'southwest',
        'southwest': 'northeast', 'northwest': 'southeast', 'southeast': 'northwest', 'out': None}
 NO_LINE_START = '﹗！？﹖，﹐。﹒、；﹔：﹕」』）】〉》…'
-OLD_TEXT = {'shrine', 'grave5', 'grave8', 'weeds'}   # 舊資料全文引用
+OLD_TEXT = {'shrine', 'grave5', 'grave8', 'weeds',   # 舊資料全文引用
+            'grave1', 'grave2', 'grave4', 'grave6', 'grave7', 'grave9', 'grave10'}   # 使用者提供原文（2026-12-13）
 
 
 def read(p):
@@ -53,9 +54,11 @@ def test_rooms_and_exits():
         'grave4': {'west': 'grave5', 'southeast': 'grave2'},
         'grave5': {'southwest': 'grave6', 'east': 'grave4'},
         'shrine': {'out': 'grave5'},
-        'grave6': {'northeast': 'grave5', 'south': 'grave7'},
-        'grave7': {'north': 'grave6', 'west': 'grave8'},
-        'grave8': {'east': 'grave7', 'northwest': '/d/taiyi/gate'},
+        'grave6': {'northeast': 'grave5', 'south': 'grave9'},
+        'grave9': {'north': 'grave6', 'south': 'grave7', 'southwest': 'grave8'},
+        'grave7': {'north': 'grave9', 'west': 'grave8'},
+        'grave8': {'east': 'grave7', 'northeast': 'grave9', 'west': 'grave10'},
+        'grave10': {'east': 'grave8', 'northwest': '/d/taiyi/gate'},
         'weeds': {'north': 'grave8', 'south': 'forest'},
         'forest': {'north': 'weeds', 'west': 'forest_w', 'east': 'forest_e'},
         'forest_w': {'east': 'forest'},
@@ -67,6 +70,7 @@ def test_rooms_and_exits():
         assert 'set("map/area", "亂葬崗");' in read(G / (r + '.c'))
     for r in ('forest', 'forest_w', 'forest_e'):
         assert 'set("short", "密林");' in read(G / (r + '.c'))
+    assert 'set("short", "破敗石亭");' in read(G / 'grave7.c')
     # 一般方向出口都能走回來（雜草叢往北回小路是單向，小路要撥開草叢才進得去）。
     for r, ex in want.items():
         for d, t in ex.items():
@@ -89,6 +93,7 @@ def test_command_exits():
 
 def test_npcs_placed():
     want = {
+        'grave2': ['"/d/npc/wild_dog" : 1'],   # 野狗（使用者指示，2026-12-13）
         'grave5': ['"/d/graveyard/npc/lady" : 1'],
         'shrine': ['__DIR__"npc/dirty_taoist" : 1'],
         'grave7': ['__DIR__"npc/old_bonze" : 1', '__DIR__"npc/young_bonze" : 1'],
@@ -132,8 +137,16 @@ def test_description_layout():
 def test_web_map():
     g = json.loads(read(ROOT / 'web/world_static_map.json'))
     ids = [n for n in g['nodes'] if n['id'].startswith('/d/graveyard/')]
-    assert len(ids) == 12 and {n['area'] for n in ids} == {'亂葬崗'}
-    assert len({(n['x'], n['y']) for n in ids}) == 12
+    assert len(ids) == 14 and {n['area'] for n in ids} == {'亂葬崗'}
+    assert len({(n['x'], n['y']) for n in ids}) == 14
+    pos = {n['id'].split('/')[-1]: (n['x'], n['y']) for n in ids}
+    D = {'north': (0, -1), 'south': (0, 1), 'east': (1, 0), 'west': (-1, 0), 'northeast': (1, -1),
+         'southwest': (-1, 1), 'northwest': (-1, -1), 'southeast': (1, 1)}
+    for e in g['edges']:   # 亂葬崗內的一般出口，地圖上方向要對得上
+        a, b = e['from'], e['to']
+        if a.startswith('/d/graveyard/') and b.startswith('/d/graveyard/') and e['direction'] in D:
+            fa, fb = pos[a.split('/')[-1]], pos[b.split('/')[-1]]
+            assert (fb[0] - fa[0], fb[1] - fa[1]) == D[e['direction']], e
     assert any(e['from'] == '/d/snow/wgate' and e['to'] == '/d/graveyard/grave1' for e in g['edges'])
 
 

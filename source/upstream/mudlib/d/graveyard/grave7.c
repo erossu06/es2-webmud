@@ -1,4 +1,4 @@
-// /d/graveyard/grave7.c — 亂葬崗（F6）。房間敘述依設計表需求撰寫。
+// /d/graveyard/grave7.c — 亂葬崗（F8）。房間敘述：使用者提供原文（2026-12-13）。
 
 #include <room.h>
 
@@ -6,14 +6,16 @@ inherit ROOM;
 
 void create()
 {
-    set("short", "亂葬崗");
+    set("short", "破敗石亭");
     set("long", @LONG
-坡腳下有一座破敗的石亭，亭頂缺了好幾片瓦，石柱上的漆早已剝落殆盡。亭旁幾座新墳的黃土還未長出青草，低低的誦經聲在墳間迴盪，木魚篤篤，一聲接著一聲，像是要替這些無主的亡魂求個安穩。
+這裡是亂葬崗上的一處破石亭﹐原來的屋頂已經塌了一半﹐四根柱
+子只剩兩根立著﹐南邊有許多奇怪的土堆﹐每堆土堆上都長著一株矮小
+的怪樹﹐一條小路從亭子北邊彎過往西邊而去。
 LONG
     );
     set("outdoors", "snow");
     set("exits", ([
-        "north" : __DIR__"grave6",
+        "north" : __DIR__"grave9",
         "west" : __DIR__"grave8",
     ]));
     set("objects", ([

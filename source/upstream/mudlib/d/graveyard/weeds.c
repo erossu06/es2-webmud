@@ -1,4 +1,4 @@
-// /d/graveyard/weeds.c — 亂葬崗（D8）。房間敘述舊資料全文引用。
+// /d/graveyard/weeds.c — 亂葬崗（D10）。房間敘述舊資料全文引用。
 
 #include <room.h>
 
