@@ -33,18 +33,3 @@ LONG
     set("map/area", "雪亭鎮");
 }
 
-// 幫派大廳的入口（docs/CLAN_HALL.md）：幫眾憑身上的幫派信物進去（指令由信物提供）；
-// 巫師身上沒有信物也能指定幫派進去。其他人在這裡看不到任何進去的方法。
-void init()
-{
-    object me = this_player();
-
-    ::init();
-    if( me && wizardp(me) && !present("clan symbol", me) )
-        add_action("do_checkin", "checkin");
-}
-
-int do_checkin(string arg)
-{
-    return "/daemon/misc/clan_d"->do_checkin(this_player(), arg);
-}

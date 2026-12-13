@@ -11,7 +11,7 @@ varargs int clan_line(string msg,int emote);
 
 // 幫派信物。2026-12-06 擴充（設計見 docs/CLAN_HALL.md）：
 //   ●只由巫師以 clanset 發放、回收；不在線上的人等上線時套用（/daemon/misc/clan_d.c）。
-//   ●在雪亭鎮廣場西邊 checkin，進入自己幫派的大廳。
+//   ●在雪亭驛 checkin，進入自己幫派的大門。
 //   ●被殺時信物毀掉，還陽後自動補一個。
 #define CLAN_D "/daemon/misc/clan_d"
 
@@ -195,7 +195,7 @@ int info(string arg)
 
     clans	可以看線上有那些幫派的成員
     clan	幫派專用頻道
-    checkin	在雪亭鎮廣場西邊﹐進入本幫的大廳\n");
+    checkin	在雪亭驛﹐進入本幫的幫派大門\n");
     return 1;
 }
 
