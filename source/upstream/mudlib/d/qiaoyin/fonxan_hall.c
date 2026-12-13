@@ -1,4 +1,5 @@
 // /d/qiaoyin/fonxan_hall.c — 喬陰縣（T8）。依使用者設計表（2026-10-16）。
+// 2026-12-13 照舊站：入口改成從東大街最東一格（egate）往北進來。
 
 #include <room.h>
 
@@ -13,7 +14,7 @@ LONG
     );
     set("exits", ([
         "east" : __DIR__"fonxan_yard",
-        "southwest" : __DIR__"east_street3",
+        "south" : __DIR__"egate",
     ]));
     set("objects", ([
         "/d/qiaoyin/npc/liuh_don_lu" : 1,

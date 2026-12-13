@@ -44,8 +44,9 @@ def test_exits_are_two_way_and_linked():
     assert exits(MUD / 'd/oldpine/highway.c')['south'] == '/d/qiaoyin/ngate'
     assert exits(Q / 'highway.c')['northwest'] == '/d/wutang/three_way'
     assert exits(MUD / 'd/wutang/three_way.c')['southeast'] == '/d/qiaoyin/highway'
-    # 南門不開出口；東門主路封閉，只有城牆腳下的小徑通往東北（喬陰城外，2026-11-16）
-    assert set(exits(Q / 'egate.c')) == {'west', 'northeast'} and set(exits(Q / 'sgate.c')) == {'north'}
+    # 南門不開出口；egate 照舊站改回東大街最東一格：往北是正廳（三畏先生的精舍），東北是喬陰城外（2026-12-13）
+    assert set(exits(Q / 'egate.c')) == {'west', 'north', 'northeast'} and set(exits(Q / 'sgate.c')) == {'north'}
+    assert exits(Q / 'fonxan_hall.c')['south'] == 'egate' and 'northeast' not in exits(Q / 'east_street3.c')
 
 
 def test_alchemy_room_gate():

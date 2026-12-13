@@ -1,4 +1,5 @@
 // /d/wutang/ferry_dock.c — 五堂鎮（H20）。房間敘述照設計表原文。
+// 2026-12-13 照舊站：往鯉君渡改成往北上坡（northup）。
 
 #include <room.h>
 
@@ -12,7 +13,7 @@ void create()
 LONG
     );
     set("exits", ([
-        "southup" : __DIR__"ferry",
+        "northup" : __DIR__"ferry",
         "southeast" : __DIR__"river_bank",
     ]));
     set("objects", ([
