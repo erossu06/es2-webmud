@@ -30,3 +30,18 @@ void create()
     }
     setup();
 }
+
+// 2026-12-13 使用者指示：戰鬥中每次出刀有 20% 機率追擊一次。
+void attack_with(object me, object opponent, string skill_type)
+{
+    ::attack_with(me, opponent, skill_type);
+
+    if( random(100) >= 20 ) return;
+    if( !objectp(me) || !objectp(opponent) || !living(me) || !living(opponent) ) return;
+    if( environment(me) != environment(opponent) ) return;
+    if( me->query_temp("weapon/" + skill_type) != this_object() ) return;
+
+    message_vision(HIR "$N口噴鮮血﹐虎紋刀飲血暴鳴﹐黑紋如猛虎出柙﹐挾著腥風撲向$n！\n" NOR,
+        me, opponent, 1);
+    ::attack_with(me, opponent, skill_type);
+}
