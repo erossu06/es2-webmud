@@ -14,7 +14,7 @@ LONG
     set("outdoors", "snow");
     set("exits", ([
         "north" : __DIR__"courtyard",
-        "southeast" : "/d/graveyard/grave8",
+        "southeast" : "/d/graveyard/grave10",
     ]));
     set("objects", ([
         __DIR__"npc/young_taoist" : 2,

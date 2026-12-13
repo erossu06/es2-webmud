@@ -2653,45 +2653,59 @@
     },
     {
       "id": "/d/graveyard/grave7",
-      "label": "亂葬崗",
+      "label": "破敗石亭",
       "area": "亂葬崗",
       "x": 3,
-      "y": 3
+      "y": 4
     },
     {
       "id": "/d/graveyard/grave8",
       "label": "亂葬崗",
       "area": "亂葬崗",
       "x": 2,
+      "y": 4
+    },
+    {
+      "id": "/d/graveyard/grave9",
+      "label": "亂葬崗",
+      "area": "亂葬崗",
+      "x": 3,
       "y": 3
+    },
+    {
+      "id": "/d/graveyard/grave10",
+      "label": "亂葬崗",
+      "area": "亂葬崗",
+      "x": 1,
+      "y": 4
     },
     {
       "id": "/d/graveyard/weeds",
       "label": "雜草叢",
       "area": "亂葬崗",
       "x": 2,
-      "y": 4
+      "y": 5
     },
     {
       "id": "/d/graveyard/forest",
       "label": "密林",
       "area": "亂葬崗",
       "x": 2,
-      "y": 5
+      "y": 6
     },
     {
       "id": "/d/graveyard/forest_w",
       "label": "密林",
       "area": "亂葬崗",
       "x": 1,
-      "y": 5
+      "y": 6
     },
     {
       "id": "/d/graveyard/forest_e",
       "label": "密林",
       "area": "亂葬崗",
       "x": 3,
-      "y": 5
+      "y": 6
     },
     {
       "id": "/d/graveyard/grave2",
@@ -9092,13 +9106,13 @@
     },
     {
       "from": "/d/graveyard/grave6",
-      "to": "/d/graveyard/grave7",
+      "to": "/d/graveyard/grave9",
       "direction": "south",
       "resolved": true
     },
     {
       "from": "/d/graveyard/grave7",
-      "to": "/d/graveyard/grave6",
+      "to": "/d/graveyard/grave9",
       "direction": "north",
       "resolved": true
     },
@@ -9590,14 +9604,14 @@
     },
     {
       "from": "/d/taiyi/gate",
-      "to": "/d/graveyard/grave8",
+      "to": "/d/graveyard/grave10",
       "direction": "southeast",
       "resolved": true
     },
     {
       "from": "/d/graveyard/grave8",
-      "to": "/d/taiyi/gate",
-      "direction": "northwest",
+      "to": "/d/graveyard/grave10",
+      "direction": "west",
       "resolved": true
     },
     {
@@ -12478,6 +12492,42 @@
       "from": "/d/chin/f14",
       "to": "/d/chin/f12",
       "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/graveyard/grave9",
+      "to": "/d/graveyard/grave6",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/graveyard/grave9",
+      "to": "/d/graveyard/grave7",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/graveyard/grave9",
+      "to": "/d/graveyard/grave8",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/graveyard/grave8",
+      "to": "/d/graveyard/grave9",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/graveyard/grave10",
+      "to": "/d/graveyard/grave8",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/graveyard/grave10",
+      "to": "/d/taiyi/gate",
+      "direction": "northwest",
       "resolved": true
     }
   ],

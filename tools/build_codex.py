@@ -177,12 +177,14 @@ MAP_POS = {
     '/d/graveyard/grave5': ('/d/graveyard/grave1', -3, -1),
     '/d/graveyard/shrine': ('/d/graveyard/grave1', -4, -1),
     '/d/graveyard/grave6': ('/d/graveyard/grave1', -4, 0),
-    '/d/graveyard/grave7': ('/d/graveyard/grave1', -4, 1),
-    '/d/graveyard/grave8': ('/d/graveyard/grave1', -5, 1),
-    '/d/graveyard/weeds': ('/d/graveyard/grave1', -5, 2),
-    '/d/graveyard/forest': ('/d/graveyard/grave1', -5, 3),
-    '/d/graveyard/forest_w': ('/d/graveyard/grave1', -6, 3),
-    '/d/graveyard/forest_e': ('/d/graveyard/grave1', -4, 3),
+    '/d/graveyard/grave9': ('/d/graveyard/grave1', -4, 1),    # 新增小路（2026-12-13）
+    '/d/graveyard/grave7': ('/d/graveyard/grave1', -4, 2),
+    '/d/graveyard/grave8': ('/d/graveyard/grave1', -5, 2),
+    '/d/graveyard/grave10': ('/d/graveyard/grave1', -6, 2),   # 往太乙觀的小路（2026-12-13）
+    '/d/graveyard/weeds': ('/d/graveyard/grave1', -5, 3),
+    '/d/graveyard/forest': ('/d/graveyard/grave1', -5, 4),
+    '/d/graveyard/forest_w': ('/d/graveyard/grave1', -6, 4),
+    '/d/graveyard/forest_e': ('/d/graveyard/grave1', -4, 4),
 }
 MAP_POS.update({  # 武當暗巷：東出口接到廟路南，貼著廟路南往西南排
     '/d/wutang/dark_alley_e': ('/d/wutang/temple_road_s', -1, 1),

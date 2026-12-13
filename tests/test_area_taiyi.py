@@ -61,7 +61,7 @@ WANT = {   # 新太乙觀（2026-12-10，docs/maps/新太乙.xlsx）
     'courtyard': {'west': 'pavilion', 'east': 'cell', 'north': 'main_hall', 'south': 'gate'},
     'cell': {'west': 'courtyard'},
     'main_hall': {'north': 'yard', 'south': 'courtyard'},
-    'gate': {'north': 'courtyard', 'southeast': '/d/graveyard/grave8'},
+    'gate': {'north': 'courtyard', 'southeast': '/d/graveyard/grave10'},
     'yard': {'south': 'main_hall'},
     'well': {},
     'passage1': {'west': 'well', 'north': 'passage2'},
@@ -85,8 +85,8 @@ def test_rooms_and_exits():
 
 
 def test_links_to_graveyard_and_chin():
-    g8 = read(MUD / 'd/graveyard/grave8.c')
-    assert '"northwest" : "/d/taiyi/gate"' in g8 and '東北與西北延伸' in g8
+    g10 = read(MUD / 'd/graveyard/grave10.c')
+    assert '"northwest" : "/d/taiyi/gate"' in g10 and '往西北邊通往一處山坳' in g10
     assert '"southwest" : "/d/taiyi/fork"' in read(MUD / 'd/chin/n56.c')
     assert not (T / 'hall.c').exists()   # 前廳拆掉（使用者定案，2026-12-10）
 
@@ -164,7 +164,7 @@ def test_web_map():
     for r, ex in WANT.items():
         for d, t in ex.items():
             assert ('/d/taiyi/' + r, t if t.startswith('/') else '/d/taiyi/' + t, d) in edges, (r, d)
-    assert ('/d/graveyard/grave8', '/d/taiyi/gate', 'northwest') in edges
+    assert ('/d/graveyard/grave10', '/d/taiyi/gate', 'northwest') in edges
     assert ('/d/chin/n56', '/d/taiyi/fork', 'southwest') in edges
 
 
