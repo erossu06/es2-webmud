@@ -92,7 +92,7 @@ SPECIAL['N30'] = dict(
     detail={'桃木桌': '一張用上等桃木手工巧製成的書桌，上面放著一個銅製的筆筒。',
             '筆筒': '這個筆筒經你仔細察勘後竟然發現它似乎可以轉動 (roll)。'},
     init=[('do_roll', 'roll')],
-    code='''/* roll 筆筒：個人讓傳武廳（F14）的 north 出口顯現，效果持續到離線，重複下指令不會讓出口消失。 */
+    code='''/* roll 筆筒：留下記號，個人讓雜物倉（F16）往北通往傳武廳的暗道顯現；走進傳武廳或離線前一直有效，重複下指令不會讓暗道消失。 */
 int do_roll(string arg)
 {
     object me = this_player();
@@ -106,15 +106,50 @@ int do_roll(string arg)
 ''' % common_guard())
 
 SPECIAL['F14'] = dict(
-    code='''/* 筆筒轉過的人（N30 roll 筆筒）才看得見、走得過 north 出口，通往橫骨房（F12）。 */
+    code='''/* 從雜物倉（F16）的暗道走進傳武廳，內書房（N30）轉筆筒留下的記號就用掉了；想再走暗道要回去重轉。 */
+void init()
+{
+    ::init();
+    this_player()->delete_temp("chin/pen_rolled");
+}
+''')
+
+SPECIAL['F16'] = dict(
+    code='''/* 雜物倉往北通往傳武廳（F14）的暗道：內書房（N30）轉過筆筒、身上有記號（chin/pen_rolled）的人才看得見、走得過。
+   記號在走進傳武廳時清掉（f14.c）；跟著沒記號的人，帶頭的人往北走不過去時，跟隨者的記號也一起失效。 */
+void init()
+{
+    ::init();
+    add_action("do_north", "go");
+    add_action("do_north", "north");
+}
+
+int do_north(string arg)
+{
+    object me = this_player(), ob;
+    string dir = query_verb() == "go" ? arg : query_verb();
+
+    if( dir != "north" || me->query_temp("chin/pen_rolled") ) return 0;
+    foreach(ob in all_inventory(this_object()))
+        if( ob != me && ob->query_leader() == me ) ob->delete_temp("chin/pen_rolled");
+    return 0;
+}
+
 varargs mixed query(string prop, int raw)
 {
     mixed data = ::query(prop, raw);
     object me = this_player();
+    mapping shown;
+    string dir;
 
-    if( raw || !objectp(me) || !me->query_temp("chin/pen_rolled") ) return data;
-    if( prop == "exits" && mapp(data) ) return data + ([ "north" : __DIR__"f12" ]);
-    if( prop == "exits/north" ) return __DIR__"f12";
+    if( raw || (objectp(me) && me->query_temp("chin/pen_rolled")) ) return data;
+    if( prop == "exits/north" ) return 0;
+    if( prop == "exits" && mapp(data) ) {
+        shown = ([]);
+        foreach(dir in keys(data))
+            if( dir != "north" ) shown[dir] = data[dir];
+        return shown;
+    }
     return data;
 }
 ''')
@@ -170,11 +205,15 @@ int do_touch(string arg)
 # ───────────── 房間檔 ─────────────
 # 對外出口：後山 N56 往西南接太乙觀叉路口（使用者定案，2026-12-10，docs/AREA_TAIYI.md）。
 EXTERNAL = {'N56': {'southwest': '/d/taiyi/fork'}}
+# 設計表沒有的出口：傳武廳 F14 往北接橫骨房 F12（使用者定案，2026-12-13，人人看得見）。
+EXTRA_EXITS = {'F14': {'north': 'F12'}}
 
 
 def exits_block(ex, code=None):
     lines = ['    set("exits", ([']
     for d, t in ex.items():
+        lines.append('        "%s" : __DIR__"%s",' % (d, t.lower()))
+    for d, t in EXTRA_EXITS.get(code, {}).items():
         lines.append('        "%s" : __DIR__"%s",' % (d, t.lower()))
     for d, t in EXTERNAL.get(code, {}).items():
         lines.append('        "%s" : "%s",' % (d, t))

@@ -53,8 +53,11 @@ def wrap(s, width=70, first=4):
 def test_rooms_exist_and_match_design():
     assert len(ROOMS) == 92
     assert sorted(p.stem for p in C.glob('*.c')) == sorted(set(c.lower() for c in ROOMS) | set(MAZE))
+    extra = {'F14': {'north': 'f12'}}   # 設計表沒有的出口：傳武廳往北接橫骨房（2026-12-13）
     for code, r in ROOMS.items():
-        assert exits(code) == {d: t.lower() for d, t in r['exits'].items()}, code
+        want = {d: t.lower() for d, t in r['exits'].items()}
+        want.update(extra.get(code, {}))
+        assert exits(code) == want, code
 
 
 def test_exits_are_symmetric():
@@ -62,7 +65,7 @@ def test_exits_are_symmetric():
         if code == 'F12':   # 八穴鬼徑另外測（test_maze）
             continue
         for d, t in exits(code).items():
-            if (code, d) in (('F12', 'south'), ('J12', 'up'), ('Z12', 'out')):    # F14 的 north 是個人隱藏出口；H12 jump、Z14 enter 是指令出入
+            if (code, d) in (('J12', 'up'), ('Z12', 'out')):    # H12 jump、Z14 enter 是指令出入
                 continue
             assert exits(t).get(OPP[d]) == code.lower(), (code, d, t)
 
@@ -103,10 +106,14 @@ def test_text_style():
 
 
 def test_special_rooms():
-    s = room_src('F14')
-    assert 'chin/pen_rolled' in s and '"north" : __DIR__"f12"' in s
-    assert exits('F12')['south'] == 'f14' and 'north' not in exits('F14')
+    # 筆筒暗道（2026-12-13 改版）：N30 轉筆筒留記號 → F16 往北的暗道才顯現；走進 F14 清掉記號；F14 往北是一般出口
     assert 'set_temp("chin/pen_rolled", 1)' in room_src('N30')
+    f16 = room_src('F16')
+    assert 'query_temp("chin/pen_rolled")' in f16 and 'prop == "exits/north"' in f16
+    assert 'query_leader() == me' in f16 and 'delete_temp("chin/pen_rolled")' in f16
+    f14 = room_src('F14')
+    assert 'delete_temp("chin/pen_rolled")' in f14 and 'query(string prop' not in f14
+    assert exits('F14')['north'] == 'f12' and exits('F12')['south'] == 'f14'
     assert 'inherit HOCKSHOP;' in room_src('L44') and 'set("no_fight", 1);' in room_src('L44')
     assert '"jump"' in room_src('H12') and '__DIR__"j12"' in room_src('H12')
     assert '"enter"' in room_src('Z14') and '"immerse"' in room_src('Z12')
