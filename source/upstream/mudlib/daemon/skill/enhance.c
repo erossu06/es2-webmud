@@ -5,7 +5,7 @@ description: 強化之術（enhance）。劍甲門的法術類技能，安裝在
 design: docs/martial_arts/劍甲門_強化之術.md（2026-11-14）
 note: 只強化裝備中的武器，依目前裝備的握法強化；單手與副手共用同一組素質，
       雙手是另一組，各自強化（2026-12-13）。
-      兩種咒每次都消耗 20 點神，金咒另付 2.5 兩黃金；金咒不會損毀武器、不給技能經驗。
+      兩種咒每次都消耗 20 點神，金咒另扣錢莊存款 2.5 兩黃金；金咒不會損毀武器、不給技能經驗。
       銀咒非獨一無二的武器有機會損毀，機率 50% - 靈性/4 - 技能/5，最低 10%。
       銀咒的技能經驗用標準悟性公式（COMBAT_D->int_formula_exp）。
 ---*/
@@ -17,7 +17,7 @@ inherit SKILL;
 
 #define SKILL_ID    "enhance"
 #define SEN_COST    20
-#define GOLD_COST   25000      // 2.5 兩黃金（1 兩黃金 = 10000 文）
+#define GOLD_COST   25000      // 2.5 兩黃金（1 兩黃金 = 10000 文），從錢莊存款扣
 #define MIN_BREAK   10         // 損毀機率下限（％）
 
 // 各類武器的強度上限：({ 傷害下限最高, 傷害上限最高, 力量修正上限(%), 乘數等級上限 })
@@ -146,11 +146,12 @@ int conjure_magic(object me, string spell, object target)
 
     if( me->query_stat("sen") < SEN_COST )
         return notify_fail(gender_self(me) + "的「神」不足以施展這個法術。\n");
-    if( gold && !me->can_afford(GOLD_COST) )
-        return notify_fail(gender_self(me) + "身上的黃金不夠施展金咒。\n");
+    // 金咒的費用從錢莊存款扣，不用帶黃金在身上（使用者指示，2026-12-13）。
+    if( gold && me->query("bank_account") < GOLD_COST )
+        return notify_fail(gender_self(me) + "在錢莊的存款不夠施展金咒。\n");
 
     me->consume_stat("sen", SEN_COST);
-    if( gold ) me->pay_money(GOLD_COST);
+    if( gold ) me->add("bank_account", -GOLD_COST);
 
     name = target->query("name");
     // 顏色（使用者指示，2026-12-09）：強化之術暗紫、金咒亮黃、銀咒亮黑，其餘照預設色。
