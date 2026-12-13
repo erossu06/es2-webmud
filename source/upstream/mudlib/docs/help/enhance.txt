@@ -35,7 +35,7 @@
 　 　Dagger/Secondhand Dagger  18-75     100%       3
 　 　Needle/Secondhand Needle  18-75     100%       3
 　 　Pike/Secondhand Pike      26-132    190%       5
-　 　Staff                     10-130    250%       3
+　 　Staff/Secondhand Staff    10-130    250%       3
 　 　Sword/Secondhand Sword    15-110    150%       5
 　 　Twohanded Axe             15-260    300%       5
 　 　Twohanded Blade           14-210    300%       4
