@@ -410,6 +410,21 @@ label{display:block;margin:12px 0 5px;color:#b6c9bb}.form input,.form textarea{w
 .text-preview code{display:block;margin-top:4px;font-size:11px;color:#6f8077}
 .float-window.ui-settings{border-color:#6d5b2c;border-radius:10px;background:#0a120f}
 
+/* 撰寫文章視窗（公告欄 post、回覆、寫信） */
+.post-window{width:620px;height:480px;min-width:340px;min-height:280px;background:#0b1511}
+.post-window .side-title{display:flex;align-items:baseline;gap:10px;margin:0}
+.post-window .side-title small{font-family:ui-sans-serif,sans-serif;font-size:11px;color:#789085}
+.post-body{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.post-note{flex:none;margin:0;color:#789085;font-size:12px;line-height:1.5}
+.post-body textarea{flex:1;min-height:0;resize:none;padding:8px 10px;border:1px solid #31564a;border-radius:6px;background:#050806;color:var(--term-fg);font:inherit;font-size:var(--terminal-font-size,15px);line-height:1.6;white-space:pre-wrap}
+.post-body textarea:focus{outline:none;border-color:#548c77}
+.post-status{flex:none;color:#f0ce76;font-size:12px}
+.post-status[hidden]{display:none}
+.post-bar{display:flex;align-items:center;gap:6px;flex:none}
+.post-bar button{padding:4px 12px;font-size:12px;border-radius:6px;background:#0b1510;border-color:#31564a;color:#a9c7b1}
+.post-bar button.primary{border-color:#548c77;background:#1a3a2e;color:#dff8ed}
+.post-bar button:disabled{opacity:.4;cursor:default}
+
 /* 回報板（問題回報與建議） */
 .nav-item{position:relative}
 .nav-badge{position:absolute;right:10px;top:50%;transform:translateY(-50%);min-width:20px;padding:0 6px;border-radius:10px;background:#b23a2e;color:#fff;font:700 11px/18px ui-sans-serif,sans-serif;text-align:center}
