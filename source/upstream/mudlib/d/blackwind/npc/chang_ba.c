@@ -73,11 +73,26 @@ void init()
 
 // 被玩家打死：先留遺言，再橫刀自刎（取代一般的死亡訊息），屍體旁掉出張霸的人頭。
 // 其餘步驟與 std/char.c 的 die() 相同，只是不呼叫 COMBAT_D->announce(, "dead")。
+// 找出打倒張霸的玩家。最後一下傷害常是昏迷後自己扣的體力，
+// 那時 last_damage_giver() 會是張霸自己，所以再看耗盡精氣的人與正在交手的人。
+private object find_player_killer()
+{
+    object env = environment(), *cands = ({ last_damage_giver() });
+
+    if( mapp(query_exhausted()) ) cands += values(query_exhausted());
+    if( mapp(query_destroyed()) ) cands += values(query_destroyed());
+    if( arrayp(query_enemy()) ) cands += query_enemy();
+    foreach( mixed ob in cands )
+        if( objectp(ob) && userp(ob) && environment(ob) == env ) return ob;
+    return 0;
+}
+
 void die()
 {
-    object env = environment(), killer = last_damage_giver();
+    object env = environment(), killer;
 
     if( query_temp("blackwind/dying") ) return;   // 遺言說完前不重複處理
+    killer = find_player_killer();
     if( !objectp(env) || !objectp(killer) || !userp(killer) ) {
         ::die();
         return;
