@@ -73,7 +73,7 @@
 | 47 | 地府鬼卒 | Hell soldier | `custom/legacy_npc/hell_soldier.c` | 未能判定／— | 人類 | 軍人 | 25 | B | — | — |
 | 48 | 宇文嵐胥 | Yu wen | `d/chin/npc/yu_wen.c` | 未能判定／畫室內堂 | 人類 | 書生 | 20 | B | — | — |
 | 49 | 左國益 | Zuo guo yi | `custom/legacy_npc/zuo_guo_yi.c` | 未能判定／— | 人類 | 軍人 | 30 | B | — | — |
-| 50 | 李洪雲 | Lee hon-yun | `custom/legacy_npc/lee_hon_yun.c` | 未能判定／— | 夜叉族 | 武者 | 30 | B | 封山派（`fighter.fonxan`） | 主動攻擊 |
+| 50 | 李洪雲 | Lee hon-yun | `d/blackwind/npc/lee_hon_yun.c` | 黑風寨／東廂房 | 夜叉族 | 武者 | 30 | B | 封山派（`fighter.fonxan`） | 主動攻擊 |
 | 51 | 李瘋塵 | Lee fong chen | `custom/legacy_npc/lee_fong_chen.c` | 未能判定／— | 阿修羅族 | 武者 | 30 | B | — | 主動攻擊 |
 | 52 | 東方孤冥 | Dong-fang gu ming | `d/fengcheng/npc/dong_fang_gu_ming.c` | 未能判定／— | 人類 | 書生 | 65 | S | 玄天派（`scholar.sky`） | — |
 | 53 | 林育崙 | Lin yu lun | `d/ziyan/npc/lin_yu_lun.c` | 未能判定／— | 人類 | 軍人 | 30 | A | — | — |
@@ -147,9 +147,9 @@
 | 121 | 徐小惡 | Hsu xiao er | `d/chin/npc/hsu_xiao_er.c` | 黃家鏢局／— | 人類 | 盜賊 | 25 | B | （門派以後再補） | — |
 | 122 | 高風 | Kao fon | `d/swaylan/npc/kao_fon.c` | 黃家鏢局／練功房 | 形天族 | 武者 | 20 | B | — | — |
 | 123 | 黃天霸 | Huang tien-ba | `d/swaylan/npc/huang_tien_ba.c` | 黃家鏢局、茅山、文國縣／外廳、山林、清水鄉 | 夜叉族 | 武者 | 30 | A | 虎刀門（`fighter.tiger`） | — |
-| 124 | 張霸 | Chang ba | `custom/legacy_npc/chang_ba.c` | 黑風寨／山谷中 | 人類 | 武者 | 50 | A | 虎刀門（`fighter.tiger`） | — |
+| 124 | 張霸 | Chang ba | `d/blackwind/npc/chang_ba.c` | 黑風寨／山谷中 | 人類 | 武者 | 67 | S | 虎刀門（`fighter.tiger`） | — |
 | 125 | 蕭秋山 | Hsiao chu-san | `custom/legacy_npc/hsiao_chu_san.c` | 黑風寨／武器室 | 夜叉族 | 武者 | 30 | B | — | 主動攻擊 |
-| 126 | 閻狂風 | Yen kuang phon | `custom/legacy_npc/yen_kuang_phon.c` | 黑風寨／黑風寨大廳 | 夜叉族 | 武者 | 40 | B | 封山派（`fighter.fonxan`） | 主動攻擊 |
+| 126 | 閻狂風 | Yen kuang phon | `d/blackwind/npc/yen_kuang_phon.c` | 黑風寨／黑風寨大廳 | 夜叉族 | 武者 | 40 | B | 封山派（`fighter.fonxan`） | 主動攻擊 |
 | 127 | 林正陽 | Lin zheng yang | `d/mengjia/npc/lin_zheng_yang.c` | 茅山、孟家莊／小客棧 | 人類 | 道士 | 40 | A | 靈雲觀（`mao-shan.cloud`） | — |
 
 ## 尚未製作的裝備（NPC 身上先空著）

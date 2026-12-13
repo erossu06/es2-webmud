@@ -1,4 +1,5 @@
 // /d/qiaoyin_east/fork.c — 喬陰東郊（J12）。依使用者設計表（2026-11-16）。
+// 2026-12-13 使用者指示：這格就是舊站的林間道，房名、敘述改用舊站；northeast 接黑風山寨的小徑（d/blackwind/）。
 
 #include <room.h>
 
@@ -22,14 +23,18 @@ int do_pass(string arg)
 
 void create()
 {
-    set("short", "岔路口");
+    set("short", "林間道");
     set("long", @LONG
-路口立著一塊被磨得發白的界石，上頭的字跡早已難辨。路邊長著一大片半人高的草叢，草葉糾結成團，看不清底下藏著什麼；另一頭的小徑被踩得平整，隱約有藥草的苦香飄來，與荒草的氣味混在一處。
+這條道路南邊隱隱傳來水聲，似乎有個水源，但是南邊長滿高大的樹木和密集的草叢，要走過去可能不容易，東北邊林間可以看到有條小徑通入北邊森林。
 LONG
     );
     set("exits", ([
         "westup" : __DIR__"mountain_road",
         "south" : __DIR__"hut",
+        "northeast" : "/d/blackwind/trail",
+    ]));
+    set("objects", ([
+        __DIR__"npc/traveler" : 2,
     ]));
     set("detail/草叢", "草叢又高又密，底下卻有被人踩出來的痕跡，應該可以穿 (pass) 過去。\n");
     set("map/area", "喬陰東郊");
