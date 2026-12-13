@@ -61,6 +61,8 @@ def test_special_moves():
     assert '"southdown" : __DIR__"ferry_dock"' in read(W / 'ferry.c')
     assert '"northup" : __DIR__"ferry"' in read(W / 'ferry_dock.c')
     assert '"southwest" : __DIR__"boardwalk_e"' in read(W / 'three_way.c')
+    assert '"southwest" : __DIR__"boardwalk_w"' in read(W / 'boardwalk_e.c')
+    assert '"southwest" : __DIR__"ferry"' in read(W / 'boardwalk_w.c')
     assert '"south" : "/d/wutang/entrance"' in read(MUD / 'custom/zhenwu/room/gate.c')
 
 
