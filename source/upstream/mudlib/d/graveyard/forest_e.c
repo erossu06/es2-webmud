@@ -1,4 +1,4 @@
-// /d/graveyard/forest_e.c — 亂葬崗（F10）。房間敘述依設計表需求撰寫。
+// /d/graveyard/forest_e.c — 亂葬崗（F12）。房間敘述依設計表需求撰寫。
 
 #include <room.h>
 

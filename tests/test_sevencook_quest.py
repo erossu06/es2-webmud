@@ -20,6 +20,18 @@ def test_toad_needs_mist():
     assert '始終不肯冒出頭來' in s and 'toad = new(TOAD);' in s
 
 
+
+def test_toad_once_per_round():
+    # 每輪重生只出現一隻；叫出來才用掉霧氣記號（使用者定案，2026-12-13）。
+    s = read('d/chin/j48.c')
+    body = s[s.index('int do_touch'):s.index('void reset()')]
+    assert body.index('if( toad_spawned )') < body.index('toad = new(TOAD);')
+    assert body.index('toad = new(TOAD);') < body.index('me->delete_temp("chin/green_mist");')
+    assert body.count('delete_temp') == 1
+    assert '沼底的毒物似乎才剛被除去。' in body and '鼓著肚子死死地瞪著你' in body
+    reset = s[s.index('void reset()'):]
+    assert '::reset();' in reset and 'if( !objectp(toad) ) toad_spawned = 0;' in reset
+
 def test_cook_quest():
     s = read('d/chin/npc/mowen_cook.c')
     assert '#define QUEST_SKILL "sevencook"' in s and '"/d/chin/npc/obj/poison_frog_meat"' in s
