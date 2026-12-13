@@ -29,7 +29,9 @@ def test_daemon_only_trusts_clanset():
         body = s[s.index(fn):]
         body = body[:body.index('\n}\n')]
         assert '!from_clanset()' in body, fn
-    assert '#define ENTRANCE     "/d/snow/square_w"' in s
+    assert '#define ENTRANCE     "/d/snow/post_office"' in s
+    assert '#define LEFT_ROOM    "/d/snow/square_w"' in s
+    assert '便不知去向' not in s   # 離開時原地的人看不到敘述（使用者指示，2026-12-14）
     assert 'rs["gate"]->set("exits/out", "/d/snow/square");' in s
 
 
@@ -60,10 +62,12 @@ def test_twelve_room_templates():
 
 
 def test_entrance_hidden():
-    s = read('d/snow/square_w.c')
+    # 入口 2026-12-14 從雪亭鎮廣場西邊搬到雪亭驛（使用者指示）。
+    s = read('d/snow/post_office.c')
     assert 'replace_program' not in s
     assert 'wizardp(me) && !present("clan symbol", me)' in s
     assert 'checkin' not in s.split('LONG')[1]
+    assert 'checkin' not in read('d/snow/square_w.c')
 
 
 def test_symbol():
