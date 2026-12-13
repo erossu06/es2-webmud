@@ -14,8 +14,8 @@ setup_blade(int x, int y, int z, int r)
 	if( r < -x || r > 10 )
 		error("damage roll out of range.\n");
 
-	init_damage(x, y, z, r, "blade");
-	init_damage(x, y/2, z, r, "secondhand blade");
+	// 同一件武器拿主手或副手素質相同，兩手共用同一組（使用者指示，2026-12-13）。
+	init_damage(x, y, z, r, "blade", "secondhand blade");
 	init_damage(x, y*4/3, z*3/2, r, "twohanded blade");
 }
 

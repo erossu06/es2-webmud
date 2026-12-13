@@ -9,7 +9,7 @@ void create()
     set_name("精鋼短槍", ({ "steel short spear", "pike", "spear" }));
     set_weight(4800);
     init_damage(3, 10, 60, 2, "pike");
-    init_damage(3, 10, 30, 2, "secondhand pike");
+    init_damage(3, 10, 60, 2, "secondhand pike");
 
     if( !clonep() ) {
         set("wield_as", ({ "pike", "secondhand pike" }));

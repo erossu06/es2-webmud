@@ -14,8 +14,8 @@ setup_blunt(int x, int y, int z, int r)
 	if( r < -x || r > 10 )
 		error("damage roll out of range.\n");
 
-	init_damage(x, y, z, r, "blunt");
-	init_damage(x, y, z*2/3, r, "secondhand blunt");
+	// 同一件武器拿主手或副手素質相同，兩手共用同一組（使用者指示，2026-12-13）。
+	init_damage(x, y, z, r, "blunt", "secondhand blunt");
 	init_damage(x+1, y, z*2, r, "twohanded blunt");
 }
 

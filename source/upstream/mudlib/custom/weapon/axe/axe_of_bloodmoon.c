@@ -12,7 +12,7 @@ void create()
     set_name("\x1b[1;31m血月斧\x1b[m", ({ "axe of bloodmoon", "axe" }));
     set_weight(6900);
     init_damage(3, 14, 100, 5, "axe");
-    init_damage(3, 7, 100, 5, "secondhand axe");
+    init_damage(3, 14, 100, 5, "secondhand axe");
 
     if( !clonep() ) {
         set("wield_as", ({ "axe", "secondhand axe" }));

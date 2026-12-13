@@ -9,7 +9,7 @@ void create()
     set_name("青鋼短劍", ({ "iron sword", "sword" }));
     set_weight(5500);
     init_damage(2, 18, 90, 1, "sword");
-    init_damage(2, 9, 90, 1, "secondhand sword");
+    init_damage(2, 18, 90, 1, "secondhand sword");
 
     if( !clonep() ) {
         set("wield_as", ({ "sword", "secondhand sword" }));

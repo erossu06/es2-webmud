@@ -9,7 +9,7 @@ void create()
     set_name("\x1b[1;36m天都劍\x1b[m", ({ "heaven sword", "sword" }));
     set_weight(7200);
     init_damage(3, 15, 100, 4, "sword");
-    init_damage(3, 7, 100, 4, "secondhand sword");
+    init_damage(3, 15, 100, 4, "secondhand sword");
 
     if( !clonep() ) {
         set("wield_as", ({ "sword", "secondhand sword" }));

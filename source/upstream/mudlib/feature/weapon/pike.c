@@ -14,8 +14,8 @@ setup_pike(int x, int y, int z, int r)
 	if( r < -x || r > 20 )
 		error("damage roll out of range.\n");
 
-	init_damage(x, y, z, r, "pike");
-	init_damage(x, y, z/2, r, "secondhand pike");
+	// 同一件武器拿主手或副手素質相同，兩手共用同一組（使用者指示，2026-12-13）。
+	init_damage(x, y, z, r, "pike", "secondhand pike");
 	init_damage(x+1, y*4/3, z, r, "twohanded pike");
 }
 

@@ -9,7 +9,7 @@ void create()
     set_name("斷魂槍", ({ "spear of slaying", "pike" }));
     set_weight(7300);
     init_damage(3, 15, 90, 5, "pike");
-    init_damage(3, 15, 45, 5, "secondhand pike");
+    init_damage(3, 15, 90, 5, "secondhand pike");
 
     if( !clonep() ) {
         set("wield_as", ({ "pike", "secondhand pike" }));
