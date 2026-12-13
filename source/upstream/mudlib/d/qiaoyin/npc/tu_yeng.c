@@ -7,6 +7,7 @@ void create()
 {
     seteuid(getuid());
     set_name("杜言", ({ "tu yeng", "tu", "yeng" }));
+    set("nickname", "三畏先生");
     set_race("human");
     set_class("fighter");
     set_level(15);
