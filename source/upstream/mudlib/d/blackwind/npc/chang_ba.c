@@ -56,6 +56,7 @@ void create()
     carry_object("/custom/armor/armor/shoulder_armor")->wear();   // 藍鋼肩甲
     carry_object("/d/snowkeep/npc/obj/skin_gloves")->wear();   // 鹿皮手套
     carry_object("/custom/armor/cloth/yellow_suit")->wear();   // 黃短衫
+    carry_object("/custom/weapon/sword/daoist_sword");   // 指南劍（2026-12-13 使用者指示：身上帶著，不裝備）
 }
 
 // 跟玩家見面就催動瘋虎強盛勢。
