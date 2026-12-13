@@ -543,8 +543,8 @@
       "id": "/d/snow/mill",
       "label": "磨坊",
       "area": "雪亭鎮",
-      "x": 3,
-      "y": 1
+      "x": 4,
+      "y": 2
     },
     {
       "id": "/d/snow/ngate",
@@ -712,7 +712,8 @@
       "label": "榕樹上",
       "area": "雪亭鎮",
       "x": 0,
-      "y": 2
+      "y": 3,
+      "layer": "樹上"
     },
     {
       "id": "/d/snow/wgate",
@@ -1386,7 +1387,8 @@
       "label": "平台",
       "area": "迷霧森林",
       "x": 14,
-      "y": 12
+      "y": 11,
+      "layer": "平台"
     },
     {
       "id": "/d/oldpine/shrubs",
