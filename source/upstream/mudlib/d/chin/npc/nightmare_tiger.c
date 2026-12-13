@@ -45,4 +45,6 @@ void create()
     }));
     set_beast(8);   // 野獸強度（1～10），數值見 daemon/race/beast.c
     setup();
+    carry_object("/d/chin/npc/obj/tiger_armor");   // 破蠡虎皮
+    carry_object("/d/chin/npc/obj/tiger_heart");   // 虎心
 }
