@@ -32,6 +32,7 @@ void create()
         "刀在手更如虎添翼, 近年來不少高手魂飛虎紋刀下, 在武林中已\n"
         "是惡名昭彰, 他正滿臉邪氣惡狠狠地盯著你。\n");
     set("custom_faction", "fighter.tiger");   // 虎刀門（docs/martial_arts/門派武功對照表.md）
+    set("legacy_aggressive", 1);   // 2026-12-13 使用者指示：張霸是土匪，見到房間裡的玩家都會出手
     set_attr("cor", 45);
     set_attr("str", 40);
     set_attr("con", 60);   // 根骨 60
@@ -74,8 +75,9 @@ void init()
 // 其餘步驟與 std/char.c 的 die() 相同，只是不呼叫 COMBAT_D->announce(, "dead")。
 void die()
 {
-    object env = environment(), corpse, head, killer = last_damage_giver();
+    object env = environment(), killer = last_damage_giver();
 
+    if( query_temp("blackwind/dying") ) return;   // 遺言說完前不重複處理
     if( !objectp(env) || !objectp(killer) || !userp(killer) ) {
         ::die();
         return;
@@ -90,7 +92,21 @@ void die()
     clear_condition();
     if( !living(this_object()) ) revive(1);
 
-    message_vision(CYN "$N說道﹕想我張霸縱橫一世﹐竟栽在你這毛頭小子手上﹐這顆人頭就拿去吧﹗\n" NOR, this_object());
+    set_temp("blackwind/dying", 1);
+    start_busy(10);
+    // 2026-12-13 使用者指示：遺言整句一行不換行，停 1 tick（2 秒）才自刎。
+    message_vision(CYN "$N說道﹕想我張霸縱橫一世﹐竟栽在你這毛頭小子手上﹐這顆人頭就拿去吧﹗\n" NOR, this_object(), 0, 1);   // 最後的 1：整句一行不換行
+    call_out("finish_death", 2, killer);
+}
+
+void finish_death(object killer)
+{
+    object env = environment(), corpse, head;
+
+    if( !objectp(env) ) {
+        destruct(this_object());
+        return;
+    }
     message_vision(HIR "\n$N把刀一橫﹐往自己脖子上一抹﹐鮮血噴濺﹐頹然倒地。\n\n" NOR, this_object());
 
     if( objectp(corpse = CHAR_D->make_corpse(this_object(), killer)) )
