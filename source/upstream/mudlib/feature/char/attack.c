@@ -387,9 +387,11 @@ attack (object opponent)
 
 void init()
 {
-    /* 阿修羅玩家與 NPC 相遇（任一方走進房間）時，可能主動 fight 對方。
-     * 雙方走進同一房間時 init() 會雙向呼叫，只在阿修羅這一側判定一次。 */
-    if( userp(this_object()) && !userp(this_player())
+    /* 阿修羅玩家與人（NPC 或其他玩家）相遇（任一方走進房間）時，可能主動 fight 對方。
+     * 雙方走進同一房間時 init() 會雙向呼叫，只在阿修羅這一側判定一次。
+     * 對玩家也只是比試，不下殺手（使用者指示，2026-12-13）。 */
+    if( userp(this_object()) && this_player() != this_object()
+    &&  living(this_player())
     &&  this_object()->query_race() == "ashura" )
 	COMBAT_D->auto_fight(this_object(), this_player(), "ashura");
 
