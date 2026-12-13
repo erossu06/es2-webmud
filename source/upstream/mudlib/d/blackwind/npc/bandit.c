@@ -1,8 +1,25 @@
-// /d/blackwind/npc/bandit.c — 黑風山寨 NPC：黑風寨土匪（黑風道）。
+// /d/blackwind/npc/bandit.c — 黑風山寨 NPC：黑風寨土匪（黑風道、山谷中）。
 // 區域文件見 docs/AREA_BLACKWIND.md。
 
 #include <npc.h>
 inherit F_FIGHTER;
+
+// 張霸動手時一起上（山谷中的兩個土匪；寨門口的沒有張霸，不受影響）。
+static void heart_beat()
+{
+    object boss, *enemy;
+
+    ::heart_beat();
+    if( !this_object() || !living(this_object()) || is_fighting() || !environment() ) return;
+    if( !objectp(boss = present("chang ba", environment())) || !boss->is_fighting() ) return;
+    enemy = boss->query_enemy();
+    foreach( object ob in enemy )
+        if( objectp(ob) && environment(ob) == environment() ) {
+            message_vision("$N大喝一聲﹐提刀衝上來助陣﹗\n", this_object());
+            kill_ob(ob);
+            break;
+        }
+}
 
 void create()
 {

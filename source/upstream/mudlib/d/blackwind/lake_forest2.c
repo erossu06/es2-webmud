@@ -16,6 +16,7 @@ LONG
         "west" : __DIR__"lakeside_e",
         "northwest" : __DIR__"lake_forest1",
         "south" : __DIR__"lake_forest3",
+        "north" : __DIR__"maze_s",
     ]));
     set("objects", ([
         __DIR__"npc/wild_horse" : 4,

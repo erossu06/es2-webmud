@@ -15,6 +15,7 @@ LONG
     set("exits", ([
         "south" : __DIR__"foothill",
         "north" : __DIR__"forest",
+        "east" : __DIR__"mist_wood1",
     ]));
     set("objects", ([
         __DIR__"npc/yellow_sparrow" : 3,

@@ -17,7 +17,7 @@ LONG
     ]));
     set("objects", ([
         __DIR__"npc/chang_ba" : 1,
-        __DIR__"npc/hill_bandit" : 2,
+        __DIR__"npc/bandit" : 2,
     ]));
     set("detail/石堆", "你方才就是從這堆亂石上翻過來的﹐往下 (down) 便能回到山壁外頭。\n");
     set("map/area", "黑風寨");

@@ -16,8 +16,9 @@ OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east', 'nort
 NOSTART = set('﹗！？﹖，﹐。﹒、；﹔：﹕」』）】〉》…')
 # 用指令進出、或一邊是機關的出口（另有專門的檢查）
 ONE_WAY = {('great_hall', 'out'), ('east_chamber', 'west'), ('west_chamber', 'east'), ('valley', 'down'),
-           ('side_yard', 'southwest'), ('foothill', 'enter')}
-NEW = {'tea_shed', 'forest_e1', 'forest_e2', 'forest_e3', 'rock_pile', 'side_yard', 'stone_steps', 'tunnel'}
+           ('side_yard', 'southwest'), ('foothill', 'enter'), ('weed_pile', 'east')}
+NEW = {'tea_shed', 'forest_e1', 'forest_e2', 'forest_e3', 'rock_pile', 'side_yard', 'stone_steps', 'tunnel',
+       'maze_s', 'mist_wood1', 'mist_wood2', 'swamp_n', 'forest_w0'}
 
 
 def read(p):
@@ -57,7 +58,7 @@ def rooms():
 
 
 def test_rooms_npcs_objects():
-    assert len(rooms()) == 46
+    assert len(rooms()) == 54
     for p in rooms():
         s = read(p)
         assert re.search(r'set\("map/area", "(黑森林|黑風山|黑風寨)"\);', s), p.stem
@@ -95,7 +96,8 @@ def test_link_and_new_route():
     assert 'add_action("do_climb", "climb")' in r and '(climb)' in r and '石堆' in long_of(B / 'rock_pile.c') or '亂石' in long_of(B / 'rock_pile.c')
     assert exits(B / 'valley.c') == {'down': 'rock_pile'}
     v = read(B / 'valley.c')
-    assert 'npc/chang_ba" : 1' in v and 'npc/hill_bandit" : 2' in v
+    assert 'npc/chang_ba" : 1' in v and 'npc/bandit" : 2' in v   # 張霸的手下也是黑風寨土匪（2026-12-13）
+    assert not (B / 'npc/hill_bandit.c').exists()
 
 
 def test_chang_ba():
@@ -137,9 +139,9 @@ def test_text_layout():
         for l in lines[1:]:
             assert l[0] not in NOSTART, (p.stem, l)
         assert not re.search(r'[（(][^（）()\n]{1,14}[）)]|[a-z]{3,}', t), p.stem
-        assert '天氣炎熱' not in t
         if p.stem in NEW:
             assert 3 <= len(lines) <= 4 and width(lines[-1]) >= 12, (p.stem, lines)
+    assert '天氣炎熱' in long_of(B / 'country_road.c')   # 使用者決定舊文不改（2026-12-13）
     for typo in ['適為了', '是乎', '使的', '堆在著裡', '燒的不成樣']:
         assert not any(typo in long_of(p) for p in rooms()), typo
 
@@ -147,9 +149,36 @@ def test_text_layout():
 def test_web_map():
     g = json.loads(read(ROOT / 'web/world_static_map.json'))
     ids = [n for n in g['nodes'] if n['id'].startswith('/d/blackwind/')]
-    assert len(ids) == 46
+    assert len(ids) == 54
     pos = [(n['x'], n['y'], n.get('layer')) for n in ids]
     assert len(pos) == len(set(pos))
     assert any(e['from'] == '/d/qiaoyin_east/fork' and e['to'] == '/d/blackwind/trail' for e in g['edges'])
     labels = {n['id']: n['label'] for n in g['nodes']}
     assert labels['/d/qiaoyin_east/outside'] == '奉茶亭' and labels['/d/qiaoyin_east/fork'] == '林間道'
+
+
+def test_weed_pile_and_ghost_forests():
+    # 雜草堆在山腳下，pass 雜草進去；雜草堆 east 回山腳下（2026-12-13）
+    f = read(B / 'foothill.c')
+    assert 'add_action("do_pass", "pass")' in f and '(pass)' in f and '__DIR__"weed_pile"' in f
+    assert exits(B / 'weed_pile.c') == {'east': 'foothill'}
+    assert 'west' not in exits(B / 'country_road.c')
+    # 預覽裡的虛線森林格都做成房間；兩間各放四隻動物
+    for a, d, b in [('maze1', 'west', 'maze_w'), ('maze2', 'south', 'maze_s'), ('lake_forest2', 'north', 'maze_s'),
+                    ('maze3', 'east', 'maze_e'), ('maze4', 'southeast', 'maze_e'), ('maze3', 'south', 'maze_s2'),
+                    ('forest_path', 'east', 'mist_wood1'), ('forest', 'east', 'mist_wood2'),
+                    ('swamp', 'north', 'swamp_n'), ('forest_w1', 'west', 'forest_w0')]:
+        assert exits(B / (a + '.c'))[d] == b, (a, d)
+    assert 'npc/wild_boar" : 4' in read(B / 'mist_wood1.c') and 'npc/macaque" : 4' in read(B / 'swamp_n.c')
+
+
+def test_thunder_hammer():
+    s = read(MUD / 'daemon/skill/thunder_hammer.c')
+    assert s.count('"name":') == 6
+    assert 'ma_coef  = 0;' in s and 'mm_start = 1;' in s and 'mm_minus = 0;' in s and 'mm_coef  = 10;' in s
+    assert 'art_bonus = 0;' in s and 'perform' not in s and 'apply/' not in s
+    assert '"thunder hammer":"天雷鎚法"' in read(MUD / 'data/chinese.o')
+    assert (MUD / 'docs/help/thunder_hammer.txt').exists()
+    assert (ROOT / 'docs/martial_arts/共通_天雷鎚法.md').exists()
+    n = read(B / 'npc/sen_chun.c')
+    assert 'improve_skill_exact("thunder hammer"' in n

@@ -4469,326 +4469,382 @@
       "id": "/d/blackwind/banyan1",
       "label": "老榕道",
       "area": "黑風寨",
-      "x": 13,
-      "y": -18
+      "x": 15,
+      "y": -20
     },
     {
       "id": "/d/blackwind/banyan2",
       "label": "老榕道",
       "area": "黑風寨",
-      "x": 13,
-      "y": -19
+      "x": 15,
+      "y": -21
     },
     {
       "id": "/d/blackwind/clearing",
       "label": "林間空地",
       "area": "黑森林",
-      "x": 11,
-      "y": 2
+      "x": 12,
+      "y": -3
     },
     {
       "id": "/d/blackwind/country_road",
       "label": "鄉間小路",
       "area": "黑風山",
-      "x": 12,
-      "y": -7
+      "x": 14,
+      "y": -10
     },
     {
       "id": "/d/blackwind/courtyard",
       "label": "庭院",
       "area": "黑風寨",
-      "x": 15,
-      "y": -22
+      "x": 17,
+      "y": -24
     },
     {
       "id": "/d/blackwind/dirt_path",
       "label": "泥土小徑",
       "area": "黑風山",
-      "x": 13,
-      "y": -6
+      "x": 15,
+      "y": -9
     },
     {
       "id": "/d/blackwind/dungeon",
       "label": "地牢",
       "area": "黑風寨",
-      "x": 16,
-      "y": -25,
+      "x": 18,
+      "y": -27,
       "layer": "地下"
     },
     {
       "id": "/d/blackwind/east_chamber",
       "label": "廂房",
       "area": "黑風寨",
-      "x": 16,
-      "y": -21
+      "x": 18,
+      "y": -23
     },
     {
       "id": "/d/blackwind/east_corridor",
       "label": "東側廂道",
       "area": "黑風寨",
-      "x": 15,
-      "y": -21
+      "x": 17,
+      "y": -23
     },
     {
       "id": "/d/blackwind/foothill",
       "label": "山腳下",
       "area": "黑風山",
-      "x": 12,
-      "y": -8
+      "x": 14,
+      "y": -11
     },
     {
       "id": "/d/blackwind/forest",
       "label": "森林",
       "area": "黑風山",
-      "x": 12,
-      "y": -10
+      "x": 14,
+      "y": -13
     },
     {
       "id": "/d/blackwind/forest_e1",
       "label": "森林中",
       "area": "黑森林",
-      "x": 12,
-      "y": -2
+      "x": 14,
+      "y": -5
     },
     {
       "id": "/d/blackwind/forest_e2",
       "label": "森林中",
       "area": "黑森林",
-      "x": 12,
-      "y": -3
+      "x": 14,
+      "y": -6
     },
     {
       "id": "/d/blackwind/forest_e3",
+      "label": "森林中",
+      "area": "黑森林",
+      "x": 15,
+      "y": -7
+    },
+    {
+      "id": "/d/blackwind/forest_path",
+      "label": "森林小徑",
+      "area": "黑風山",
+      "x": 14,
+      "y": -12
+    },
+    {
+      "id": "/d/blackwind/forest_w0",
+      "label": "森林中",
+      "area": "黑森林",
+      "x": 9,
+      "y": -5
+    },
+    {
+      "id": "/d/blackwind/forest_w1",
+      "label": "森林中",
+      "area": "黑森林",
+      "x": 10,
+      "y": -5
+    },
+    {
+      "id": "/d/blackwind/forest_w2",
+      "label": "森林中",
+      "area": "黑森林",
+      "x": 11,
+      "y": -5
+    },
+    {
+      "id": "/d/blackwind/great_hall",
+      "label": "黑風寨大廳",
+      "area": "黑風寨",
+      "x": 16,
+      "y": -21
+    },
+    {
+      "id": "/d/blackwind/hill_road",
+      "label": "小山路",
+      "area": "黑風山",
+      "x": 14,
+      "y": -14
+    },
+    {
+      "id": "/d/blackwind/knoll",
+      "label": "小丘陵",
+      "area": "黑森林",
+      "x": 12,
+      "y": -4
+    },
+    {
+      "id": "/d/blackwind/lake_forest1",
       "label": "森林中",
       "area": "黑森林",
       "x": 12,
       "y": -6
     },
     {
-      "id": "/d/blackwind/forest_path",
-      "label": "森林小徑",
-      "area": "黑風山",
-      "x": 12,
-      "y": -9
-    },
-    {
-      "id": "/d/blackwind/forest_w1",
-      "label": "森林中",
-      "area": "黑森林",
-      "x": 7,
-      "y": -2
-    },
-    {
-      "id": "/d/blackwind/forest_w2",
-      "label": "森林中",
-      "area": "黑森林",
-      "x": 8,
-      "y": -2
-    },
-    {
-      "id": "/d/blackwind/great_hall",
-      "label": "黑風寨大廳",
-      "area": "黑風寨",
-      "x": 14,
-      "y": -19
-    },
-    {
-      "id": "/d/blackwind/hill_road",
-      "label": "小山路",
-      "area": "黑風山",
-      "x": 12,
-      "y": -11
-    },
-    {
-      "id": "/d/blackwind/knoll",
-      "label": "小丘陵",
-      "area": "黑森林",
-      "x": 11,
-      "y": 1
-    },
-    {
-      "id": "/d/blackwind/lake_forest1",
-      "label": "森林中",
-      "area": "黑森林",
-      "x": 9,
-      "y": -3
-    },
-    {
       "id": "/d/blackwind/lake_forest2",
       "label": "森林中",
       "area": "黑森林",
-      "x": 12,
-      "y": 0
+      "x": 13,
+      "y": -5
     },
     {
       "id": "/d/blackwind/lake_forest3",
       "label": "森林中",
       "area": "黑森林",
-      "x": 12,
-      "y": 1
+      "x": 13,
+      "y": -4
     },
     {
       "id": "/d/blackwind/lakeside_e",
       "label": "湖畔",
       "area": "黑森林",
-      "x": 9,
-      "y": -2
+      "x": 12,
+      "y": -5
     },
     {
       "id": "/d/blackwind/lakeside_nw",
       "label": "湖畔",
       "area": "黑森林",
-      "x": 8,
-      "y": -3
+      "x": 11,
+      "y": -6
     },
     {
       "id": "/d/blackwind/maze1",
       "label": "森林中",
       "area": "黑森林",
-      "x": 9,
-      "y": -4
+      "x": 12,
+      "y": -7
     },
     {
       "id": "/d/blackwind/maze2",
       "label": "森林中",
       "area": "黑森林",
-      "x": 11,
-      "y": -4
+      "x": 13,
+      "y": -7
     },
     {
       "id": "/d/blackwind/maze3",
       "label": "森林中",
       "area": "黑森林",
-      "x": 12,
-      "y": -4
+      "x": 14,
+      "y": -7
     },
     {
       "id": "/d/blackwind/maze4",
       "label": "森林中",
       "area": "黑森林",
-      "x": 12,
-      "y": -5
+      "x": 14,
+      "y": -8
+    },
+    {
+      "id": "/d/blackwind/maze_e",
+      "label": "森林中",
+      "area": "黑森林",
+      "x": 16,
+      "y": -7
+    },
+    {
+      "id": "/d/blackwind/maze_s",
+      "label": "森林中",
+      "area": "黑森林",
+      "x": 13,
+      "y": -6
+    },
+    {
+      "id": "/d/blackwind/maze_s2",
+      "label": "森林中",
+      "area": "黑森林",
+      "x": 15,
+      "y": -6
+    },
+    {
+      "id": "/d/blackwind/maze_w",
+      "label": "森林中",
+      "area": "黑森林",
+      "x": 11,
+      "y": -7
     },
     {
       "id": "/d/blackwind/mid_slope",
       "label": "半山腰",
       "area": "黑風山",
-      "x": 13,
+      "x": 15,
+      "y": -15
+    },
+    {
+      "id": "/d/blackwind/mist_wood1",
+      "label": "森林",
+      "area": "黑風山",
+      "x": 15,
       "y": -12
+    },
+    {
+      "id": "/d/blackwind/mist_wood2",
+      "label": "森林",
+      "area": "黑風山",
+      "x": 15,
+      "y": -13
     },
     {
       "id": "/d/blackwind/passage",
       "label": "地下通道",
       "area": "黑風寨",
-      "x": 16,
-      "y": -24,
+      "x": 18,
+      "y": -26,
       "layer": "地下"
     },
     {
       "id": "/d/blackwind/rock_pile",
       "label": "亂石堆",
       "area": "黑森林",
-      "x": 10,
-      "y": -8
+      "x": 13,
+      "y": -9
     },
     {
       "id": "/d/blackwind/side_yard",
       "label": "偏院",
       "area": "黑風寨",
-      "x": 14,
-      "y": -20
+      "x": 16,
+      "y": -22
     },
     {
       "id": "/d/blackwind/stone_steps",
       "label": "小石屋",
       "area": "黑風寨",
-      "x": 15,
-      "y": -23
+      "x": 17,
+      "y": -25
     },
     {
       "id": "/d/blackwind/summit",
       "label": "山頂",
       "area": "黑風山",
-      "x": 13,
-      "y": -13
+      "x": 15,
+      "y": -16
     },
     {
       "id": "/d/blackwind/summit_path",
       "label": "山頂小徑",
       "area": "黑風山",
-      "x": 13,
-      "y": -15
+      "x": 15,
+      "y": -17
     },
     {
       "id": "/d/blackwind/swamp",
       "label": "沼澤",
       "area": "黑森林",
-      "x": 7,
-      "y": -3
+      "x": 10,
+      "y": -6
+    },
+    {
+      "id": "/d/blackwind/swamp_n",
+      "label": "森林中",
+      "area": "黑森林",
+      "x": 10,
+      "y": -7
     },
     {
       "id": "/d/blackwind/tea_shed",
       "label": "茶棚",
       "area": "黑風山",
-      "x": 11,
-      "y": -8
+      "x": 15,
+      "y": -11
     },
     {
       "id": "/d/blackwind/trail",
       "label": "小徑",
       "area": "黑森林",
-      "x": 8,
-      "y": 0
+      "x": 11,
+      "y": -4
     },
     {
       "id": "/d/blackwind/tunnel",
       "label": "地道",
       "area": "黑風寨",
-      "x": 15,
-      "y": -23,
+      "x": 17,
+      "y": -25,
       "layer": "地下"
     },
     {
       "id": "/d/blackwind/up_path",
       "label": "上山小徑",
       "area": "黑風山",
-      "x": 12,
-      "y": -12
+      "x": 14,
+      "y": -15
     },
     {
       "id": "/d/blackwind/valley",
       "label": "山谷中",
       "area": "黑風寨",
-      "x": 9,
-      "y": -9
+      "x": 12,
+      "y": -10
     },
     {
       "id": "/d/blackwind/weed_pile",
       "label": "雜草堆",
       "area": "黑風山",
-      "x": 11,
-      "y": -7
+      "x": 13,
+      "y": -11
     },
     {
       "id": "/d/blackwind/west_chamber",
       "label": "廂房",
       "area": "黑風寨",
-      "x": 14,
-      "y": -21
+      "x": 16,
+      "y": -23
     },
     {
       "id": "/d/blackwind/wind_road1",
       "label": "黑風道",
       "area": "黑風寨",
-      "x": 13,
-      "y": -16
+      "x": 15,
+      "y": -18
     },
     {
       "id": "/d/blackwind/wind_road2",
       "label": "黑風道",
       "area": "黑風寨",
-      "x": 13,
-      "y": -17
+      "x": 15,
+      "y": -19
     }
   ],
   "edges": [
@@ -12881,12 +12937,6 @@
       "resolved": true
     },
     {
-      "from": "/d/blackwind/country_road",
-      "to": "/d/blackwind/weed_pile",
-      "direction": "west",
-      "resolved": true
-    },
-    {
       "from": "/d/blackwind/courtyard",
       "to": "/d/blackwind/east_corridor",
       "direction": "south",
@@ -12965,6 +13015,12 @@
       "resolved": true
     },
     {
+      "from": "/d/blackwind/forest",
+      "to": "/d/blackwind/mist_wood2",
+      "direction": "east",
+      "resolved": true
+    },
+    {
       "from": "/d/blackwind/forest_e1",
       "to": "/d/blackwind/forest_w2",
       "direction": "west",
@@ -13013,6 +13069,18 @@
       "resolved": true
     },
     {
+      "from": "/d/blackwind/forest_path",
+      "to": "/d/blackwind/mist_wood1",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/forest_w0",
+      "to": "/d/blackwind/forest_w1",
+      "direction": "east",
+      "resolved": true
+    },
+    {
       "from": "/d/blackwind/forest_w1",
       "to": "/d/blackwind/swamp",
       "direction": "north",
@@ -13022,6 +13090,12 @@
       "from": "/d/blackwind/forest_w1",
       "to": "/d/blackwind/forest_w2",
       "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/forest_w1",
+      "to": "/d/blackwind/forest_w0",
+      "direction": "west",
       "resolved": true
     },
     {
@@ -13115,6 +13189,12 @@
       "resolved": true
     },
     {
+      "from": "/d/blackwind/lake_forest2",
+      "to": "/d/blackwind/maze_s",
+      "direction": "north",
+      "resolved": true
+    },
+    {
       "from": "/d/blackwind/lake_forest3",
       "to": "/d/blackwind/lake_forest2",
       "direction": "north",
@@ -13175,6 +13255,12 @@
       "resolved": true
     },
     {
+      "from": "/d/blackwind/maze1",
+      "to": "/d/blackwind/maze_w",
+      "direction": "west",
+      "resolved": true
+    },
+    {
       "from": "/d/blackwind/maze2",
       "to": "/d/blackwind/maze1",
       "direction": "west",
@@ -13184,6 +13270,12 @@
       "from": "/d/blackwind/maze2",
       "to": "/d/blackwind/maze3",
       "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/maze2",
+      "to": "/d/blackwind/maze_s",
+      "direction": "south",
       "resolved": true
     },
     {
@@ -13199,6 +13291,18 @@
       "resolved": true
     },
     {
+      "from": "/d/blackwind/maze3",
+      "to": "/d/blackwind/maze_e",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/maze3",
+      "to": "/d/blackwind/maze_s2",
+      "direction": "south",
+      "resolved": true
+    },
+    {
       "from": "/d/blackwind/maze4",
       "to": "/d/blackwind/maze3",
       "direction": "south",
@@ -13211,6 +13315,48 @@
       "resolved": true
     },
     {
+      "from": "/d/blackwind/maze4",
+      "to": "/d/blackwind/maze_e",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/maze_e",
+      "to": "/d/blackwind/maze3",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/maze_e",
+      "to": "/d/blackwind/maze4",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/maze_s",
+      "to": "/d/blackwind/maze2",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/maze_s",
+      "to": "/d/blackwind/lake_forest2",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/maze_s2",
+      "to": "/d/blackwind/maze3",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/maze_w",
+      "to": "/d/blackwind/maze1",
+      "direction": "east",
+      "resolved": true
+    },
+    {
       "from": "/d/blackwind/mid_slope",
       "to": "/d/blackwind/up_path",
       "direction": "westdown",
@@ -13220,6 +13366,18 @@
       "from": "/d/blackwind/mid_slope",
       "to": "/d/blackwind/summit",
       "direction": "northup",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/mist_wood1",
+      "to": "/d/blackwind/forest_path",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/mist_wood2",
+      "to": "/d/blackwind/forest",
+      "direction": "west",
       "resolved": true
     },
     {
@@ -13301,6 +13459,18 @@
       "resolved": true
     },
     {
+      "from": "/d/blackwind/swamp",
+      "to": "/d/blackwind/swamp_n",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/swamp_n",
+      "to": "/d/blackwind/swamp",
+      "direction": "south",
+      "resolved": true
+    },
+    {
       "from": "/d/blackwind/tea_shed",
       "to": "/d/blackwind/foothill",
       "direction": "out",
@@ -13350,7 +13520,7 @@
     },
     {
       "from": "/d/blackwind/weed_pile",
-      "to": "/d/blackwind/country_road",
+      "to": "/d/blackwind/foothill",
       "direction": "east",
       "resolved": true
     },
@@ -13412,6 +13582,12 @@
       "from": "/d/blackwind/rock_pile",
       "to": "/d/blackwind/valley",
       "direction": "climb",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/foothill",
+      "to": "/d/blackwind/weed_pile",
+      "direction": "pass",
       "resolved": true
     },
     {

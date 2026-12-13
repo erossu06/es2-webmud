@@ -15,6 +15,7 @@ LONG
     set("exits", ([
         "north" : __DIR__"swamp",
         "east" : __DIR__"forest_w2",
+        "west" : __DIR__"forest_w0",
     ]));
     set("map/area", "黑森林");
     setup();

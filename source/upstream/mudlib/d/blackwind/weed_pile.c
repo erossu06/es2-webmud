@@ -13,7 +13,7 @@ void create()
 LONG
     );
     set("exits", ([
-        "east" : __DIR__"country_road",
+        "east" : __DIR__"foothill",
     ]));
     set("objects", ([
         __DIR__"npc/injured_man" : 1,

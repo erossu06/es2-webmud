@@ -15,6 +15,7 @@ LONG
     set("exits", ([
         "east" : __DIR__"lakeside_nw",
         "south" : __DIR__"forest_w1",
+        "north" : __DIR__"swamp_n",
     ]));
     set("objects", ([
         __DIR__"npc/wild_duck" : 4,

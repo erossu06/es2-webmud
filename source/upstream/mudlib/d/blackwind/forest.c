@@ -15,6 +15,7 @@ LONG
     set("exits", ([
         "south" : __DIR__"forest_path",
         "north" : __DIR__"hill_road",
+        "east" : __DIR__"mist_wood2",
     ]));
     set("objects", ([
         __DIR__"npc/wild_tiger" : 1,

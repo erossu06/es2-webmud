@@ -15,6 +15,7 @@ LONG
     set("exits", ([
         "east" : __DIR__"maze2",
         "south" : __DIR__"lake_forest1",
+        "west" : __DIR__"maze_w",
     ]));
     set("map/area", "黑森林");
     setup();
