@@ -9,7 +9,7 @@ void create()
     set_name("殘煙劍", ({ "legendary sword of smoke", "sword" }));
     set_weight(6200);
     init_damage(2, 20, 100, 2, "sword");
-    init_damage(2, 10, 100, 2, "secondhand sword");
+    init_damage(2, 20, 100, 2, "secondhand sword");
 
     if( !clonep() ) {
         set("wield_as", ({ "sword", "secondhand sword" }));

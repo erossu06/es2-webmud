@@ -9,7 +9,7 @@ void create()
     set_name("\x1b[1;35m紫薇伏龍刀\x1b[m", ({ "purple dragon blade", "blade" }));
     set_weight(6100);
     init_damage(3, 12, 90, 5, "blade");
-    init_damage(3, 6, 90, 5, "secondhand blade");
+    init_damage(3, 12, 90, 5, "secondhand blade");
 
     if( !clonep() ) {
         set("wield_as", ({ "secondhand blade", "blade" }));

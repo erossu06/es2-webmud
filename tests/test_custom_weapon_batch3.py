@@ -59,6 +59,6 @@ def test_special_cases():
     s = read(W / 'sword' / 'heaven_sword.c')
     assert '"sword");' in s and '"secondhand sword");' in s
     assert 'apply_weapon/secondhand sword' in s and 'apply_weapon/sword"' not in s
-    assert 'init_damage(2, 5, 50, 0, "secondhand sword");' in read(W / 'sword' / 'black_shortsword.c')
+    assert 'init_damage(2, 10, 50, 0, "secondhand sword");' in read(W / 'sword' / 'black_shortsword.c')
     assert 'set_name("\\x1b[1;37m洗銀劍\\x1b[m"' in read(W / 'sword' / 'silver_sword.c')
     assert (W / 'dagger' / 'dagger_of_frost_edge.c').exists()

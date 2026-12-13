@@ -3,7 +3,8 @@ description: 強化之術（enhance）。劍甲門的法術類技能，安裝在
              （enable magic with enhance），以 conjure 施展銀咒（silver mark）、
              金咒（gold mark），重新隨機決定武器的傷害力。
 design: docs/martial_arts/劍甲門_強化之術.md（2026-11-14）
-note: 兩種咒每次都消耗 20 點神，金咒另付 2.5 兩黃金；金咒不會損毀武器、不給技能經驗。
+note: 單手與副手只抽一次、共用同一組素質；雙手另外抽（2026-12-13）。
+      兩種咒每次都消耗 20 點神，金咒另付 2.5 兩黃金；金咒不會損毀武器、不給技能經驗。
       銀咒非獨一無二的武器有機會損毀，機率 50% - 靈性/4 - 技能/5，最低 10%。
       銀咒的技能經驗用標準悟性公式（COMBAT_D->int_formula_exp）。
 ---*/
@@ -95,22 +96,33 @@ private int is_weapon(object ob)
     return 0;
 }
 
-// 武器的主要技能（顯示結果用）。
-private string main_skill(object ob)
+// 顯示強化後的傷害力：單手與副手共用一行，雙手另一行（2026-12-13）。
+private void report_damage(object me, object ob)
 {
-    mixed sk = ob->query("wield_as");
+    mapping dmg = ob->query("damage");
+    class damage_parameter dp;
+    string sk, label, *lines = ({});
 
-    if( arrayp(sk) ) sk = sizeof(sk) ? sk[0] : 0;
-    if( stringp(sk) && classp(ob->query("damage/" + sk)) ) return sk;
-    foreach(sk in keys(ob->query("damage")))
-        if( classp(ob->query("damage/" + sk)) ) return sk;
-    return 0;
+    foreach(sk in sort_array(keys(dmg), 1)) {
+        if( undefinedp(limits[sk]) || !classp(dp = dmg[sk]) ) continue;
+        if( sk[0..10] == "secondhand " ) {
+            if( !undefinedp(dmg[sk[11..]]) ) continue;
+            label = "副手";
+        } else if( sk[0..9] == "twohanded " ) label = "雙手";
+        else label = undefinedp(dmg["secondhand " + sk]) ? "單手" : "單手、副手";
+        lines += ({ sprintf("　%s：傷害力 %d - %d（力量修正 %d%%，乘數等級 %d）\n", label,
+            dp->roll + dp->multipler, dp->roll + dp->multipler * dp->range,
+            dp->bonus, dp->multipler) });
+    }
+    if( !sizeof(lines) ) return;
+    tell_object(me, ob->query("name") + "的品質變了：\n" + implode(lines, ""));
 }
 
 int conjure_magic(object me, string spell, object target)
 {
-    string cname, name, sk, main;
+    string cname, name, sk;
     int gold;
+    mapping dmg;
     class damage_parameter dp;
 
     if( spell == "silver_mark" ) { cname = "銀咒"; gold = 0; }
@@ -138,16 +150,19 @@ int conjure_magic(object me, string spell, object target)
     message_vision("$N手捏法訣，對著" + name + "唸動" + MAG "強化之術" NOR "中的「"
         + (gold ? HIY : HIK) + cname + NOR "」。\n", me, 0, 1);
 
-    // 重骰：每一種武器技能各自重新抽（沒有保底，可能變好也可能變差）。
-    foreach(sk in keys(target->query("damage"))) {
+    // 重骰（使用者指示，2026-12-13）：同一件武器拿主手或副手素質必須相同，
+    // 所以單手與副手只抽一次、共用同一組；雙手另外抽（雙手本來就可以不同）。
+    // 只能拿副手的武器（沒有單手那組）才單獨抽副手。
+    dmg = target->query("damage");
+    foreach(sk in keys(dmg)) {
         if( undefinedp(limits[sk]) ) continue;
-        target->set("damage/" + sk, reroll(limits[sk]));
+        if( sk[0..10] == "secondhand " && !undefinedp(dmg[sk[11..]]) ) continue;
+        dp = reroll(limits[sk]);
+        target->set("damage/" + sk, dp);
+        if( !undefinedp(dmg["secondhand " + sk]) )
+            target->set("damage/secondhand " + sk, dp);
     }
-    main = main_skill(target);
-    if( main && classp(dp = target->query("damage/" + main)) )
-        tell_object(me, sprintf("%s的品質變了，傷害力 %d - %d（力量修正 %d%%，乘數等級 %d）。\n",
-            name, dp->roll + dp->multipler, dp->roll + dp->multipler * dp->range,
-            dp->bonus, dp->multipler));
+    report_damage(me, target);
 
     if( gold ) return 1;
 

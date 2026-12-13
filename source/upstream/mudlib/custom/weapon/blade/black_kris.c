@@ -9,7 +9,7 @@ void create()
     set_name("黑風刀", ({ "black kris", "blade", "kris" }));
     set_weight(8500);
     init_damage(2, 13, 80, 0, "blade");
-    init_damage(2, 6, 80, 0, "secondhand blade");
+    init_damage(2, 13, 80, 0, "secondhand blade");
 
     if( !clonep() ) {
         set("wield_as", ({ "blade", "secondhand blade" }));
