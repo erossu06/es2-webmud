@@ -3,7 +3,7 @@
 inherit ROOM;
 
 // 當鋪（docs/PAWNSHOP_NETWORK.md）：倉庫由 HOCKSHOP_D 管理。賣斷的物品上架到這一間當鋪自己的
-// 貨品倉庫並疊加，各當鋪的貨物互不相通、每間最多 50 項（2026-12-13）；典當物任何一間當鋪都能贖回。
+// 貨品倉庫並疊加，各當鋪的貨物互不相通、每間最多 50 項（2026-12-13）；典當物只能在當的那一間贖回。
 #define HOCKSHOP_D "/daemon/misc/hockshop_d"
 
 static object storage;
@@ -112,13 +112,18 @@ int do_pawn(string arg)
 
     pay_player(this_player(), value * 60 / 100);
 
+    // 典當物記下是哪一間當鋪收的：在哪間當就只能在哪間贖回（使用者定案，2026-12-13）。
+    ob->set("hockshop_shop", base_name(this_object()));
     HOCKSHOP_D->add_pawned(ob);
     stamp = new(__DIR__"obj/pawn_stamp");
     stamp->set("pawned_item", ob);
+    stamp->set("pawn_shop", base_name(this_object()));
+    stamp->set("pawn_shop_name", query("short"));
     stamp->set("long", "茲收到\n    " + this_player()->name(1)
         + "典當" + ob->name() + "乙" + ob->query("unit")
         + "訖﹐破爛缺損不堪。\n    贖回 (retrieve) 應付" + value_string(value * 120/100)
-        + "整﹐一手交錢﹐一手交貨。\n");
+        + "整﹐一手交錢﹐一手交貨。\n    憑票限至本號贖取﹐他店概不受理。\n                        "
+        + query("short") + "\n");
     stamp->move(this_player());
 
     return 1;
@@ -192,9 +197,14 @@ int do_retrieve(string arg)
         return 1;
     }
 
-    // 典當倉庫各店共用：任何一間都能贖回。
     if( !present(ob, HOCKSHOP_D->query_pawn_storage()) || !ob->query("hockshop_pawned") )
         return fail("這張當票上的典物已經不在當鋪裡了。\n");
+
+    // 在哪間當就只能在哪間贖回（使用者定案，2026-12-13）。改版前當的東西沒有記店家，哪一間都能贖。
+    if( stringp(ob->query("hockshop_shop")) && ob->query("hockshop_shop") != base_name(this_object()) )
+        return fail("掌櫃接過當票瞧了瞧﹐搖頭道﹕這不是小號開的當票﹐客官請到"
+            + (stamp->query("pawn_shop_name") ? stamp->query("pawn_shop_name") : "原來那家當鋪")
+            + "去贖吧。\n");
 
     value = (int)ob->query("value") * 120 / 100;
     if( (int)this_player()->can_afford(value) != 1 )
@@ -205,6 +215,7 @@ int do_retrieve(string arg)
 
     this_player()->pay_money(value);
     ob->delete("hockshop_pawned");
+    ob->delete("hockshop_shop");
     ob->delete("hockshop_seq");
     ob->delete("hockshop_key");
     if( !ob->move(this_player()) ) ob->move(environment(this_player()));
@@ -251,7 +262,9 @@ int do_list(string arg)
     if( arg && !shown && !wizardp(this_player()) )
         return fail("當鋪裡現在沒有可供出售的貨物。\n");
     if( wizardp(this_player()) ) {
-        object *pawned = HOCKSHOP_D->query_pawned();
+        // 只列這一間收的典當物（改版前當的、沒有記店家的也列出來）。
+        object *pawned = filter_array(HOCKSHOP_D->query_pawned(),
+            (: !stringp($1->query("hockshop_shop")) || $1->query("hockshop_shop") == base_name(this_object()) :));
         mapping kinds = ([]);
         string *order = ({}), key;
 

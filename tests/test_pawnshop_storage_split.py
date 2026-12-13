@@ -52,3 +52,12 @@ def test_each_shop_has_own_goods_storage_max_50():
     assert s.count('HOCKSHOP_D->query_groups(this_object())') == 2
     assert 'HOCKSHOP_D->query_storage(this_object())' in s
     assert 'HOCKSHOP_D->query_groups();' not in s
+
+
+def test_pawned_item_retrieved_only_at_same_shop():
+    # 在哪間當就只能在哪間贖回（使用者定案，2026-12-13）。
+    s = read('std/room/hockshop.c')
+    assert 'ob->set("hockshop_shop", base_name(this_object()))' in s
+    r = s[s.index('int do_retrieve(string arg)'):]
+    r = r[:r.index('value =')]
+    assert 'ob->query("hockshop_shop") != base_name(this_object())' in r

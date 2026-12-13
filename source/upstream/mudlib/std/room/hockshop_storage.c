@@ -1,6 +1,6 @@
 // hockshop_storage.c
 // 當鋪的倉庫（docs/PAWNSHOP_NETWORK.md）。HOCKSHOP_D 為每間當鋪各複製一間貨品倉庫，
-// 另有一間各店共用的典當倉庫（set("pawn_storage", 1)，只放典當物）。
+// 另有一間典當倉庫（set("pawn_storage", 1)，只放典當物；每件記著是哪一間當的）。
 
 inherit ROOM;
 
