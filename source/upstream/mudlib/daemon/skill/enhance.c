@@ -37,10 +37,14 @@ private mapping limits = ([
     "twohanded axe":     ({ 15, 260, 300, 5 }),
     "twohanded blade":   ({ 14, 210, 300, 4 }),
     "twohanded blunt":   ({ 16, 190, 450, 6 }),
-    "twohanded pike":    ({ 26, 176, 150, 6 }),
+    "twohanded pike":    ({ 26, 176, 250, 6 }),   // 力量修正 150 改 250（2026-12-13）
     "twohanded staff":   ({ 14, 158, 375, 4 }),
     "twohanded sword":   ({ 15, 210, 225, 5 }),
     "whip":              ({ 26, 110, 100, 6 }),
+    // 單手槍、單手杖（使用者指示，2026-12-13）；杖與鞭暫定不能左手握，沒有副手那組。
+    "pike":              ({ 26, 132, 190, 5 }),
+    "secondhand pike":   ({ 26, 132, 190, 5 }),
+    "staff":             ({ 10, 130, 250, 3 }),
 ]);
 
 void create()
