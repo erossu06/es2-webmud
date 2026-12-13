@@ -999,6 +999,8 @@ function renderObserved(){
 
 const vec={north:[0,-1],south:[0,1],east:[1,0],west:[-1,0],northeast:[1,-1],northwest:[-1,-1],southeast:[1,1],southwest:[-1,1]};
 const verticalDirs=new Set(['up','down']);
+// westup、northdown 這類「平面方向＋上下」的出口：在地圖上以虛線連到目的房間。
+const isSlopeExit=(d)=>{const m=/^(.+?)(up|down)$/.exec(d||'');return !!(m&&vec[m[1]]);};
 const exploredRooms=new Set();
 const roomMapMeta=new Map();
 let runtimeSnapshot=null;
@@ -1251,11 +1253,14 @@ function renderLocalMap(){
   }
   const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('class','topology-svg');svg.style.transform=`scale(${mapZoom})`;
   const xy=(id)=>{const p=visible.get(id);return p?[cx+p[0]*sx,cy+p[1]*sy]:null;};
-  const edgeSeen=new Set();
+  const edgeSeen=new Map();
   for(const [from] of visible)for(const e of adjacency.get(from)||[]){
-    if(!visible.has(e.to)||!vec[e.direction]||!sameMapLayer(currentRoomId,e.to))continue;const a=xy(from),b=xy(e.to);if(!a||!b)continue;
-    const key=[from,e.to].sort().join('↔');if(edgeSeen.has(key))continue;edgeSeen.add(key);const line=document.createElementNS(NS,'line');
-    line.setAttribute('x1',a[0]);line.setAttribute('y1',a[1]);line.setAttribute('x2',b[0]);line.setAttribute('y2',b[1]);line.setAttribute('class','map-edge'+((a[0]!==b[0]&&a[1]!==b[1])?' diagonal':''));svg.appendChild(line);
+    const slope=isSlopeExit(e.direction);
+    if(!visible.has(e.to)||!(vec[e.direction]||slope)||!sameMapLayer(currentRoomId,e.to))continue;const a=xy(from),b=xy(e.to);if(!a||!b)continue;
+    // 同一對房間只畫一條線；平面出口優先，若兩邊都是上下坡出口（westup / eastdown 這類）才畫成虛線。
+    const key=[from,e.to].sort().join('↔');const prev=edgeSeen.get(key);if(prev){if(!slope)prev.classList.remove('slope');continue;}
+    const line=document.createElementNS(NS,'line');edgeSeen.set(key,line);
+    line.setAttribute('x1',a[0]);line.setAttribute('y1',a[1]);line.setAttribute('x2',b[0]);line.setAttribute('y2',b[1]);line.setAttribute('class','map-edge'+((a[0]!==b[0]&&a[1]!==b[1])?' diagonal':'')+(slope?' slope':''));svg.appendChild(line);
   }
   for(const [id] of visible){
     const [x,y]=xy(id),raw=nodeById.get(id)?.label||'',lines=mapLabelLines(raw),g=document.createElementNS(NS,'g');
@@ -1272,7 +1277,7 @@ function renderLocalMap(){
     if(id===currentRoomId){const dot=document.createElementNS(NS,'circle');dot.setAttribute('cx',x);dot.setAttribute('cy',y-tile/2);dot.setAttribute('r',2.6);dot.setAttribute('class','map-current-dot');g.appendChild(dot);}svg.appendChild(g);
   }
   el.replaceChildren(svg);
-  const vertical=(adjacency.get(currentRoomId)||[]).filter(e=>verticalDirs.has(e.direction)||!vec[e.direction]||!sameMapLayer(currentRoomId,e.to));
+  const vertical=(adjacency.get(currentRoomId)||[]).filter(e=>!(isSlopeExit(e.direction)&&visible.has(e.to)&&sameMapLayer(currentRoomId,e.to))&&(verticalDirs.has(e.direction)||!vec[e.direction]||!sameMapLayer(currentRoomId,e.to)));
   if(trans){trans.replaceChildren();for(const e of vertical){const box=document.createElement('span');box.className='map-transition';const mark=e.direction==='up'?'▲':e.direction==='down'?'▼':'◇';const target=twoCharMapLabel(nodeById.get(e.to)?.label||'');box.innerHTML=`<b>${mark}</b> ${esc(e.direction)}${target?'：'+esc(target):''}`;trans.appendChild(box);}trans.hidden=!vertical.length;}
 }
 
