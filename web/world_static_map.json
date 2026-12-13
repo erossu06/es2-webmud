@@ -627,7 +627,7 @@
       "id": "/d/snow/school",
       "label": "私塾",
       "area": "雪亭鎮",
-      "x": -2,
+      "x": -2.5,
       "y": 5
     },
     {
@@ -725,14 +725,7 @@
       "id": "/d/snow/wstreet1",
       "label": "街道",
       "area": "雪亭鎮",
-      "x": -2,
-      "y": 4
-    },
-    {
-      "id": "/d/snow/wstreet2",
-      "label": "街道",
-      "area": "雪亭鎮",
-      "x": -3,
+      "x": -2.5,
       "y": 4
     },
     {
@@ -5470,18 +5463,6 @@
     },
     {
       "from": "/d/snow/wstreet1",
-      "to": "/d/snow/wstreet2",
-      "direction": "west",
-      "resolved": true
-    },
-    {
-      "from": "/d/snow/wstreet2",
-      "to": "/d/snow/wstreet1",
-      "direction": "east",
-      "resolved": true
-    },
-    {
-      "from": "/d/snow/wstreet2",
       "to": "/d/snow/wstreet3",
       "direction": "west",
       "resolved": true
@@ -5494,7 +5475,7 @@
     },
     {
       "from": "/d/snow/wstreet3",
-      "to": "/d/snow/wstreet2",
+      "to": "/d/snow/wstreet1",
       "direction": "east",
       "resolved": true
     },
