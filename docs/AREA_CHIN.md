@@ -197,9 +197,9 @@ B40-----D40-----F40-----H40-----J40             N40
 | V44 驛馬車內 | 劉愾之(Liu kai-zhi) | `d/chin/npc/liu_kai_zhi.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | P46 山洞前廣場 | 賈秋雨(Gia chiu-wu) | `d/chin/npc/jia_qiu_yu.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | P46 山洞前廣場 | 太湖雙惡 徐小惡(Shu shao ea) | `d/chin/npc/hsu_xiao_er.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
-| V46 驛馬車 | 秦朝天 (Chin chaotian) | `d/chin/npc/chin_chao_tian.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | V46 驛馬車 | 劉尚民 | `d/chin/npc/liu_shang_min.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | N48 山洞出口 | 哭笑門二代弟子「一劍秋落」駱聲秋(Lo sen chao) | `d/chin/npc/ro_sen_chao.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
+| V48 泥土路 | 秦朝天 (Chin chaotian) | `d/chin/npc/chin_chao_tian.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths；設計表寫在 V46，改放 V48（劉愾之的信任務串，2026-12-14） |
 
 ### 還沒做的（先不放，等您補強度、裝備）
 
@@ -230,7 +230,10 @@ B40-----D40-----F40-----H40-----J40             N40
   鬼臉蟾（`ghost_toad.c`）在綠沼摸一摸（touch）時出現，擊殺後留下毒蛤肉（不能吃）。
 - 潘焦（N32）賣：太古塵包 x20、回陽五龍膏 x50（50 兩，貼 blott，可貼自己或同房間的人（blott <id>），藥效看貼的人：形體 +5＋神農之術/20、氣 +30＋神農之術/2，停 1 tick）、
   藍涎刀 x2（價值改為 5000 兩）、苦退丹 x30（50 兩；精受傷扣掉的上限恢復 30、氣恢復 50，食物 +5、飲水 -30）、混元一氣袋 x2（1000 兩）、天清玉露 x10（一瓶 320 兩，共十口；每口飲水 +10、每種毒的發作次數各少 2 次，毒全解時顯示「你體內的毒性已盡數化去。」）、化屍粉 x5（一份 500 兩）。
-- 劉愾之（V44）：有人進車廂就喝「是誰！大膽！」把人推回 V46；正在打鬥時不推。被推出去過的人（到離線為止）再闖進來，他就喝「又是你！」直接動手（2026-12-11）。身上帶著寫給才丐的信。
+- 劉愾之（V44）：有人進車廂就喝「是誰！大膽！」把人推回 V46；正在打鬥時不推。被推出去過的人（到離線為止）再闖進來，他就喝「又是你！」直接動手（2026-12-11）。身上不再帶信（2026-12-14）。
+- 劉愾之的信任務串（使用者，2026-12-14）：劉尚民（V46）擋往車廂（V44）的路；秦朝天（V48）在車外叫囂。
+  打倒秦朝天、把他的板斧（`d/chin/npc/obj/broadaxe.c`，有任務記號）交給劉尚民，就能進車廂；
+  劉愾之道謝後寫信交給玩家。詳見 `docs/martial_arts/共通_行雲舞天腳.md`。
 - 設計表寫的 `umber_robe.c`、`black_mandarin_jacket.c` 不存在，劉愾之、駱聲秋先穿布衣（使用者，2026-12-10）。
 
 ### 八穴鬼徑（`docs/maps/八穴鬼徑與NPC.xlsx`，2026-12-10）

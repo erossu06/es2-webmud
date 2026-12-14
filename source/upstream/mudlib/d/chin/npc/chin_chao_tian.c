@@ -4,8 +4,36 @@ LEGACY NPC. 名稱、英文 ID、敘述、年紀、性別、種族、裝備取�
 docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行為依使用者提供的
 「舊有 NPC 待製作清單」（2026-10-15）。放在青邪宮（d/chin）。
 舊站區域：未能判定；房間：—。
+劉愾之的信任務串（使用者，2026-12-14）：站在 V48 泥土路，對著驛馬車叫囂，不主動攻擊；
+改用 /d/chin/npc/obj/broadaxe（帶任務記號），打倒後交給劉尚民。
+設計：docs/martial_arts/共通_行雲舞天腳.md。
 */
 inherit "/custom/legacy_npc/legacy_npc";
+
+#define SHOUT 10   // 5 tick 叫囂一次
+
+void init()
+{
+    ::init();
+    if( userp(this_player()) && find_call_out("shout") < 0 )
+        call_out("shout", SHOUT);
+}
+
+/* 每 5 tick 隨機一種：三句叫囂或不說話；房間裡沒有玩家就停。 */
+void shout()
+{
+    object env = environment();
+
+    if( !env || !sizeof(filter_array(all_inventory(env), (: userp :))) ) return;
+    if( living(this_object()) && !is_fighting() ) {
+        switch( random(4) ) {
+        case 0: command("say 別再躲著了！快出來！"); break;
+        case 1: command("say 別以為躲在車子中就沒事，我的人很快就到了。"); break;
+        case 2: command("say 就你們兩個手無縛雞之力的人，別再躲了。"); break;
+        }
+    }
+    call_out("shout", SHOUT);
+}
 
 void create()
 {
@@ -24,5 +52,5 @@ void create()
     carry_object("/d/baihua/npc/obj/straw_boots")->wear();   // 草鞋
     carry_object("/obj/area/obj/robe")->wear();   // 布袍
     carry_object("/obj/armor/fur_hat")->wear();   // 毛皮帽
-    carry_object("/obj/area/obj/broadaxe")->wield();   // 板斧
+    carry_object("/d/chin/npc/obj/broadaxe")->wield();   // 板斧（任務記號）
 }

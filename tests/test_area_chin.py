@@ -125,7 +125,7 @@ def test_special_rooms():
 def test_npc_placement():
     placed = {
         'J24': {'yen_hong', 'senkun_tez'}, 'L28': {'yu_wen'}, 'T26': {'taoist_master', 'sonchin_taoist'}, 'T28': {'island_master', 'huge_monkey'},
-        'P42': {'lieutenant', 'jen_commando'}, 'P46': {'jia_qiu_yu', 'hsu_xiao_er'}, 'V46': {'chin_chao_tian', 'liu_shang_min'},
+        'P42': {'lieutenant', 'jen_commando'}, 'P46': {'jia_qiu_yu', 'hsu_xiao_er'}, 'V46': {'liu_shang_min'}, 'V48': {'chin_chao_tian'},
     }
     for room, names in placed.items():
         found = set(re.findall(r'"/d/chin/npc/([a-z_]+)" : \d+', room_src(room)))
@@ -240,3 +240,23 @@ def test_web_map():
     for e in g['edges']:
         if e['from'].startswith('/d/chin/'):
             assert e['to'] in ids, e
+
+
+def test_kaizhi_letter_quest():
+    # 劉愾之的信任務串（使用者，2026-12-14）：打倒秦朝天拿板斧 → 交給劉尚民放行 → 劉愾之寫信。
+    axe = read(C / 'npc' / 'obj' / 'broadaxe.c')
+    assert 'set("chin/kaizhi_axe", 1);' in axe and 'roll_affix' not in axe and 'setup_axe(2, 11, 100, 0);' in axe
+    chin = read(C / 'npc' / 'chin_chao_tian.c')
+    assert 'carry_object("/d/chin/npc/obj/broadaxe")->wield();' in chin and '/obj/area/obj/broadaxe' not in chin
+    assert 'random(4)' in chin and 'set("attitude"' not in chin
+    for line in ('別再躲著了！快出來！', '別以為躲在車子中就沒事，我的人很快就到了。', '就你們兩個手無縛雞之力的人，別再躲了。'):
+        assert line in chin
+    min_ = read(C / 'npc' / 'liu_shang_min.c')
+    assert 'set("age", 20);' in min_ and 'string block(object me)' in min_
+    assert 'guard->block(me)' in room_src('V46')
+    assert 'rank("respectful")' in min_ and 'set_temp(PASS, 1)' in min_ and 'destruct(ob)' in min_
+    assert '父親大人正在休息，請' in min_ and '真有要事要找父親，先去把前面的無賴幫忙打發走。' in min_
+    k = read(C / 'npc' / 'liu_kai_zhi.c')
+    assert 'set("age", 50);' in k and '中年人' in k and '年輕人' not in k
+    assert 'carry_object("/d/chin/npc/obj/letter")' not in k and 'new(LETTER)' in k and 'delete_temp(PASS)' in k
+    assert '這無恥小人已叫囂多日。' in k and '才丐兄與吾乃結拜兄弟' in k

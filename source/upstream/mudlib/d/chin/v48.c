@@ -15,6 +15,9 @@ LONG
         "north" : __DIR__"v46",
         "west" : __DIR__"t48",
     ]));
+    set("objects", ([
+        "/d/chin/npc/chin_chao_tian" : 1,
+    ]));
     set("outdoors", "chin");
     set("map/area", "青邪宮");
     setup();
