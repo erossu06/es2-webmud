@@ -1,4 +1,4 @@
-// /cmds/arch/clanset.c — 巫師發放、回收幫派信物（arch 以上）。
+// /cmds/arch/clanset.c — 巫師發放、回收幫派身分令牌（arch 以上）。
 // 設計見 docs/CLAN_HALL.md（使用者指示，2026-12-06）。
 //
 //   clanset <玩家ID> <幫派名稱>   發放：把對方編進該幫派、給他幫派信物（幫派要先設立）。
@@ -17,7 +17,7 @@
 inherit F_CLEAN_UP;
 
 #define CLAN_D   "/daemon/misc/clan_d"
-#define SYMBOL   "/obj/clan_symbol"
+#define SYMBOL   "/obj/clan_mark"
 
 private int valid_clan_name(string name)
 {
@@ -43,7 +43,8 @@ private int ensure_offline_symbol(string id)
         found = 1;
         list = restore_variable(lines[i][9..]);
         if( !pointerp(list) ) list = ({});
-        if( sizeof(filter(list, (: $1 == SYMBOL || $1[0..strlen(SYMBOL)] == SYMBOL + ":" :))) )
+        // 舊檔名 /obj/clan_symbol 的也算（MOVED_PATH_D 換成新路徑再比）。
+        if( sizeof(filter(list, (: MOVED_PATH_D->resolve(explode($1 + ":", ":")[0]) == SYMBOL :))) )
             return 1;
         lines[i] = "autoload " + save_variable(list + ({ SYMBOL }));
         break;
@@ -135,17 +136,17 @@ int main(object me, string arg)
         if( name == "none" ) {
             if( !stringp(old) ) return notify_fail(who->name(1) + "並不屬於任何幫派。\n");
             CLAN_D->grant(who, "none");
-            while( objectp(ob = present("clan symbol", who)) ) destruct(ob);
-            tell_object(who, HIY "你被除去了" + old + "的幫籍﹐那枚幫派信物也已收回。\n" NOR);
-            write("已回收" + who->name(1) + "(" + id + ")的" + old + "幫籍與信物。\n");
+            while( objectp(ob = present("clan mark", who)) ) destruct(ob);
+            tell_object(who, HIY "你被除去了" + old + "的幫籍﹐那塊身分令牌也已收回。\n" NOR);
+            write("已回收" + who->name(1) + "(" + id + ")的" + old + "幫籍與身分令牌。\n");
         } else {
             CLAN_D->grant(who, name);
-            if( !present("clan symbol", who) ) {
+            if( !present("clan mark", who) ) {
                 ob = new(SYMBOL);
                 ob->move(who);
             }
-            if( objectp(ob = present("clan symbol", who)) ) ob->refresh_name();
-            tell_object(who, HIY "你收到一枚" + name + "的幫派信物﹐從此便是" + name + "的一員了。\n" NOR);
+            if( objectp(ob = present("clan mark", who)) ) ob->refresh_name();
+            tell_object(who, HIY "你收到一塊" + name + "的身分令牌﹐從此便是" + name + "的一員了。\n" NOR);
             write("已將" + who->name(1) + "(" + id + ")編入" + name
                 + (stringp(old) && old != name ? "（原屬" + old + "）" : "") + "。\n");
         }
@@ -161,9 +162,9 @@ int main(object me, string arg)
             return notify_fail("讀寫 " + id + " 的存檔失敗。\n");
         CLAN_D->set_pending(id, name);
         if( name == "none" )
-            write(id + " 不在線上﹐等他上線時回收幫籍與信物。\n");
+            write(id + " 不在線上﹐等他上線時回收幫籍與身分令牌。\n");
         else
-            write(id + " 不在線上﹐等他上線時編入" + name + "並取得信物。\n");
+            write(id + " 不在線上﹐等他上線時編入" + name + "並取得身分令牌。\n");
     }
 
     log_file("CLAN", sprintf("[%s] clanset %s %s by %s%s\n", ctime(time()), id, name,
@@ -180,15 +181,15 @@ int help(object me)
           clanset -c <幫派名稱>
           clanset -d <幫派名稱>
 
-設立、解散幫派﹐發放或回收幫派信物（arch 以上可用）。
+設立、解散幫派﹐發放或回收幫派身分令牌（arch 以上可用）。
 
   clanset <玩家ID> <幫派名稱>
-      把對方編入該幫派（一般幫眾）﹐並給他一枚幫派信物。幫派要先用
-      clanset -c 設立﹐名稱打錯不會另外建立新幫派。之後持有信物的人可以在
+      把對方編入該幫派（一般幫眾）﹐並給他一塊身分令牌。幫派要先用
+      clanset -c 設立﹐名稱打錯不會另外建立新幫派。之後持有令牌的人可以在
       雪亭驛用 checkin 進入本幫的幫派大門。對方原本屬於別的幫派時﹐直接
       改到新幫派。
   clanset <玩家ID> none
-      除去對方的幫籍﹐收回信物。
+      除去對方的幫籍﹐收回身分令牌。
 HELP
     );
     write(@HELP
@@ -199,7 +200,7 @@ HELP
   clanset -d <幫派名稱>
       解散幫派﹐會先問一次確定。解散後﹕幫派房間拆掉﹐裡面的人送回雪亭鎮
       廣場﹐地上的東西一併消失﹔佈告欄的留言刪除﹔線上的幫眾立刻除籍、收回
-      信物﹐離線的幫眾等上線時除籍。其他幫派的佈告欄不受影響。
+      令牌﹐離線的幫眾等上線時除籍。其他幫派的佈告欄不受影響。
 
 對方不在線上也可以下﹕會在他下次上線時生效。
 巫師在雪亭驛可用 checkin <幫派名稱> 進入任一幫派的幫派大門。

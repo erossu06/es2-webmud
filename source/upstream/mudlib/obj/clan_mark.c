@@ -2,31 +2,28 @@
 
 #include <login.h>
 #include <ansi.h>
-#include <armor.h>
-inherit F_FINGER_EQ;
+inherit ITEM;
 
 mapping levels = ([]);
 
 varargs int clan_line(string msg,int emote);
 
-// 幫派信物。2026-12-06 擴充（設計見 docs/CLAN_HALL.md）：
+// 幫派身分令牌（原本叫幫派信物，是可以戴的鐵指環；2026-12-14 改成單純的物品，使用者指示）。
+// 2026-12-06 擴充（設計見 docs/CLAN_HALL.md）：
 //   ●只由巫師以 clanset 發放、回收；不在線上的人等上線時套用（/daemon/misc/clan_d.c）。
 //   ●在雪亭驛 checkin，進入自己幫派的大門。
-//   ●被殺時信物毀掉，還陽後自動補一個。
+//   ●被殺時令牌毀掉，還陽後自動補一個。
+// 檔名 2026-12-14 由 clan_symbol.c 改成 clan_mark.c；玩家存檔裡的舊路徑靠 /adm/etc/moved_paths 換成新路徑。
 #define CLAN_D "/daemon/misc/clan_d"
 
 void create()
 {
-    set_name("幫派信物", ({"clan symbol", "symbol"}));
+    set_name("身分令牌", ({"clan mark", "mark"}));
     set_weight(1);
     if( !clonep() ) {
-	set("unit", "個");
-	set("long", 
-	    "這是一個幫派專用的信物: 鐵指環。使用方式請參照: info clan\n");
-	set("wear_as", "finger_eq");
-	set("apply_armor/finger_eq", ([
-   	    "armor" : 2,
-	]));
+	set("unit", "塊");
+	set("long",
+	    "這是一個幫派身分的證明。\n使用方式請參照: info clan\n");
 	set("no_steal", 1);
 	set("no_sell", 1);
 	set("no_drop",1);
@@ -46,7 +43,7 @@ void refresh_name()
     string clan;
 
     if( !owner || !stringp(clan = owner->query("clan/clan_name")) ) return;
-    set_name(HIY + clan + NOR + "信物", ({"clan symbol", "symbol"}));
+    set_name(HIY + clan + NOR + "身分令牌", ({"clan mark", "mark"}));
 }
 
 // 上線自動載入時：先套用巫師在對方離線時做的發放或回收；已經不是幫眾就消失。
@@ -59,7 +56,7 @@ void autoload(string param)
     refresh_name();
 }
 
-// 被殺時信物毀掉，還陽後由 CLAN_D 補一個。
+// 被殺時令牌毀掉，還陽後由 CLAN_D 補一個。
 void owner_is_killed(object killer)
 {
     CLAN_D->watch_revive(environment());
@@ -190,12 +187,10 @@ int info(string arg)
     }
 
     tell_object(me, "
-    ======================================
     幫派提供下列用途:
-
     clans	可以看線上有那些幫派的成員
     clan	幫派專用頻道
-    checkin	在雪亭驛﹐進入本幫的幫派大門\n");
+    checkin	可在雪亭驛使用﹐進入幫派大門\n");
     return 1;
 }
 
