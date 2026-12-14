@@ -4845,6 +4845,20 @@
       "area": "黑風寨",
       "x": 15,
       "y": -19
+    },
+    {
+      "id": "/d/blackwind/instructor_home",
+      "label": "教頭居所",
+      "area": "黑風寨",
+      "x": 16,
+      "y": -20
+    },
+    {
+      "id": "/d/blackwind/kitchen",
+      "label": "山寨伙房",
+      "area": "黑風寨",
+      "x": 14,
+      "y": -20
     }
   ],
   "edges": [
@@ -13594,6 +13608,30 @@
       "from": "/d/blackwind/banyan2",
       "to": "/d/blackwind/side_yard",
       "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/banyan1",
+      "to": "/d/blackwind/instructor_home",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/banyan1",
+      "to": "/d/blackwind/kitchen",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/instructor_home",
+      "to": "/d/blackwind/banyan1",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/kitchen",
+      "to": "/d/blackwind/banyan1",
+      "direction": "east",
       "resolved": true
     }
   ],
