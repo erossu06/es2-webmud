@@ -307,7 +307,12 @@ private int parry_attack(int strength, object from)
     if( strength < 1 ) return 0;
 
     // 空手擋不了兵器（from 不是人物就是兵器）；空手對空手照常格擋（使用者指示，2026-12-14）。
-    if( !from->is_character() && !holding_weapon() ) return 0;
+    // 這時戰鬥訊息顯示「招架不住」，其他沒擋到的情況照舊是「招架不及」。
+    if( !from->is_character() && !holding_weapon() ) {
+        attacker = environment(from);
+        if( objectp(attacker) ) attacker->set_temp("absorb_message", "$n招架不住");
+        return 0;
+    }
 
     attacker = from->is_character() ? from : environment(from);
 
