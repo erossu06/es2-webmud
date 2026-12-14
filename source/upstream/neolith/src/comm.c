@@ -1209,7 +1209,14 @@ void process_io () {
           if (evt->event_type & EVENT_READ)
             {
               get_user_data (ip, evt);
-              /* ip->ob may be invalid after get_user_data if object was destructed */
+              /* get_user_data may end in remove_interactive() (connection closed, quit, exec +
+               * destruct...), which FREEs ip.  Reading ip->ob from freed memory gives garbage
+               * (glibc overwrites the first word of a freed chunk) and crashed the driver with
+               * a segmentation fault here.  Check that ip is still a live user slot first. */
+              if (!is_interactive_user (ip))
+                {
+                  continue;
+                }
               if (!ip->ob || (ip->ob->flags & O_DESTRUCTED) || ip->ob->interactive != ip)
                 {
                   continue;
@@ -1289,15 +1296,18 @@ void new_interactive (socket_fd_t socket_fd) {
   }
 
   if (i >= max_users) {
+    /* grow to i + 50 slots.  The first network user gets i == 1 while max_users is still 0,
+     * so the old "max_users + 50" size was one slot short of the "i + 50" slots cleared below
+     * and wrote past the end of the array (heap corruption). */
+    int new_max = i + 50;
     if (all_users) {
-      /* allocate 50 more user slots */
-      all_users = RESIZE (all_users, max_users + 50, interactive_t *, TAG_USERS, "new_user_handler");
+      all_users = RESIZE (all_users, new_max, interactive_t *, TAG_USERS, "new_user_handler");
     }
     else {
       /* first time allocation */
-      all_users = CALLOCATE (50, interactive_t *, TAG_USERS, "new_user_handler");
+      all_users = CALLOCATE (new_max, interactive_t *, TAG_USERS, "new_user_handler");
     }
-    while (max_users < i + 50)
+    while (max_users < new_max)
       all_users[max_users++] = 0;
   }
 
