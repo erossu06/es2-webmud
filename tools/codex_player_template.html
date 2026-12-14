@@ -583,7 +583,8 @@ html.embed .tools { padding-top: 10px; }
         seen.add(k);
         lines += `<line x1="${px(r) + CW / 2}" y1="${py(r) + CH / 2}" x2="${px(o) + CW / 2}" y2="${py(o) + CH / 2}"/>`;
       }));
-      const cells = rs.map(r => {
+      // 同一格疊了好幾間（例如迷宮）時，比照網頁版只畫一格
+      const cells = rs.filter(r => !r.stacked).map(r => {
         const ud = (r.ud.includes('up') ? '↑' : '') + (r.ud.includes('down') ? '↓' : '');
         const out = Object.values(r.exits).some(t => areaOfRoom[t] && areaOfRoom[t] !== area.key);
         const cls = ['room', r.npcs.length ? 'has-npc' : '', state.room === r.id ? 'sel' : ''].join(' ');
@@ -592,7 +593,7 @@ html.embed .tools { padding-top: 10px; }
           (r.npcs.length ? `<circle class="dot" cx="${px(r) + 8}" cy="${py(r) + 8}" r="3"/>` : '') +
           (ud || out ? `<text class="ud" x="${px(r) + CW - 6}" y="${py(r) + 12}" text-anchor="end">${ud}${out ? '⇢' : ''}</text>` : '') + '</g>';
       }).join('');
-      const title = zs.length > 1 || lnames.length ? `<div class="layer-title">${lnames.length ? esc(lnames.join('／')) : ''}${zs.length > 1 ? `（樓層 ${z >= 0 ? '+' : ''}${z}）` : ''}</div>` : '';
+      const title = zs.length > 1 ? `<div class="layer-title">${lnames.length ? esc(lnames.join('／')) : `樓層 ${z >= 0 ? '+' : ''}${z}`}</div>` : '';
       return `${title}<div class="map-scroll"><svg class="map" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(area.name)} 地圖">${lines}${cells}</svg></div>`;
     }).join('');
     const legend = `<div class="map-legend"><span>● 有人物</span><span>↑↓ 上下樓</span><span>⇢ 通往其他區域</span><span>沒有連線的格子，入口得靠自己找</span></div>`;
