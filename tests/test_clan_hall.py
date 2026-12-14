@@ -65,13 +65,13 @@ def test_entrance_hidden():
     # 入口 2026-12-14 從雪亭鎮廣場西邊搬到雪亭驛（使用者指示）。
     s = read('d/snow/post_office.c')
     assert 'replace_program' not in s
-    assert 'wizardp(me) && !present("clan symbol", me)' in s
+    assert 'wizardp(me) && !present("clan mark", me)' in s
     assert 'checkin' not in s.split('LONG')[1]
     assert 'checkin' not in read('d/snow/square_w.c')
 
 
 def test_symbol():
-    s = read('obj/clan_symbol.c')
+    s = read('obj/clan_mark.c')
     assert 'add_action("do_checkin", "checkin");' in s
     assert 'CLAN_D->watch_revive(environment());' in s
     assert 'CLAN_D->settle(environment())' in s
@@ -218,3 +218,17 @@ def test_revive_reissue_waits_until_awake():
         t = read(p)
         # 昏倒之前就補，人昏倒時身上已經有信物（使用者指示，2026-12-09）
         assert t.index('"/daemon/misc/clan_d"->ensure_symbol(') < t.index('make_living_faint'), p
+
+
+def test_clan_mark_is_plain_item():
+    # 幫派信物改成單純的物品「XXX身分令牌(clan mark)」，檔名 clan_mark（使用者指示，2026-12-14）。
+    assert not (MUD / 'obj' / 'clan_symbol.c').exists()
+    s = read('obj/clan_mark.c')
+    assert 'inherit ITEM;' in s and 'F_FINGER_EQ' not in s and 'wear_as' not in s
+    assert '"身分令牌", ({"clan mark", "mark"})' in s
+    assert '這是一個幫派身分的證明。' in s and 'checkin	可在雪亭驛使用﹐進入幫派大門' in s
+    assert '/obj/clan_symbol /obj/clan_mark' in read('adm/etc/moved_paths')
+    for p in ('daemon/misc/clan_d.c', 'cmds/arch/clanset.c', 'cmds/std/ccmd.c',
+              'cmds/std/cestablish.c', 'd/snow/post_office.c'):
+        t = read(p)
+        assert 'clan symbol' not in t and '"/obj/clan_symbol"' not in t, p

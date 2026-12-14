@@ -31,7 +31,7 @@ void init()
     add_action("do_request", "request");
     // 幫派大門的入口（docs/CLAN_HALL.md，使用者指示 2026-12-14）：幫眾憑身上的幫派信物進去
     // （指令由信物提供）；巫師身上沒有信物也能指定幫派進去。其他人在這裡看不到任何進去的方法。
-    if( me && wizardp(me) && !present("clan symbol", me) )
+    if( me && wizardp(me) && !present("clan mark", me) )
         add_action("do_checkin", "checkin");
 }
 

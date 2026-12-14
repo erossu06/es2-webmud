@@ -26,16 +26,16 @@ int main(object me, string arg)
 
     seteuid( getuid() );
 
-    // function 2: verify - get clan symbol for a clan member
+    // function 2: verify - get clan mark for a clan member
     if( arg == "verify" ) {	
 	if( !me->query("clan/clan_name") ) 
 	    return notify_fail("你並非幫派成員。\n");
-	if( !present("clan symbol", me) ) {
-	    obj = new("/obj/clan_symbol");
-	    tell_object(me, "你得到一個新的幫派信物。\n");
+	if( !present("clan mark", me) ) {
+	    obj = new("/obj/clan_mark");
+	    tell_object(me, "你得到一塊新的身分令牌。\n");
 	    obj->move(me);
 	    return 1; }
-	else return notify_fail("你已經有一個信物了。\n");
+	else return notify_fail("你已經有一塊身分令牌了。\n");
     }
 
     // function 3: leave - leave this clan
@@ -51,7 +51,7 @@ int main(object me, string arg)
 	me->delete("clan/clan_level");
 	me->delete("clan/nick");
 	me->delete("clan/rank");
-	if( obj = present("clan symbol", me) )
+	if( obj = present("clan mark", me) )
 	    destruct(obj);
 #ifdef SAVE_USER
 	me->save();
@@ -109,7 +109,7 @@ int main(object me, string arg)
             return notify_fail("這裡沒有這個人。\n");
 
 	if( who->query_temp("clan/apply") ) {
-	    obj = new("/obj/clan_symbol");
+	    obj = new("/obj/clan_mark");
 	    obj->move(who);
 	    seteuid( geteuid() );
 	    who->delete_temp("clan/apply");
@@ -122,7 +122,7 @@ int main(object me, string arg)
 		ctime(time()), me->query("clan/clan_name"), me->name(),
 		me->query("id"), who->name(), who->query("id")));
 
-	    tell_object(who, HIY+me->name() + "交給你一個幫派信物。\n"NOR);
+	    tell_object(who, HIY+me->name() + "交給你一塊身分令牌。\n"NOR);
 	    clan_line("歡迎"+who->name()+"加入" +
 		me->query("clan/clan_name") + "!!\n"); }
         else {
@@ -159,7 +159,7 @@ int main(object me, string arg)
 	who->delete("clan/clan_nick");
 	who->delete("clan/clan_level");
 	who->delete("clan/rank");
-	if( obj = present("clan symbol", who) )
+	if( obj = present("clan mark", who) )
 	    destruct(obj);
 #ifdef SAVE_USER
 	me->save();
@@ -280,8 +280,8 @@ varargs int clan_line(string msg, int emote)
         me->delete_temp("pending/hidden");
     }
 
-    if( !obj = present("clan symbol", me) )
-	return notify_fail("請先取得幫派信物。\n");
+    if( !obj = present("clan mark", me) )
+	return notify_fail("請先取得身分令牌。\n");
 
     usr = filter_array(users(), "filter_clan", obj);
     if(sizeof(usr))
@@ -304,7 +304,7 @@ int help(object me)
 write(@HELP
 本指令為幫派專用指令, 指令格式:
    1. ccmd: 可查詢目前已成立的幫派及負責人
-   2. ccmd verify: 補發信物
+   2. ccmd verify: 補發身分令牌
    3. ccmd leave: 叛幫
    4. ccmd nick <敘述>: 更改你在幫派的匿稱
    5. ccmd join <玩家id>: 申請加入幫派（暫停，幫眾由巫師發放）

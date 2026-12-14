@@ -1,4 +1,4 @@
-// /daemon/misc/clan_d.c — 幫派信物與幫派專屬房間的管理。
+// /daemon/misc/clan_d.c — 幫派身分令牌（原名幫派信物）與幫派專屬房間的管理。
 // 設計見 docs/CLAN_HALL.md（使用者指示，2026-12-06）。
 //
 // 負責四件事：
@@ -17,7 +17,7 @@
 
 inherit F_SAVE;
 
-#define SYMBOL       "/obj/clan_symbol"
+#define SYMBOL       "/obj/clan_mark"
 #define CLAN_BOARD   "/daemon/board/clan_board"
 #define CLANSET_CMD  "/cmds/arch/clanset"
 #define ENTRANCE     "/d/snow/post_office"
@@ -197,8 +197,8 @@ private void dissolve_member(object who, string name, int keep_symbol)
     apply_clan(who, "none");
     if( who->query("startroom") == NEW_HALL ) who->set("startroom", LEFT_ROOM);
     if( !keep_symbol )
-        while( objectp(ob = present("clan symbol", who)) ) destruct(ob);
-    tell_object(who, HIY "你所屬的" + name + "已經解散﹐那枚幫派信物也已收回。\n" NOR);
+        while( objectp(ob = present("clan mark", who)) ) destruct(ob);
+    tell_object(who, HIY "你所屬的" + name + "已經解散﹐那塊身分令牌也已收回。\n" NOR);
 }
 
 // 解散幫派。回傳該幫派原本的序號（佈告欄 clan_N 的 N），失敗回傳 0。
@@ -253,7 +253,7 @@ private void fix_startroom(object owner)
     owner->set("startroom", stringp(owner->query("clan/clan_name")) ? NEW_HALL : LEFT_ROOM);
 }
 
-// ---------- 信物載入時的處理（/obj/clan_symbol.c 的 autoload 呼叫） ----------
+// ---------- 令牌載入時的處理（/obj/clan_mark.c 的 autoload 呼叫） ----------
 
 // 回傳 0 表示這枚信物不該存在（已被回收），由信物自行消失。
 int settle(object owner)
@@ -267,9 +267,9 @@ int settle(object owner)
         map_delete(pending, id);
         save();
         if( name == "none" )
-            tell_object(owner, HIY "你被除去了幫籍﹐那枚幫派信物也已收回。\n" NOR);
+            tell_object(owner, HIY "你被除去了幫籍﹐那塊身分令牌也已收回。\n" NOR);
         else
-            tell_object(owner, HIY "你收到一枚" + name + "的幫派信物﹐從此便是" + name + "的一員了。\n" NOR);
+            tell_object(owner, HIY "你收到一塊" + name + "的身分令牌﹐從此便是" + name + "的一員了。\n" NOR);
     }
     // 離線時幫派被解散了。
     if( is_dissolved(name = owner->query("clan/clan_name")) )
@@ -416,7 +416,7 @@ int do_checkin(object me, string arg)
         name = arg;
     } else {
         name = me->query("clan/clan_name");
-        if( !stringp(name) || (!wizardp(me) && !present("clan symbol", me)) ) {
+        if( !stringp(name) || (!wizardp(me) && !present("clan mark", me)) ) {
             if( wizardp(me) )
                 return notify_fail(sizeof(query_clans())
                     ? "要去哪一個幫派﹖目前的幫派有﹕" + implode(query_clans(), "、") + "\n"

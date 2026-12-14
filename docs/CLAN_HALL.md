@@ -1,6 +1,10 @@
 # 幫派信物與幫派專屬房間
 
 使用者指示（2026-12-06）。以原有的幫派信物（`/obj/clan_symbol.c`）為基礎，直接擴充幫派系統：
+
+> 2026-12-14：幫派信物改成單純的物品「XXX身分令牌 (clan mark)」，不能穿戴；檔名改為 `/obj/clan_mark.c`，
+> 玩家存檔裡的舊路徑靠 `adm/etc/moved_paths` 換成新路徑。以下文件中的「信物」即指身分令牌。
+
 幫派一律由巫師發放，持有信物的幫眾可以進入自己幫派的專屬房間；不同幫派的房間互相看不到、走不進去。
 2026-12-07 依試算表 ES2-new「工作表14」改版為十二間，搬到 `/d/clan`（見下方「房間配置」）。
 幫派之後會增加（組織三、組織四…），新增幫派不用新增任何檔案。
@@ -173,7 +177,7 @@
 |---|---|
 | `cmds/arch/clanset.c` | 巫師設立、列出、解散幫派，發放、回收信物（上線後巫師下一次 `rehash /cmds/arch/`） |
 | `daemon/misc/clan_d.c` | 幫派名單、已解散名單、離線待辦、房間複本、`checkin`、還陽補發、解散；資料存 `data/daemon/clan.o` |
-| `obj/clan_symbol.c` | 信物：名稱帶幫派名、提供 `checkin`、上線載入時套用離線待辦、被殺時交給 clan_d 等還陽 |
+| `obj/clan_mark.c` | 身分令牌（原信物）：名稱帶幫派名、提供 `checkin`、上線載入時套用離線待辦、被殺時交給 clan_d 等還陽 |
 | `d/snow/post_office.c` | 巫師沒帶信物時也能 `checkin <幫派名稱>` |
 | `cmds/std/ccmd.c`、`cmds/std/cestablish.c` | 收人、申請、聯署建幫暫時關閉 |
 | `daemon/board/clan_board.c` | 幫派佈告欄。clan_d 在大廳複本產生（或重新載入認回）時掛上，`board_id` 用幫派建立的先後序號 `clan_1`、`clan_2`…，留言存 `data/board/clan_<序號>.o` |

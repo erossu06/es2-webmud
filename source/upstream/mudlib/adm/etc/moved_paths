@@ -398,3 +398,5 @@
 /custom/legacy_npc/yen_kuang_phon /d/blackwind/npc/yen_kuang_phon
 /custom/armor/armor/tiger_armor /d/chin/npc/obj/tiger_armor
 /custom/legacy_npc/hsiao_chu_san /d/blackwind/npc/hsiao_chu_san
+# 2026-12-14：幫派信物改成身分令牌，檔名改為 clan_mark（使用者指示）。
+/obj/clan_symbol /obj/clan_mark
