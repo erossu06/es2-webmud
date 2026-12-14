@@ -70,7 +70,8 @@ static int restore_interior_string (const char **val, svalue_t * sv) {
 
 static int parse_numeric (const char **cpp, char c, svalue_t * dest) {
   const char *cp = *cpp;
-  int res, neg;
+  int64_t res;
+  int neg;
 
   if (c == '-')
     {

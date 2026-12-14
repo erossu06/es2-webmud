@@ -8,6 +8,7 @@ description: 龍圖 HERB 交易核心（HERB 房間專用）。以 HERB 0.1.0 he
              - 週期見 herb_cycle.c；資格見 herb_qualification.c。
              - 買成藥、買藥方、賣丹成交後都不忙碌（2026-10-24 取消原本的 start_busy(2)）。
              - 失敗回復；回復失敗則以暫時標記鎖定該玩家的 HERB 交易。
+             - 存款不設二十億上限（遊戲整數是 64 位元；2026-12-15 使用者指示拿掉）。
 ---*/
 
 #include <command.h>
@@ -17,7 +18,6 @@ description: 龍圖 HERB 交易核心（HERB 房間專用）。以 HERB 0.1.0 he
 #define CYCLE    "/daemon/misc/herb_cycle"
 #define MARK     "longtu_herb/purchase"
 #define BANK     "bank_account"
-#define BANK_MAX 2000000000
 
 void create() { seteuid(getuid()); }
 
@@ -262,7 +262,7 @@ private int buy_product(object me, string key, int want)
     if (count > left) { count = left; cut = 1; }
 
     price = CATALOG->price(key, "buy");
-    if (price < 1 || count > BANK_MAX / price) return say_to(me, "這筆交易的價格或數量無法處理。");
+    if (price < 1) return say_to(me, "這筆交易的價格或數量無法處理。");
     if (!bank_ok(me)) return 1;
     bank = me->query(BANK);
     if (bank < 1) return say_to(me, "你在錢莊沒有存款，無法購買。");
@@ -364,10 +364,9 @@ int cmd_sell(object me, string arg)
     if (count > total) return say_to(me, "你身上的" + label + "沒有那麼多。");
 
     price = CATALOG->price(key, "sell");
-    if (price < 1 || count > BANK_MAX / price) return say_to(me, "這筆交易的價格或數量無法處理。");
+    if (price < 1) return say_to(me, "這筆交易的價格或數量無法處理。");
     if (!bank_ok(me)) return 1;
     bank = me->query(BANK);
-    if (bank > BANK_MAX - price * count) return say_to(me, "這筆交易會超過銀行可處理的金額。");
 
     if (!run(([ "player": me, "mode": "sell", "key": key, "count": count, "price": price,
                 "object": ob, "total": total, "old_bank": bank ])))

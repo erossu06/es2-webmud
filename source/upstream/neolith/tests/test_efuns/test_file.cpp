@@ -113,3 +113,88 @@ TEST_F(EfunsTest, saveObject) {
     ASSERT_EQ(view.number(), 42) << "Restored variable value is incorrect";
     APPLY_SLOT_FINISH_CALL();
 }
+
+// 存檔裡超過 32 位元的整數（例如錢莊存款超過二十一億文）讀回來不能變成負數。
+TEST_F(EfunsTest, restoreObjectKeepsLargeNumbers) {
+    std::error_code ec;
+    namespace fs = std::filesystem;
+    char save_file_path[] = "test_save_large_number.o";
+    fs::remove(save_file_path, ec);
+    object_t* obj = load_object("/tests/efuns/test_save_large_number", R"(
+        int x;
+        int y;
+        mapping m;
+        void create() { x = 3000000000; y = -5000000000; m = ([ "bank_account": 4294967396 ]); }
+    )");
+    ASSERT_NE(obj, nullptr) << "Failed to load test object";
+
+    current_object = obj;
+    st_num_arg = 2;
+    push_constant_string(save_file_path);
+    push_number(0);
+    f_save_object();
+    auto view = lpc::svalue_view::from(sp);
+    ASSERT_TRUE(view.is_number());
+    ASSERT_EQ(view.number(), 1) << "Failed to save object state";
+    destruct_object(obj);
+
+    obj = load_object("/tests/efuns/test_save_large_number", R"(
+        int x;
+        int y;
+        mapping m;
+        int get_x() { return x; }
+        int get_y() { return y; }
+        int get_bank() { return m["bank_account"]; }
+    )");
+    ASSERT_NE(obj, nullptr) << "Failed to load test object for restore";
+
+    current_object = obj;
+    st_num_arg = 1;
+    push_constant_string(save_file_path);
+    f_restore_object();
+    view = lpc::svalue_view::from(sp);
+    ASSERT_TRUE(view.is_number());
+    ASSERT_EQ(view.number(), 1) << "Failed to restore object state";
+
+    EXPECT_NE(APPLY_SLOT_CALL("get_x", obj, 0, ORIGIN_DRIVER), nullptr);
+    view = lpc::svalue_view::from(sp);
+    ASSERT_TRUE(view.is_number());
+    EXPECT_EQ(view.number(), 3000000000LL);
+    APPLY_SLOT_FINISH_CALL();
+
+    EXPECT_NE(APPLY_SLOT_CALL("get_y", obj, 0, ORIGIN_DRIVER), nullptr);
+    view = lpc::svalue_view::from(sp);
+    ASSERT_TRUE(view.is_number());
+    EXPECT_EQ(view.number(), -5000000000LL);
+    APPLY_SLOT_FINISH_CALL();
+
+    EXPECT_NE(APPLY_SLOT_CALL("get_bank", obj, 0, ORIGIN_DRIVER), nullptr);
+    view = lpc::svalue_view::from(sp);
+    ASSERT_TRUE(view.is_number());
+    EXPECT_EQ(view.number(), 4294967396LL);
+    APPLY_SLOT_FINISH_CALL();
+    destruct_object(obj);
+    fs::remove(save_file_path, ec);
+}
+
+// sprintf 的 %d／%x 要能印出超過 32 位元的整數（例如超過二十一億文的存款）。
+TEST_F(EfunsTest, sprintfPrintsLargeNumbers) {
+    object_t* obj = load_object("/tests/efuns/test_sprintf_large_number", R"(
+        string big_d() { return sprintf("%d|%d|%5d|%c", 3000000000, -5000000000, 7, 65); }
+        string big_x() { return sprintf("%x|%X|%o", 4294967296, 4294967306, 8589934592); }
+    )");
+    ASSERT_NE(obj, nullptr) << "Failed to load test object";
+
+    EXPECT_NE(APPLY_SLOT_CALL("big_d", obj, 0, ORIGIN_DRIVER), nullptr);
+    auto view = lpc::svalue_view::from(sp);
+    ASSERT_TRUE(view.is_string());
+    EXPECT_STREQ(view.c_str(), "3000000000|-5000000000|    7|A");
+    APPLY_SLOT_FINISH_CALL();
+
+    EXPECT_NE(APPLY_SLOT_CALL("big_x", obj, 0, ORIGIN_DRIVER), nullptr);
+    view = lpc::svalue_view::from(sp);
+    ASSERT_TRUE(view.is_string());
+    EXPECT_STREQ(view.c_str(), "100000000|10000000A|100000000000");
+    APPLY_SLOT_FINISH_CALL();
+    destruct_object(obj);
+}

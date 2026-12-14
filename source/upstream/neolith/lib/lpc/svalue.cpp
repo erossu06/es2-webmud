@@ -1412,7 +1412,7 @@ char* string_print_formatted (const char *format_str, int argc, svalue_t * argv)
               else if (finfo & INFO_T_INT)
                 {		/* one of the integer
                                  * types */
-                  char cheat[8];
+                  char cheat[32];
                   char temp[100];
 
                   *cheat = '%';
@@ -1455,6 +1455,16 @@ char* string_print_formatted (const char *format_str, int argc, svalue_t * argv)
                     default:
                       sprintf_error (ERR_BAD_INT_TYPE);
                     }
+                  /* LPC integers are 64-bit: use the "ll" length modifier so
+                   * %d/%o/%x/%X don't truncate values beyond 32 bits. */
+                  if (cheat[i - 1] == 'd' || cheat[i - 1] == 'o'
+                      || cheat[i - 1] == 'x' || cheat[i - 1] == 'X')
+                    {
+                      char conv = cheat[i - 1];
+                      cheat[i - 1] = 'l';
+                      cheat[i++] = 'l';
+                      cheat[i++] = conv;
+                    }
                   if ((cheat[i - 1] == 'f' && carg->type != T_REAL)
                       || (cheat[i - 1] != 'f' && carg->type != T_NUMBER))
                     {
@@ -1469,7 +1479,12 @@ char* string_print_formatted (const char *format_str, int argc, svalue_t * argv)
                       snprintf (temp, sizeof (temp), cheat, carg->u.real);
                     }
                   else
-                    snprintf (temp, sizeof (temp), cheat, carg->u.number);
+                    {
+                      if (cheat[i - 1] == 'c')
+                        snprintf (temp, sizeof (temp), cheat, (int)carg->u.number);
+                      else
+                        snprintf (temp, sizeof (temp), cheat, (long long)carg->u.number);
+                    }
                   {
                     int tmpl = (int)strlen (temp);
 
