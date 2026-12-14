@@ -176,3 +176,25 @@ TEST_F(EfunsTest, restoreObjectKeepsLargeNumbers) {
     destruct_object(obj);
     fs::remove(save_file_path, ec);
 }
+
+// sprintf 的 %d／%x 要能印出超過 32 位元的整數（例如超過二十一億文的存款）。
+TEST_F(EfunsTest, sprintfPrintsLargeNumbers) {
+    object_t* obj = load_object("/tests/efuns/test_sprintf_large_number", R"(
+        string big_d() { return sprintf("%d|%d|%5d|%c", 3000000000, -5000000000, 7, 65); }
+        string big_x() { return sprintf("%x|%X|%o", 4294967296, 4294967306, 8589934592); }
+    )");
+    ASSERT_NE(obj, nullptr) << "Failed to load test object";
+
+    EXPECT_NE(APPLY_SLOT_CALL("big_d", obj, 0, ORIGIN_DRIVER), nullptr);
+    auto view = lpc::svalue_view::from(sp);
+    ASSERT_TRUE(view.is_string());
+    EXPECT_STREQ(view.c_str(), "3000000000|-5000000000|    7|A");
+    APPLY_SLOT_FINISH_CALL();
+
+    EXPECT_NE(APPLY_SLOT_CALL("big_x", obj, 0, ORIGIN_DRIVER), nullptr);
+    view = lpc::svalue_view::from(sp);
+    ASSERT_TRUE(view.is_string());
+    EXPECT_STREQ(view.c_str(), "100000000|10000000A|100000000000");
+    APPLY_SLOT_FINISH_CALL();
+    destruct_object(obj);
+}
