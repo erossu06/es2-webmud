@@ -14,6 +14,7 @@ LONG
     );
     set("exits", ([
         "south" : __DIR__"swamp",
+        "north" : __DIR__"forest_e1",
     ]));
     set("objects", ([
         __DIR__"npc/macaque" : 4,

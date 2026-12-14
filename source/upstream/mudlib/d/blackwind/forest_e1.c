@@ -13,7 +13,7 @@ void create()
 LONG
     );
     set("exits", ([
-        "west" : __DIR__"forest_w2",
+        "south" : __DIR__"swamp_n",
         "north" : __DIR__"forest_e2",
     ]));
     set("map/area", "黑森林");
