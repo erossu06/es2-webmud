@@ -30,7 +30,9 @@ void create()
 	set("value", 1);
 //	set("no_get", 1);
     }
-    set("keep_this", 1);
+    // 預設打上保留記號◎。只設在複製出來的令牌上：設在原型上的話，keep 清掉自己的記號後
+    // 又會讀到原型的值，記號永遠清不掉（2026-12-14 修正）。
+    if( clonep() ) set("keep_this", 1);
     setup();
 }
 
