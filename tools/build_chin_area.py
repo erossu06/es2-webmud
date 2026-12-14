@@ -119,6 +119,20 @@ varargs mixed query(string prop, int raw)
 }
 ''')
 
+SPECIAL['V46'] = dict(
+    code='''/* 劉尚民擋往車廂（V44）的路；擋不擋、說什麼由他自己判斷（劉愾之的信任務串，使用者，2026-12-14）。 */
+int valid_leave(object me, string dir)
+{
+    object guard;
+    string msg;
+
+    if( dir == "north" && objectp(guard = present("liu shang min", this_object()))
+    &&  function_exists("block", guard) && stringp(msg = guard->block(me)) )
+        return notify_fail(msg);
+    return ::valid_leave(me, dir);
+}
+''')
+
 SPECIAL['R14'] = dict(
     detail={'爛泥塘': '大大的爛泥塘裡有隻老牛在，你可以試叫 (whistle) 牠看看。'},
     init=[('do_whistle', 'whistle')],

@@ -298,6 +298,11 @@ EXTRA_NPC = {
     'F42': [('d/chin/npc/yu_shao_me.c', 1)],    # 草原入口（25 格外，接草原那格）
     'T44': [('d/wutang/npc/young_man.c', 1)],   # 廣場的人力車伕小鼠兒（老火由五堂鎮口產生，2026-12-12）
 }
+# 設計表寫在某格、實際改放別格的 NPC：名稱 → (原格, 新格)
+# 秦朝天從驛馬車（V46）移到泥土路（V48），在車外叫囂，劉愾之的信任務串（使用者，2026-12-14）
+NPC_MOVE = {
+    '秦朝天': ('V46', 'V48'),
+}
 F12_NAME = '足少陰腎室-橫骨房'
 F12_RAW = ('這裡便是哭笑門最為陰森恐怖的八穴鬼徑, 一個八角形的大廳, 八條看不到盡頭的漆黑小徑, 暗藍色的霧氣布滿了每條小徑的盡頭....。'
            '足少陰腎室之橫骨房, 八穴鬼徑第一大關, 傳說中武林最為忌諱的可怕禁地, 在這裡, 每一秒空氣中都充滿了肅殺的窒息氣氛! '
@@ -489,6 +494,10 @@ def main():
     for c, r in rooms.items():
         if c != 'F12':
             r['npc'] = parse_npc(r['npc_raw'])
+    for name, (src, dst) in NPC_MOVE.items():
+        moving = [n for n in rooms[src]['npc'] if n['made'] == name]
+        rooms[src]['npc'] = [n for n in rooms[src]['npc'] if n['made'] != name]
+        rooms[dst]['npc'] = rooms[dst]['npc'] + moving
     grass_npc = parse_npc(grass['npc_raw'])
     # 檢查
     probs = []

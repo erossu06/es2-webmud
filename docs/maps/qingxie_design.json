@@ -1672,11 +1672,6 @@
    "shop": "",
    "npc": [
     {
-     "text": "秦朝天 (Chin chaotian)",
-     "count": 1,
-     "made": "秦朝天"
-    },
-    {
      "text": "劉尚民",
      "count": 1,
      "made": "劉尚民"
@@ -1761,7 +1756,13 @@
    "commands": {},
    "feats": [],
    "shop": "",
-   "npc": []
+   "npc": [
+    {
+     "text": "秦朝天 (Chin chaotian)",
+     "count": 1,
+     "made": "秦朝天"
+    }
+   ]
   },
   {
    "code": "L50",

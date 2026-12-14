@@ -4,6 +4,19 @@
 
 inherit ROOM;
 
+/* 劉尚民擋往車廂（V44）的路；擋不擋、說什麼由他自己判斷（劉愾之的信任務串，使用者，2026-12-14）。 */
+int valid_leave(object me, string dir)
+{
+    object guard;
+    string msg;
+
+    if( dir == "north" && objectp(guard = present("liu shang min", this_object()))
+    &&  function_exists("block", guard) && stringp(msg = guard->block(me)) )
+        return notify_fail(msg);
+    return ::valid_leave(me, dir);
+}
+
+
 void create()
 {
     set("short", "驛馬車");
@@ -16,10 +29,8 @@ LONG
         "south" : __DIR__"v48",
     ]));
     set("objects", ([
-        "/d/chin/npc/chin_chao_tian" : 1,
         "/d/chin/npc/liu_shang_min" : 1,
     ]));
     set("map/area", "青邪宮");
     setup();
-    replace_program(ROOM);
 }
