@@ -103,9 +103,12 @@ pre.code { font-family: var(--mono); font-size: 0.8rem; background: var(--sunk);
 .copy { font: 0.75rem var(--sans); border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 4px; padding: 0 6px; margin-left: 8px; cursor: pointer; }
 .empty { color: var(--muted); padding: 24px 4px; }
 /* 區域 */
-.area-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+/* 版面（使用者指示，2026-12-14）：上方整排是地圖，下方左邊房間敘述、右邊人物 */
+.area-grid { display: grid; gap: 16px; }
 .map-box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-width: 0; }
-.map-scroll { overflow: auto; max-height: 70vh; }
+.map-view { overflow: auto; max-height: 62vh; }
+.map-scroll { overflow: visible; }
+.side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; min-width: 0; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 0.8rem; padding: 6px 2px 0; }
 .layer-title { font: 600 0.9rem var(--serif); color: var(--muted); margin: 6px 2px 2px; }
 svg.map text { font-family: var(--sans); font-size: 12px; fill: var(--fg); pointer-events: none; }
@@ -122,7 +125,6 @@ svg.map .dot { fill: var(--accent); }
 svg.map .ud { font-size: 10px; fill: var(--muted); }
 svg.map tspan { dominant-baseline: central; }
 svg.map .nm-long { font-size: 10px; }
-.side { display: grid; gap: 16px; min-width: 0; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
 .panel h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.1rem; }
 .npc-list { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -192,7 +194,7 @@ svg.map .nm-long { font-size: 10px; }
 .a30 { color: var(--c-black); } .a31 { color: var(--c-red); } .a32 { color: var(--c-green); } .a33 { color: var(--c-yellow); }
 .a34 { color: var(--c-blue); } .a35 { color: var(--c-magenta); } .a36 { color: var(--c-cyan); } .a37 { color: var(--c-white); }
 @media (max-width: 760px) {
-  .area-grid { grid-template-columns: minmax(0, 1fr); }
+  .side { grid-template-columns: minmax(0, 1fr); }
   .row-head { grid-template-columns: minmax(0, 1fr) auto; }
   .row-head .sum { grid-column: 1 / -1; grid-row: 2; }
 }
@@ -607,7 +609,7 @@ html.embed .tools { padding-top: 10px; }
     const npcIds = [...new Set(area.rooms.flatMap(r => D.rooms[r].npcs.map(([p]) => p)))];
     const npcPanel = `<div class="panel"><h3>人物</h3>${npcIds.length ? `<div class="npc-list">${npcIds.map(p => `<button class="chip" data-npc="${esc(p)}">${ansi(D.npcs[p].name)}</button>`).join('')}</div>` : '<p class="hint" style="margin:0">這個區域沒有固定出沒的人物。</p>'}</div>`;
     const stats = `<div class="stats"><span>房間 ${area.rooms.length} 格</span><span>人物 ${npcIds.length} 位</span></div>`;
-    return `<div class="tools">${chips}</div>${stats}<div class="area-grid" style="margin-top:12px"><div class="map-box">${maps}${legend}</div><div class="side">${roomPanel}${npcPanel}</div></div>`;
+    return `<div class="tools">${chips}</div>${stats}<div class="area-grid" style="margin-top:12px"><div class="map-box"><div class="map-view">${maps}</div>${legend}</div><div class="side">${roomPanel}${npcPanel}</div></div>`;
   }
 
 
@@ -907,7 +909,11 @@ html.embed .tools { padding-top: 10px; }
     const f = { skills: renderSkills, weapons: renderWeapons, armors: renderArmors, items: renderItems, npcs: renderNpcs, factions: renderFactions, areas: renderAreas, calc: renderCalc }[state.tab];
     const hadFocus = document.activeElement && document.activeElement.id === 'q';
     const pos = hadFocus ? document.activeElement.selectionStart : 0;
+    // 點房間會重畫地圖區：同一個區域時保留地圖捲動的位置
+    const mv = $('.map-view'), keep = mv && state.tab === 'areas' ? [state.area, mv.scrollLeft, mv.scrollTop] : null;
     $('#main').innerHTML = f();
+    const mv2 = $('.map-view');
+    if (keep && mv2 && keep[0] === state.area) { mv2.scrollLeft = keep[1]; mv2.scrollTop = keep[2]; }
     if (hadFocus && $('#q')) { $('#q').focus(); $('#q').setSelectionRange(pos, pos); }
   }
   // 注音等輸入法組字時不重繪，組字完成再搜尋。
