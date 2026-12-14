@@ -2,8 +2,8 @@
 
 inherit ROOM;
 
-// 當鋪連線（docs/PAWNSHOP_NETWORK.md，2026-10-23）：三間當鋪共用一個倉庫，
-// 由 HOCKSHOP_D 管理；賣斷的物品上架並疊加，典當物任何一間當鋪都能贖回。
+// 當鋪（docs/PAWNSHOP_NETWORK.md）：倉庫由 HOCKSHOP_D 管理。賣斷的物品上架到這一間當鋪自己的
+// 貨品倉庫並疊加，各當鋪的貨物互不相通、每間最多 50 項（2026-12-13）；典當物只能在當的那一間贖回。
 #define HOCKSHOP_D "/daemon/misc/hockshop_d"
 
 static object storage;
@@ -12,7 +12,7 @@ void setup()
 {
     ::setup();
     seteuid(getuid());
-    storage = HOCKSHOP_D->query_storage();
+    storage = HOCKSHOP_D->query_storage(this_object());
     set("storage_ob", storage);
 }
 
@@ -112,13 +112,18 @@ int do_pawn(string arg)
 
     pay_player(this_player(), value * 60 / 100);
 
+    // 典當物記下是哪一間當鋪收的：在哪間當就只能在哪間贖回（使用者定案，2026-12-13）。
+    ob->set("hockshop_shop", base_name(this_object()));
     HOCKSHOP_D->add_pawned(ob);
     stamp = new(__DIR__"obj/pawn_stamp");
     stamp->set("pawned_item", ob);
+    stamp->set("pawn_shop", base_name(this_object()));
+    stamp->set("pawn_shop_name", query("short"));
     stamp->set("long", "茲收到\n    " + this_player()->name(1)
         + "典當" + ob->name() + "乙" + ob->query("unit")
         + "訖﹐破爛缺損不堪。\n    贖回 (retrieve) 應付" + value_string(value * 120/100)
-        + "整﹐一手交錢﹐一手交貨。\n");
+        + "整﹐一手交錢﹐一手交貨。\n    憑票限至本號贖取﹐他店概不受理。\n                        "
+        + query("short") + "\n");
     stamp->move(this_player());
 
     return 1;
@@ -142,9 +147,9 @@ int sell_item(object ob, int quiet)
     pay_player(this_player(), value * 80 / 100);
 
     ob->delete("sinister");
-    // 上架到共用倉庫（相同物品疊成一項；滿 200 項時從最舊的一項整項丟掉；
+    // 上架到這一間當鋪的貨品倉庫（相同物品疊成一項；滿 50 項時從最舊的一項整項丟掉；
     // 同一項已有 10 件的話，這一件不上架，錢照付）。
-    HOCKSHOP_D->add_goods(ob);
+    HOCKSHOP_D->add_goods(ob, this_object());
 
     return 1;
 }
@@ -192,9 +197,14 @@ int do_retrieve(string arg)
         return 1;
     }
 
-    // 三間當鋪共用倉庫：任何一間都能贖回。
     if( !present(ob, HOCKSHOP_D->query_pawn_storage()) || !ob->query("hockshop_pawned") )
         return fail("這張當票上的典物已經不在當鋪裡了。\n");
+
+    // 在哪間當就只能在哪間贖回（使用者定案，2026-12-13）。改版前當的東西沒有記店家，哪一間都能贖。
+    if( stringp(ob->query("hockshop_shop")) && ob->query("hockshop_shop") != base_name(this_object()) )
+        return fail("掌櫃接過當票瞧了瞧﹐搖頭道﹕這不是小號開的當票﹐客官請到"
+            + (stamp->query("pawn_shop_name") ? stamp->query("pawn_shop_name") : "原來那家當鋪")
+            + "去贖吧。\n");
 
     value = (int)ob->query("value") * 120 / 100;
     if( (int)this_player()->can_afford(value) != 1 )
@@ -205,6 +215,7 @@ int do_retrieve(string arg)
 
     this_player()->pay_money(value);
     ob->delete("hockshop_pawned");
+    ob->delete("hockshop_shop");
     ob->delete("hockshop_seq");
     ob->delete("hockshop_key");
     if( !ob->move(this_player()) ) ob->move(environment(this_player()));
@@ -226,7 +237,7 @@ int do_list(string arg)
     string line, chunk, count;
     int i, n, shown;
 
-    groups = HOCKSHOP_D->query_groups();
+    groups = HOCKSHOP_D->query_groups(this_object());
     if( !sizeof(groups) && !wizardp(this_player()) )
         return fail("當鋪裡現在沒有可供出售的貨物。\n");
 
@@ -251,7 +262,9 @@ int do_list(string arg)
     if( arg && !shown && !wizardp(this_player()) )
         return fail("當鋪裡現在沒有可供出售的貨物。\n");
     if( wizardp(this_player()) ) {
-        object *pawned = HOCKSHOP_D->query_pawned();
+        // 只列這一間收的典當物（改版前當的、沒有記店家的也列出來）。
+        object *pawned = filter_array(HOCKSHOP_D->query_pawned(),
+            (: !stringp($1->query("hockshop_shop")) || $1->query("hockshop_shop") == base_name(this_object()) :));
         mapping kinds = ([]);
         string *order = ({}), key;
 
@@ -285,7 +298,7 @@ int do_buy(string arg)
 
     if( !arg ) return fail("你要買什麼東西﹖\n");
 
-    groups = HOCKSHOP_D->query_groups();
+    groups = HOCKSHOP_D->query_groups(this_object());
     if( !sizeof(groups) ) return fail("當鋪裡現在沒有貨物。\n");
 
     if( sscanf(arg, "%d", index) == 1 && ("" + index) == arg ) {
@@ -318,14 +331,14 @@ int do_buy(string arg)
     return 1;
 }
 
-// 巫師進倉庫：store 進貨品倉庫，store pawn 進典當倉庫（2026-12-09 分開）。
+// 巫師進倉庫：store 進這一間當鋪的貨品倉庫，store pawn 進典當倉庫（2026-12-09 分開）。
 int do_store(string arg)
 {
     object room;
 
     if( !wizardp(this_player()) ) return 0;
     if( arg == "pawn" ) room = HOCKSHOP_D->query_pawn_storage();
-    else if( !arg ) room = HOCKSHOP_D->query_storage();
+    else if( !arg ) room = HOCKSHOP_D->query_storage(this_object());
     else return fail("store 進貨品倉庫﹐store pawn 進典當倉庫。\n");
     // 移動後會自動 look，顯示倉庫內容。
     if( !this_player()->move(room) ) return fail("你進不了倉庫。\n");

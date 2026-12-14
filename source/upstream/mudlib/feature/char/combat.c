@@ -260,7 +260,9 @@ absorb (int ability, int strength, object from)
  *   超過對方         → 格擋，傷害減少（1 + 招架等級 / 20）%
  *   達到對方 2.5 倍  → 完全擋下，不受傷
  * 學過重擋（heavy_parry）時格擋力道上限放大：對方有內功 ×5，沒有 ×2。
- * 空手也可以格擋。招架等級沿用 query_skill("parry")（有 enable 招架武功時取平均）。
+ * 空手（含野獸、空手的 NPC）只能格擋空手的攻擊，擋不了兵器；拿兵器的人兩種都能格擋。
+ * 空手面對兵器時不格擋，也不得招架經驗（使用者指示，2026-12-14）。
+ * 招架等級沿用 query_skill("parry")（有 enable 招架武功時取平均）。
  * 結果記在自己的 temp：parry_result（1 格擋、2 完全擋下）、parry_reduce（減傷 %），
  * 由 COMBAT_D->fight() 讀取。
  * enable 在招架上的武功可以實作：
@@ -284,6 +286,18 @@ private int parry_force_bonus()
     return bonus;
 }
 
+/* 手上是否拿著兵器（裝備中的兵器記在 temp 的 weapon/<種類>）。 */
+private int holding_weapon()
+{
+    mapping w;
+    mixed ob;
+
+    if( !mapp(w = query_temp("weapon")) ) return 0;
+    foreach(ob in values(w))
+        if( objectp(ob) && environment(ob) == this_object() ) return 1;
+    return 0;
+}
+
 private int parry_attack(int strength, object from)
 {
     object attacker, daemon;
@@ -291,6 +305,14 @@ private int parry_attack(int strength, object from)
     int sk, max, block, full, reduce;
 
     if( strength < 1 ) return 0;
+
+    // 空手擋不了兵器（from 不是人物就是兵器）；空手對空手照常格擋（使用者指示，2026-12-14）。
+    // 這時戰鬥訊息顯示「招架不住」，其他沒擋到的情況照舊是「招架不及」。
+    if( !from->is_character() && !holding_weapon() ) {
+        attacker = environment(from);
+        if( objectp(attacker) ) attacker->set_temp("absorb_message", "$n招架不住");
+        return 0;
+    }
 
     attacker = from->is_character() ? from : environment(from);
 

@@ -1,6 +1,6 @@
 // hockshop_storage.c
-// 當鋪連線的倉庫（docs/PAWNSHOP_NETWORK.md）。HOCKSHOP_D 複製兩間：
-// 貨品倉庫（賣斷上架的貨）與典當倉庫（set("pawn_storage", 1)，只放典當物）。
+// 當鋪的倉庫（docs/PAWNSHOP_NETWORK.md）。HOCKSHOP_D 為每間當鋪各複製一間貨品倉庫，
+// 另有一間典當倉庫（set("pawn_storage", 1)，只放典當物；每件記著是哪一間當的）。
 
 inherit ROOM;
 
@@ -9,7 +9,7 @@ inherit ROOM;
 
 void create()
 {
-	set("short", "當鋪的共用倉庫");
+	set("short", "當鋪的倉庫");
 	set("long", "這裡是某間當鋪的儲藏室﹐你不該出現在這裡。\n");
 	setup();
 }
