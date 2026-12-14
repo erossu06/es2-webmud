@@ -15,7 +15,7 @@ void create()
     setup_pike(2, 10, 55, 1);
 
     if( !clonep() ) {
-        set("wield_as", ({ "twohanded pike", "pike" }));
+        set("wield_as", ({ "pike", "twohanded pike" }));
         set("unit", "把");
         set("value", 4800);
         set("rigidity", 25);

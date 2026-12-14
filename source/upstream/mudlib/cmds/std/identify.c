@@ -52,10 +52,10 @@ int main(object me, string arg)
     write(ob->long() + "\n");
     if( type=="weapon" ) {
         string s;
-        mixed sk = ob->query("wield_as");
-        
+        // 照「單握 -> 左握 -> 雙握」的順序列出（使用者指示，2026-12-15）。
+        string *sk = ob->query_wield_types();
+
         write("可用技能：\n");
-        if( stringp(sk) ) sk = ({ sk });
         foreach(s in sk)
             printf("  %s (%s)\n", to_chinese(s), s);
         dp = ob->query("damage/" + sub_type);

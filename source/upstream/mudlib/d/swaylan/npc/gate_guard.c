@@ -13,6 +13,8 @@ string *weapons = ({
 
 void create()
 {
+    object weapon;
+
     seteuid(getuid());
     set_name("城門守衛", ({ "guard" }));
     set_race("human");
@@ -37,7 +39,9 @@ LONG
     set("chat_msg_combat", ({ (: command, "berserk" :) }));
     set_power("A");
     setup();
-    carry_object(weapons[random(sizeof(weapons))])->wield();
+    // 長槍照守衛會的雙握槍法裝備；其他兵器照預設握法（武器預設改為先單握，2026-12-15）。
+    weapon = carry_object(weapons[random(sizeof(weapons))]);
+    if( !weapon->wield("twohanded pike") ) weapon->wield();
     carry_object("/d/swaylan/npc/obj/ring_mail")->wear();
     carry_object("/d/npc/obj/clothboot")->wear();
 }
