@@ -15,7 +15,7 @@ LONG
     set("exits", ([
         "south" : __DIR__"wind_road2",
         "north" : __DIR__"banyan2",
-        "east" : __DIR__"instructor_home",
+        "east" : __DIR__"weapon_room",
         "west" : __DIR__"kitchen",
     ]));
     set("objects", ([

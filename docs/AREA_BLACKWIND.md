@@ -16,8 +16,9 @@
 
 | 房間 | 檔案 | 區域 | 敘述 | 出口 | NPC／物品 |
 |---|---|---|---|---|---|
-| 老榕道 | `banyan1` | 黑風寨 | 舊站敘述 | south→wind_road2, north→banyan2, east→instructor_home, west→kitchen | bandit_thief×3 |
-| 教頭居所 | `instructor_home` | 黑風寨 | 新寫 | west→banyan1 | hsiao_chu_san×1, wife_hsiao×1 |
+| 老榕道 | `banyan1` | 黑風寨 | 舊站敘述 | south→wind_road2, north→banyan2, east→weapon_room, west→kitchen | bandit_thief×3 |
+| 武器室 | `weapon_room` | 黑風寨 | 舊站敘述 | west→banyan1, up→attic | hsiao_chu_san×1 |
+| 閣樓 | `attic` | 黑風寨（二樓） | 新寫 | down→weapon_room | wife_hsiao×1 |
 | 山寨伙房 | `kitchen` | 黑風寨 | 新寫 | east→banyan1 | wang_pin×1 |
 | 老榕道 | `banyan2` | 黑風寨 | 舊站敘述 | south→banyan1 | bandit_rough×1, bandit_guard×2 |
 | 林間空地 | `clearing` | 黑森林 | 舊站敘述 | north→knoll | — |
@@ -94,8 +95,8 @@
 | 黑風寨五頭目 張霸 | `npc/chang_ba.c`（由 `custom/legacy_npc/` 搬來） | 強度 S、等級 67、瘋虎刀法與瘋虎功 200、膽識 45、力量 40、根骨 60、精 1500、氣 2000、吃三次藥；見到玩家就催動瘋虎強盛勢並動手；唯一的虎紋刀，被拿走時改拿龍紋斬馬刀；被玩家打死時留遺言（CYN）後自刎，掉出紅字「張霸的人頭」（`npc/obj/chang_ba_head.c`）；身上另帶一把指南劍（不裝備） |
 | 黑風寨四頭目 閻狂風 | `npc/yen_kuang_phon.c`（搬來） | 舊站 NPC，封山派武者、等級 60、強度 A，精與氣比同級 A 級多 500；主動攻擊，動手時喊「臭小子！讓你見識俺爐火純青的劍法吧！哈哈哈...」 |
 | 山寨總管 李洪雲 | `npc/lee_hon_yun.c`（搬來） | 舊站 NPC，由東廂房叫出來；頭銜照紀錄改「山寨總管」；帶石鑰匙 |
-| 武術教頭 蕭秋山 | `npc/hsiao_chu_san.c`（由 `custom/legacy_npc/` 搬來） | 舊站 NPC，住教頭居所；使用者 2026-12-14 指示不主動攻擊；英雄劍、鐵戰甲留在 `/custom/` |
-| 蕭夫人 | `npc/wife_hsiao.c` | 新做，蕭秋山的妻子，人類女性、強度 C，不主動攻擊 |
+| 武術教頭 蕭秋山 | `npc/hsiao_chu_san.c`（由 `custom/legacy_npc/` 搬來） | 舊站 NPC，在武器室；使用者 2026-12-14 指示不主動攻擊；英雄劍、鐵戰甲留在 `/custom/` |
+| 蕭夫人 | `npc/wife_hsiao.c` | 新做，蕭秋山的妻子，住閣樓；盜賊、等級 30、強度 B，不主動攻擊；翠玉髮簪、淡紅女衫，雙手各拿一把蝴蝶短刺 |
 | 老廚子 王品 | `npc/wang_pin.c` | 新做，山寨伙房的廚子，強度 B，不主動攻擊；賣紅燒山豬肉（回復氣 20，400 文）、荷葉燜山雞（回復精、氣各 10，350 文）、燒刀子（一壺 1 公升烈酒，300 文），以及饅頭、牛肉包子 |
 | 黑風惡煞 季佩、關裴 | `npc/chi_pai.c`、`npc/guan_pai.c` | 季佩守寨門、會關門；關裴守地下通道 |
 | 征西大將軍 神將 | `npc/sen_chun.c` | 收印鑑的謎題 NPC |

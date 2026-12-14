@@ -58,7 +58,7 @@ def rooms():
 
 
 def test_rooms_npcs_objects():
-    assert len(rooms()) == 56
+    assert len(rooms()) == 57
     for p in rooms():
         s = read(p)
         assert re.search(r'set\("map/area", "(黑森林|黑風山|黑風寨)"\);', s), p.stem
@@ -151,7 +151,7 @@ def test_text_layout():
 def test_web_map():
     g = json.loads(read(ROOT / 'web/world_static_map.json'))
     ids = [n for n in g['nodes'] if n['id'].startswith('/d/blackwind/')]
-    assert len(ids) == 56
+    assert len(ids) == 57
     pos = [(n['x'], n['y'], n.get('layer')) for n in ids]
     assert len(pos) == len(set(pos))
     assert any(e['from'] == '/d/qiaoyin_east/fork' and e['to'] == '/d/blackwind/trail' for e in g['edges'])

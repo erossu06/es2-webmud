@@ -3,7 +3,7 @@
 LEGACY NPC. 名稱、英文 ID、敘述、年紀、性別、種族、裝備取自舊站畫面紀錄（DOCUMENTED，
 docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行為依使用者提供的
 「舊有 NPC 待製作清單」（2026-10-15）。
-2026-12-14 放進黑風山寨教頭居所（d/blackwind/instructor_home.c），與蕭夫人同住；
+2026-12-14 放進黑風山寨武器室（d/blackwind/weapon_room.c），蕭夫人住樓上閣樓；
 使用者指示不主動攻擊。區域文件見 docs/AREA_BLACKWIND.md。
 */
 inherit "/custom/legacy_npc/legacy_npc";
