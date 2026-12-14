@@ -674,12 +674,15 @@ def main(out):
     out_skills.sort(key=lambda s: (s['basic'] or len(s['factions']) != 1, fac_order.get((s['factions'] or [''])[0], 99),
                                    s['basic'], not s['excl'], s['cat'], s['name']))
 
+    basic_ids = {k['id'] for k in out_skills if k['basic']}
     out_factions = []
     for f in factions:
         masters = [ids[f['master']]]
         skills = [ids[s] for s in extra[f['master']]['teaches'] if s in ids]
         # 歸屬於本門、但不是掌門親傳的武功（例如竹上經心法由大弟子傳授）
         skills += [k['id'] for k in out_skills if k['factions'] == [f['id']] and k['id'] not in skills]
+        # 各門派不列基本功夫（使用者指示，2026-12-14）
+        skills = [k for k in skills if k not in basic_ids]
         out_factions.append({'id': f['id'], 'name': f['name'], 'cls': f['cls'], 'entry': f['entry'], 'intro': f['intro'],
                              'masters': masters, 'members': [k for k, v in out_npcs.items() if v['faction'] == f['id']],
                              'skills': skills})
