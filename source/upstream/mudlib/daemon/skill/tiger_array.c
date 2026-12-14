@@ -99,7 +99,7 @@ void skill_advanced(object me, string skill)
  *   circle 方圓陣：收槍成守勢，短時間內防禦提高（時間到自動取消）；耗氣上限的 1/20；冷卻 2 tick。
  * 隊友 = 同房間、同隊、而且正和同一個對手交手的人，最多算 3 人。
  * 威力 P = 虎賁陣訣等級 + 悟性 + 靈性。
- * 都要手持雙手槍、正在戰鬥。精（arrow）或氣（snake、circle）目前值要至少 200。
+ * 都要手持雙手槍、雙手槍使用武威槍法、正在戰鬥。精（arrow）或氣（snake、circle）目前值要至少 200。
  * ------------------------------------------------------------------ */
 
 private object pick_target(object me, object target)
@@ -240,6 +240,9 @@ int tactic_action(object me, string act, object target)
         return notify_fail("你必須在戰鬥中才能布下" + name + "。\n");
     if( !objectp(weapon = me->query_temp("weapon/twohanded pike")) )
         return notify_fail("你必須手持雙手槍才能布下" + name + "。\n");
+    /* 雙手槍要使用武威槍法才能布陣（使用者指示，2026-12-14）。 */
+    if( me->skill_mapped("twohanded pike") != "wuwei_pike" )
+        return notify_fail("需搭配武威槍法才可布" + name + "。\n");
     victim = pick_target(me, target);
     if( !objectp(victim) )
         return notify_fail("你並未與這個人交手。\n");
