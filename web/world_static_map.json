@@ -4547,22 +4547,22 @@
       "id": "/d/blackwind/forest_e1",
       "label": "森林中",
       "area": "黑森林",
-      "x": 14,
-      "y": -5
+      "x": 12,
+      "y": 1
     },
     {
       "id": "/d/blackwind/forest_e2",
       "label": "森林中",
       "area": "黑森林",
-      "x": 14,
-      "y": -6
+      "x": 12,
+      "y": 0
     },
     {
       "id": "/d/blackwind/forest_e3",
       "label": "森林中",
       "area": "黑森林",
-      "x": 15,
-      "y": -7
+      "x": 12,
+      "y": -1
     },
     {
       "id": "/d/blackwind/forest_path",
@@ -4576,21 +4576,21 @@
       "label": "森林中",
       "area": "黑森林",
       "x": 9,
-      "y": -5
+      "y": 1
     },
     {
       "id": "/d/blackwind/forest_w1",
       "label": "森林中",
       "area": "黑森林",
       "x": 10,
-      "y": -5
+      "y": 1
     },
     {
       "id": "/d/blackwind/forest_w2",
       "label": "森林中",
       "area": "黑森林",
       "x": 11,
-      "y": -5
+      "y": 1
     },
     {
       "id": "/d/blackwind/great_hall",
@@ -4680,7 +4680,7 @@
       "id": "/d/blackwind/maze_e",
       "label": "森林中",
       "area": "黑森林",
-      "x": 16,
+      "x": 15,
       "y": -7
     },
     {
@@ -4694,7 +4694,7 @@
       "id": "/d/blackwind/maze_s2",
       "label": "森林中",
       "area": "黑森林",
-      "x": 15,
+      "x": 14,
       "y": -6
     },
     {
@@ -4737,8 +4737,8 @@
       "id": "/d/blackwind/rock_pile",
       "label": "亂石堆",
       "area": "黑森林",
-      "x": 13,
-      "y": -9
+      "x": 11,
+      "y": -2
     },
     {
       "id": "/d/blackwind/side_yard",
@@ -4794,7 +4794,7 @@
       "label": "小徑",
       "area": "黑森林",
       "x": 11,
-      "y": -4
+      "y": 2
     },
     {
       "id": "/d/blackwind/tunnel",

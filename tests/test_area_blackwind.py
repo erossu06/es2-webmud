@@ -155,6 +155,27 @@ def test_web_map():
     assert any(e['from'] == '/d/qiaoyin_east/fork' and e['to'] == '/d/blackwind/trail' for e in g['edges'])
     labels = {n['id']: n['label'] for n in g['nodes']}
     assert labels['/d/qiaoyin_east/outside'] == '奉茶亭' and labels['/d/qiaoyin_east/fork'] == '林間道'
+    # 同區相連的房間要落在九宮格內、方向一致（使用者 2026-12-14：小地圖不要跳來跳去）。
+    # 只有沼澤和南邊森林中這條路拉長：黑森林東側那條往亂石堆的路跟湖畔一帶在舊站本來就疊在一起，
+    # 拉長這一條，其他房間都能排進九宮格。
+    vec = {'north': (0, -1), 'south': (0, 1), 'east': (1, 0), 'west': (-1, 0),
+           'northeast': (1, -1), 'northwest': (-1, -1), 'southeast': (1, 1), 'southwest': (-1, 1)}
+    node = {n['id']: n for n in ids}
+    stretched = {('swamp', 'forest_w1'), ('forest_w1', 'swamp')}
+    for e in g['edges']:
+        a, b = node.get(e['from']), node.get(e['to'])
+        if not a or not b or a.get('area') != b.get('area') or a.get('layer') != b.get('layer'):
+            continue
+        d = e['direction']
+        base = d[:-2] if d.endswith('up') else d[:-4] if d.endswith('down') else d
+        if base not in vec:
+            continue
+        dx, dy = b['x'] - a['x'], b['y'] - a['y']
+        key = (a['id'].split('/')[-1], b['id'].split('/')[-1])
+        if key in stretched:
+            assert dx == 0 and dy * vec[base][1] > 0, key
+        else:
+            assert (dx, dy) == vec[base], (key, d, (dx, dy))
 
 
 def test_weed_pile_and_ghost_forests():
