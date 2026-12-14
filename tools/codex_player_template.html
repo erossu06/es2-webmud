@@ -534,13 +534,11 @@ html.embed .tools { padding-top: 10px; }
   function renderFactions() {
     const cards = D.factions.map(f => {
       const masters = f.masters.map(m => npcLink(m) + (D.npcs[m] ? '<span class="hint">（' + D.npcs[m].rooms.map(([r]) => esc(D.rooms[r].short)).join('、') + '）</span>' : '')).join('、');
-      const others = f.members.filter(m => !f.masters.includes(m));
       // 各門派不列基本功夫（使用者指示，2026-12-14）
       const own = f.skills.filter(s => skillById[s] && !skillById[s].basic);
       return `<div class="panel" data-fac-card="${esc(f.id)}"><h3>${esc(f.name)}<span class="tag">${esc(f.cls)}</span></h3>` +
         (f.intro ? `<p class="fac-intro">${esc(f.intro)}</p>` : '') +
         `<dl class="kv"><dt>師父</dt><dd>${masters}</dd>` +
-        (others.length ? `<dt>同門</dt><dd>${others.map(npcLink).join('、')}</dd>` : '') +
         `<dt>入門條件</dt><dd>${esc(f.entry)}</dd>` +
         (own.length ? `<dt>本門武功</dt><dd>${own.map(skillLink).join('、')}</dd>` : '') + `</dl></div>`;
     }).join('');
