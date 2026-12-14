@@ -37,6 +37,8 @@ LONG
     set_skill("blade", 30);
     set_skill("dodge", 30);
     set_skill("parry", 30);
+    // 擊殺者獲得戰場功勳。
+    set("bounty", ([ "military service": 250 ]));
     set_power("C");
     setup();
     carry_object("/obj/area/obj/blade")->wield();

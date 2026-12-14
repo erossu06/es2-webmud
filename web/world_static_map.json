@@ -4845,6 +4845,28 @@
       "area": "黑風寨",
       "x": 15,
       "y": -19
+    },
+    {
+      "id": "/d/blackwind/weapon_room",
+      "label": "武器室",
+      "area": "黑風寨",
+      "x": 16,
+      "y": -20
+    },
+    {
+      "id": "/d/blackwind/kitchen",
+      "label": "山寨伙房",
+      "area": "黑風寨",
+      "x": 14,
+      "y": -20
+    },
+    {
+      "id": "/d/blackwind/attic",
+      "label": "閣樓",
+      "area": "黑風寨",
+      "x": 16,
+      "y": -20,
+      "layer": "二樓"
     }
   ],
   "edges": [
@@ -13594,6 +13616,42 @@
       "from": "/d/blackwind/banyan2",
       "to": "/d/blackwind/side_yard",
       "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/banyan1",
+      "to": "/d/blackwind/weapon_room",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/banyan1",
+      "to": "/d/blackwind/kitchen",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/weapon_room",
+      "to": "/d/blackwind/banyan1",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/kitchen",
+      "to": "/d/blackwind/banyan1",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/weapon_room",
+      "to": "/d/blackwind/attic",
+      "direction": "up",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/attic",
+      "to": "/d/blackwind/weapon_room",
+      "direction": "down",
       "resolved": true
     }
   ],

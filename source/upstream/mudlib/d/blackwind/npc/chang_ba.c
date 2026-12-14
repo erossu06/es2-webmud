@@ -42,6 +42,8 @@ void create()
     map_skill("force", "tiger force");
     set_stat_maximum("gin", 1500);
     set_stat_maximum("kee", 2000);
+    // 擊殺者獲得戰場功勳。
+    set("bounty", ([ "military service": 1000 ]));
     set_power("S");
     setup();
     set_recovery(3);   // 吃三次藥（共用機制，見 std/char/npc.c）
