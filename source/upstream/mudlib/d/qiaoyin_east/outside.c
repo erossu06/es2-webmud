@@ -1,4 +1,5 @@
 // /d/qiaoyin_east/outside.c — 喬陰東郊（F8）。依使用者設計表（2026-11-16）。
+// 2026-12-13 使用者指示：這格就是舊站的奉茶亭，房名、敘述改用舊站（修錯字）；往黑風山寨的山坡道改為 eastdown。
 
 #include <room.h>
 #include <command.h>
@@ -20,14 +21,14 @@ int do_enter(string arg)
 
 void create()
 {
-    set("short", "喬陰城外");
+    set("short", "奉茶亭");
     set("long", @LONG
-出了城牆，土路兩旁是農戶開墾出來的田埂，幾株老柳歪歪斜斜地立在溝渠邊。北面的坡上露出白雲觀的黃牆灰瓦，山門半掩，門前被往來的香客踩出一圈光禿禿的泥地。空氣裏帶著草木的清氣，遠處不時傳來幾聲犬吠。
+這裏是黑山和山丘的交接處，東邊順坡而下是一片森林，遙遙可見斐縣的縣城和大海，道路往西則沿山腰而下接往喬陰縣。涼亭裏擺了幾張桌椅，放著幾桶涼茶供來往旅客飲用。一座道觀隱沒於路旁的竹林內，涼茶當是觀內道士所供。
 LONG
     );
     set("exits", ([
         "enter" : __DIR__"hall",
-        "southeast" : __DIR__"mountain_road",
+        "eastdown" : __DIR__"mountain_road",
         "southwest" : "/d/qiaoyin/egate",
     ]));
     set("map/area", "喬陰東郊");

@@ -4,16 +4,11 @@
 
 inherit ROOM;
 
-/* 筆筒轉過的人（N30 roll 筆筒）才看得見、走得過 north 出口，通往橫骨房（F12）。 */
-varargs mixed query(string prop, int raw)
+/* 從雜物倉（F16）的暗道走進傳武廳，內書房（N30）轉筆筒留下的記號就用掉了；想再走暗道要回去重轉。 */
+void init()
 {
-    mixed data = ::query(prop, raw);
-    object me = this_player();
-
-    if( raw || !objectp(me) || !me->query_temp("chin/pen_rolled") ) return data;
-    if( prop == "exits" && mapp(data) ) return data + ([ "north" : __DIR__"f12" ]);
-    if( prop == "exits/north" ) return __DIR__"f12";
-    return data;
+    ::init();
+    this_player()->delete_temp("chin/pen_rolled");
 }
 
 
@@ -26,6 +21,7 @@ LONG
     );
     set("exits", ([
         "east" : __DIR__"h14",
+        "north" : __DIR__"f12",
         "south" : __DIR__"f16",
     ]));
     set("objects", ([

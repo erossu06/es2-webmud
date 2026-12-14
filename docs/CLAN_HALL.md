@@ -20,8 +20,8 @@
 | 玩家聯署建幫 `cestablish` | 暫時關閉，程式保留；`cmds/std/cestablish.c` 的 `ESTABLISH_OPEN` 改成 1 即重新開放。 |
 | 自行脫離 | 可以，`ccmd leave`（原有功能）。 |
 | 被殺 | 信物毀掉（原有規則）；還陽（城隍爺報到 `register`、廟裡的漩渦）時，昏倒之前就補一個；身上多帶的信物整理成一個（2026-12-09）。死後直接下線的，上線後用 `ccmd verify` 補領。 |
-| 巫師 | 一律可以進出所有幫派的房間：在廣場西邊 `checkin <幫派名稱>`。 |
-| 入口 | 雪亭鎮廣場西邊 `/d/snow/square_w`，持有信物的人下 `checkin` 進入本幫的幫派大門。房間敘述不提入口；沒有信物的人打 `checkin` 只會出現「What?」。 |
+| 巫師 | 一律可以進出所有幫派的房間：在雪亭驛 `checkin <幫派名稱>`。 |
+| 入口 | 雪亭驛 `/d/snow/post_office`（2026-12-14 從雪亭鎮廣場西邊搬來），持有信物的人下 `checkin` 進入本幫的幫派大門。房間敘述不提入口；沒有信物的人打 `checkin` 只會出現「What?」。離開時原地的人看不到任何敘述，幫派大門裡的人看到「某某走了進來。」 |
 | 出口 | 幫派大門 `out` 回到雪亭鎮廣場中央 `/d/snow/square`（2026-12-07 改由大門進出）。 |
 | 禁制 | 所有幫派房間都設 `no_recall`：茅山陰風（翔空之術）飛不進來也飛不出去，其他法術照常可用（使用者指示，2026-12-06）。檢查寫在 `daemon/skill/mao-shan_mysticism.c` 的 `check_recall()`。 |
 | 戰鬥 | 只有大廳禁止戰鬥（`no_fight`），其他十一間都可以打（同幫的人也能互相動手）（使用者指示，2026-12-07）。 |
@@ -174,7 +174,7 @@
 | `cmds/arch/clanset.c` | 巫師設立、列出、解散幫派，發放、回收信物（上線後巫師下一次 `rehash /cmds/arch/`） |
 | `daemon/misc/clan_d.c` | 幫派名單、已解散名單、離線待辦、房間複本、`checkin`、還陽補發、解散；資料存 `data/daemon/clan.o` |
 | `obj/clan_symbol.c` | 信物：名稱帶幫派名、提供 `checkin`、上線載入時套用離線待辦、被殺時交給 clan_d 等還陽 |
-| `d/snow/square_w.c` | 巫師沒帶信物時也能 `checkin <幫派名稱>` |
+| `d/snow/post_office.c` | 巫師沒帶信物時也能 `checkin <幫派名稱>` |
 | `cmds/std/ccmd.c`、`cmds/std/cestablish.c` | 收人、申請、聯署建幫暫時關閉 |
 | `daemon/board/clan_board.c` | 幫派佈告欄。clan_d 在大廳複本產生（或重新載入認回）時掛上，`board_id` 用幫派建立的先後序號 `clan_1`、`clan_2`…，留言存 `data/board/clan_<序號>.o` |
 

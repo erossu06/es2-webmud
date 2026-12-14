@@ -12,7 +12,7 @@ void create()
     set_name("黃雀寶劍", ({ "sword of raven", "sword" }));
     set_weight(2600);
     init_damage(1, 15, 40, 1, "sword");
-    init_damage(1, 7, 40, 1, "secondhand sword");
+    init_damage(1, 15, 40, 1, "secondhand sword");
 
     if( !clonep() ) {
         set("wield_as", ({ "sword", "secondhand sword" }));

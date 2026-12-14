@@ -14,7 +14,7 @@ LONG
 	set("exits", ([ /* sizeof() == 3 */
 		"south" : __DIR__"school",
 		"east" : __DIR__"square_sw",
-		"west" : __DIR__"wstreet2",
+		"west" : __DIR__"wstreet3",
 ]));
 	set("outdoors", "snow");
 

@@ -30,3 +30,19 @@ void create()
     }
     setup();
 }
+
+// 2026-12-13 使用者指示：戰鬥中每次出刀有 20% 機率追擊一次。
+void attack_with(object me, object opponent, string skill_type)
+{
+    ::attack_with(me, opponent, skill_type);
+
+    if( random(100) >= 20 ) return;
+    if( !objectp(me) || !objectp(opponent) || !living(me) || !living(opponent) ) return;
+    if( environment(me) != environment(opponent) ) return;
+    // skill_type 是對應的武功（例如 tiger-blade），不是裝備欄位，所以看刀是否還握在手上。
+    if( environment() != me || !query("equipped") ) return;
+
+    message_vision(HIY "$N一口熱血灑在虎紋刀身﹐挾虎吼之聲趁勢追擊！\n" NOR,
+        me, opponent, 1);
+    ::attack_with(me, opponent, skill_type);
+}

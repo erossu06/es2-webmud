@@ -8,6 +8,7 @@ E = MUD / 'd' / 'qiaoyin_east'
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east', 'northeast': 'southwest',
        'southwest': 'northeast', 'northwest': 'southeast', 'southeast': 'northwest', 'enter': 'out', 'out': 'enter',
        'eastdown': 'westup', 'westup': 'eastdown'}
+LEGACY = {'outside', 'mountain_road', 'fork'}
 NOSTART = set('﹗！？﹖，﹐。﹒、；﹔：﹕」』）】〉》…')
 
 
@@ -50,7 +51,7 @@ def wrap(s, width=70, first=4):
 def test_rooms_and_npcs():
     rooms = sorted(p.stem for p in E.glob('*.c'))
     assert len(rooms) == 17
-    assert sorted(p.stem for p in (E / 'npc').glob('*.c')) == ['lay_ton', 'stone_stake', 'tianfong', 'wu_dauton']   # 2026-11-23 NPC 歸位（docs/NPC_ITEM_PLACEMENT.md）
+    assert sorted(p.stem for p in (E / 'npc').glob('*.c')) == ['lay_ton', 'stone_stake', 'tianfong', 'traveler', 'wu_dauton']   # 2026-11-23 NPC 歸位（docs/NPC_ITEM_PLACEMENT.md）
     for r in rooms:
         s = read(E / (r + '.c'))
         assert re.search(r'set\("map/area", "(白雲觀|喬陰東郊)"\);', s), r
@@ -81,6 +82,16 @@ def test_exits_are_two_way():
     assert '"enter"' not in read(E / 'fork.c')
 
 
+def test_blackwind_link():
+    # 2026-12-13 使用者指示：喬陰城外＝奉茶亭（eastdown 山坡道）、山路＝山坡道、岔路口＝林間道（northeast 接黑風山寨小徑）
+    assert exits(E / 'outside.c')['eastdown'] == 'mountain_road' and 'southeast' not in exits(E / 'outside.c')
+    assert exits(E / 'mountain_road.c')['westup'] == 'outside'
+    assert exits(E / 'fork.c')['northeast'] == '/d/blackwind/trail'
+    for f, name in [('outside', '奉茶亭'), ('mountain_road', '山坡道'), ('fork', '林間道')]:
+        assert f'set("short", "{name}")' in read(E / (f + '.c'))
+    assert 'traveler" : 2' in read(E / 'fork.c')
+
+
 def test_mountain_road_slope():
     # 山路往岔路口是下坡（eastdown），岔路口往山路是上坡（westup），兩邊都開（使用者指示，2026-11-16）
     assert exits(E / 'mountain_road.c')['eastdown'] == 'fork'
@@ -106,14 +117,18 @@ def test_layout_rules():
         if p.stem == 'clinic':
             continue
         lines = wrap(t)
-        assert 3 <= len(lines) <= 4, p.stem
-        assert len(lines[-1].strip()) >= 6, p.stem
+        # 奉茶亭、山坡道、林間道是舊站敘述（2026-12-13），不受新寫房間的行數限制
+        if p.stem not in LEGACY:
+            assert 3 <= len(lines) <= 4, p.stem
+            assert len(lines[-1].strip()) >= 6, p.stem
+        assert max(sum(2 if ord(c) > 127 else 1 for c in l) for l in lines) + 4 <= 74, p.stem
         for l in lines[1:]:
             assert l[0] not in NOSTART, (p.stem, l)
         assert not re.search(r'[（(][^（）()\n]{1,14}[）)]', t), p.stem
         assert not re.search(r'\d+ ?級|等級', t), p.stem
     assert '木劍' in long_of(E / 'ground_w.c') and '木槍' not in long_of(E / 'ground_w.c')
-    assert '白雲觀' in long_of(E / 'outside.c')
+    # 2026-12-13：喬陰城外照舊站改成奉茶亭（敘述寫道觀隱沒在竹林內，不再寫白雲觀）
+    assert read(E / 'outside.c').count('set("short", "奉茶亭")') == 1 and '道觀' in long_of(E / 'outside.c')
 
 
 def test_clinic_text_centered():
@@ -146,8 +161,9 @@ def test_tianfong_quest():
 
 
 def test_egate_text():
+    # 2026-12-13 照舊站改回東大街最東一格，敘述全文引用舊站（三畏先生的精舍、天水齋）
     t = long_of(MUD / 'd/qiaoyin/egate.c')
-    assert '黑風山' in t and '平陽山' not in t and '小徑' in t
+    assert '三畏先生' in t and '天水齋' in t and '平陽山' not in t
 
 
 def test_web_map():

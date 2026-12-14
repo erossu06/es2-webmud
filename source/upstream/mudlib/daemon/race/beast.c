@@ -89,7 +89,12 @@ void initialize(object ob) {
 }
 
 // 野獸不能裝備武器與護具。
+// 例外：NPC 設了 beast_can_wear 的野獸可以穿護具（例如青邪宮破蠡披著破蠡虎皮，使用者同意 2026-12-13）。
 int valid_wield(object me, object ob, string skill) { return 0; }
-int valid_wear(object me, object ob, string part) { return 0; }
+int valid_wear(object me, object ob, string part)
+{
+    if( me->query("beast_can_wear") ) return ::valid_wear(me, ob, part);
+    return 0;
+}
 
 string query_appearance(object ob) { return ""; }

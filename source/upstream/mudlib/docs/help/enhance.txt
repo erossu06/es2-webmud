@@ -14,30 +14,35 @@
 　 　　　　　重新決定武器的傷害力，每次消耗 20 點神。
 　 　　　　　獨一無二的武器不會損毀；其他武器有機會損毀，
 　 　　　　　靈性與強化之術越高，損毀機率越低，最低 10%。
-
-　　●金咒：conjure gold mark on <武器>
-           效果與銀咒相同，另付 2.5 兩黃金，每次也消耗 20 點神。
-           武器不會損毀，也不會增加技能經驗。
-
-　　●重骰：每次施展都重新隨機決定武器的傷害下限、傷害上限、
-           力量修正與乘數等級，沒有保底，可能變好也可能變差。
-           結果不會超過該類武器的上限，可以不斷重施。
-
-　　●對象：只能施用在身上的武器；防具不能強化。
-
-強化範圍：
-                      Axe/Secondhand Axe:       15-135 200% 5
-                      Blade/Secondhand Blade:   14-110 200% 4
-                      Blunt/Secondhand Blunt:   16-100 300% 6
-                      Dagger/Secondhand Dagger: 18-75  100% 3
-                      Needle/Secondhand Needle: 18-75  100% 3
-                      Sword/Secondhand Sword:   15-110 150% 5
-                      Twohanded Axe:            15-260 300% 5
-                      Twohanded Blade:          14-210 300% 4
-                      Twohanded Blunt:          16-190 450% 6
-                      Twohanded Pike:           26-176 150% 6
-                      Twohanded Staff:          14-158 375% 4
-                      Twohanded Sword:          15-210 225% 5
-                      Whip:                     26-110 100% 6
-能力提昇：無
-特別說明：強化之術，所有滿足條件的人物都可以修習。
+　 　●金咒：conjure gold mark on <武器>
+　 　　　　　效果與銀咒相同，另從錢莊存款扣 2.5 兩黃金，
+　 　　　　　每次也消耗 20 點神。
+　 　　　　　武器不會損毀，也不會增加技能經驗。
+　 　●重骰：每次施展都重新隨機決定武器的傷害下限、傷害上限、
+　 　　　　　力量修正與乘數等級，沒有保底，可能變好也可能變差。
+　 　　　　　結果不會超過該類武器的上限，可以不斷重施。
+　 　●握法：武器必須裝備著才能強化，只強化目前裝備的握法。
+　 　　　　　直接 wield 時照武器的第一種握法強化；
+　 　　　　　用 wield <武器> as <技能> 指定握法時，照該握法的標準強化。
+　 　　　　　主手與副手共用同一組素質，一起改變；雙手是另一組，
+　 　　　　　要以雙手持用時施法才會改變。施法後顯示新的傷害力。
+　 　●對象：只能施用在裝備中的武器；防具不能強化。
+　 強化範圍：
+　 　武器                      傷害力  力量修正  乘數等級
+　 　Axe/Secondhand Axe        15-135    200%       5
+　 　Blade/Secondhand Blade    14-110    200%       4
+　 　Blunt/Secondhand Blunt    16-100    300%       6
+　 　Dagger/Secondhand Dagger  18-75     150%       3
+　 　Needle/Secondhand Needle  18-75     150%       3
+　 　Pike/Secondhand Pike      26-132    190%       5
+　 　Staff/Secondhand Staff    10-130    250%       3
+　 　Sword/Secondhand Sword    15-110    150%       5
+　 　Twohanded Axe             15-260    300%       5
+　 　Twohanded Blade           14-210    300%       4
+　 　Twohanded Blunt           16-190    450%       6
+　 　Twohanded Pike            26-176    250%       6
+　 　Twohanded Staff           14-158    375%       4
+　 　Twohanded Sword           15-210    225%       5
+　 　Whip                      26-110    100%       6
+　 能力提昇：無
+　 特別說明：強化之術，所有滿足條件的人物都可以修習。

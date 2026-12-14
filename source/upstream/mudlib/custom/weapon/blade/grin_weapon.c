@@ -9,7 +9,7 @@ void create()
     set_name("邪兵\x1b[1;31m『火麟』\x1b[0m", ({ "grin weapon", "blade", "weapon" }));
     set_weight(6100);
     init_damage(3, 12, 90, 5, "blade");
-    init_damage(3, 6, 90, 5, "secondhand blade");
+    init_damage(3, 12, 90, 5, "secondhand blade");
 
     if( !clonep() ) {
         set("wield_as", ({ "blade", "secondhand blade" }));

@@ -10,7 +10,7 @@ void init()
     add_action("do_roll", "roll");
 }
 
-/* roll 筆筒：個人讓傳武廳（F14）的 north 出口顯現，效果持續到離線，重複下指令不會讓出口消失。 */
+/* roll 筆筒：留下記號，個人讓雜物倉（F16）往北通往傳武廳的暗道顯現；走進傳武廳或離線前一直有效，重複下指令不會讓暗道消失。 */
 int do_roll(string arg)
 {
     object me = this_player();

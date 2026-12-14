@@ -45,12 +45,12 @@ def test_npc_settings_follow_list():
         assert f'set_power("{tier}");' in s, f
         assert ('set("legacy_aggressive", 1);' in s) == ('主動攻擊' in beh), f
         assert ('set("legacy_patrol", 1);' in s) == ('巡邏' in beh), f
-        assert 'set_skill(' not in s or name.strip() in ('馬鍾聖', '軒轅劍月', '孟驚鴻', '吳長貴', '於蘭兼毅', '程槐', '正閒道長'), f   # 這七位另外設了技能（程槐：玄冰烈焰斧，2026-11-18；正閒道長：引神篇，2026-12-11）（各檔案內有註明來源）
-        assert 'set_attr(' not in s or name.strip() in ('劉乙忘玄', '正閒道長'), f   # 劉乙忘玄根骨 60（使用者指示，2026-11-19）；正閒道長靈性 45、根骨 50（2026-12-10）
+        assert 'set_skill(' not in s or name.strip() in ('馬鍾聖', '軒轅劍月', '孟驚鴻', '吳長貴', '於蘭兼毅', '程槐', '正閒道長', '張霸'), f   # 張霸：瘋虎刀法與瘋虎功 200（使用者指示，2026-12-13）；這七位另外設了技能（程槐：玄冰烈焰斧，2026-11-18；正閒道長：引神篇，2026-12-11）（各檔案內有註明來源）
+        assert 'set_attr(' not in s or name.strip() in ('劉乙忘玄', '正閒道長', '張霸'), f   # 張霸膽識 45、力量 40、根骨 60（2026-12-13）； 劉乙忘玄根骨 60（使用者指示，2026-11-19）；正閒道長靈性 45、根骨 50（2026-12-10）
 
 
 def test_user_decisions():
-    aggressive = {6, 7, 8, 10, 16, 17, 19, 38, 41, 50, 51, 59, 60, 70, 125, 126}
+    aggressive = {6, 7, 8, 10, 16, 17, 19, 38, 41, 50, 51, 59, 60, 70, 124, 126}   # 124 張霸：使用者指示 2026-12-13 見人就動手；125 蕭秋山：使用者指示 2026-12-14 不主動攻擊
     assert {int(r[0]) for r in ROWS if '主動攻擊' in r[7]} == aggressive
     assert {int(r[0]) for r in ROWS if '巡邏' in r[7]} == {15, 16, 17, 19, 39}   # 21 劉乙忘玄 2026-12-09 搬到青邪宮坐鎮，不再巡邏；80 武道通 2026-11-16 搬回武陀灸堂，不再巡邏；39 雷同放白雲觀巡邏
     assert '"si-ma lei"' in read(npc('si_ma_lei'))

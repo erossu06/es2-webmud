@@ -15,6 +15,7 @@ LONG
         "down" : __DIR__"cave_deep",
     ]));
     set("map/area", "迷霧森林");
+    set("map/layer", "平台");
     setup();
     replace_program(ROOM);
 }

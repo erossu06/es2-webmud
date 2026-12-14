@@ -63,4 +63,4 @@ def test_purple_dragon_blade_properties_in_both_hands():
     assert 'set("apply_weapon/blade"' in s
     assert 'set("apply_weapon/secondhand blade"' in s
     assert 'init_damage(3, 12, 90, 5, "blade");' in s
-    assert 'init_damage(3, 6, 90, 5, "secondhand blade");' in s
+    assert 'init_damage(3, 12, 90, 5, "secondhand blade");' in s

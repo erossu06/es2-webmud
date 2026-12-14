@@ -9,7 +9,7 @@ void create()
     set_name("\x1b[1;34m青龍\x1b[1;37m白虎斧\x1b[m", ({ "dragon-tiger axe", "axe" }));
     set_weight(10000);   // 重量同斧頭
     init_damage(3, 8, 60, 9, "axe");
-    init_damage(3, 4, 60, 9, "secondhand axe");
+    init_damage(3, 8, 60, 9, "secondhand axe");
 
     if( !clonep() ) {
         set("wield_as", ({ "axe", "secondhand axe" }));

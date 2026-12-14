@@ -1,4 +1,5 @@
 // /d/qiaoyin/east_street3.c — 喬陰縣（R10）。依使用者設計表（2026-10-16）。
+// 2026-12-13 照舊站：敘述全文引用舊站，拿掉往正廳的東北出口。
 
 #include <room.h>
 
@@ -8,14 +9,13 @@ void create()
 {
     set("short", "東大街");
     set("long", @LONG
-東大街的東段，離東門已經不遠，街上的店鋪漸漸稀疏，多了幾分冷清。東北方是一座清幽的宅院，門前打掃得一塵不染，南邊則是同仁藥鋪，門口飄著淡淡的藥香，往來的多是抓藥看病的街坊。
+這裡是喬陰縣城的東大街﹐街道兩旁種了許多鳳凰木﹐往北一條小胡同通往城中民宅聚集之處﹐南邊則是一間藥鋪。
 LONG
     );
     set("exits", ([
         "west" : __DIR__"east_street2",
         "east" : __DIR__"egate",
         "north" : __DIR__"alley",
-        "northeast" : __DIR__"fonxan_hall",
         "south" : __DIR__"pharmacy",
     ]));
     set("objects", ([

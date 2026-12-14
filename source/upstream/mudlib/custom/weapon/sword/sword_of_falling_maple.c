@@ -9,7 +9,7 @@ void create()
     set_name("落楓劍", ({ "sword of falling maple", "sword" }));
     set_weight(7200);
     init_damage(3, 15, 100, 4, "sword");
-    init_damage(3, 7, 100, 4, "secondhand sword");
+    init_damage(3, 15, 100, 4, "secondhand sword");
 
     if( !clonep() ) {
         set("wield_as", ({ "sword", "secondhand sword" }));

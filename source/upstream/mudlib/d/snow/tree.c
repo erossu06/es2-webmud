@@ -19,4 +19,5 @@ LONG
     setup();
 	replace_program(ROOM);
 	set("map/area", "雪亭鎮");
+	set("map/layer", "樹上");
 }

@@ -425,6 +425,69 @@ def load_affixes():
     return {'prefix': pre, 'suffix': suf, 'chance': {'plain': a, 'prefix': b - a, 'both': 100 - b}}
 
 
+STATIC_MAP = ROOT / 'web' / 'world_static_map.json'
+# 網頁版地圖的分層：地面為 0，往下的層為負、往上的層為正（圖鑑由上往下排）。
+LOWER_LAYERS = ('地下', '暗道', '密室', '洞穴', '井底')   # 越後面越深
+STEP = {'north': (0, -1), 'south': (0, 1), 'east': (1, 0), 'west': (-1, 0), 'northeast': (1, -1),
+        'northwest': (-1, -1), 'southeast': (1, 1), 'southwest': (-1, 1)}
+
+
+def apply_static_map(areas, rooms, ids):
+    """地圖座標比照網頁版（使用者指示，2026-12-14）：讀 web/world_static_map.json 的格位與分層。
+
+    網頁版沒收錄的房間，接在有收錄的鄰房旁邊；一個區域有一半以上房間沒收錄，就沿用圖鑑自己的排法。
+    同一格疊了好幾間（例如迷宮），網頁版只看得到一格，圖鑑也只畫第一間。"""
+    if not STATIC_MAP.exists():
+        return
+    nodes = {n['id']: n for n in json.loads(STATIC_MAP.read_text(encoding='utf-8'))['nodes']}
+    for a in areas:
+        rids = a['rids']
+        known = [r for r in rids if r in nodes]
+        if len(known) * 2 < len(rids):
+            continue
+        names = {nodes[r].get('layer') or '地面' for r in known}
+        lower = sorted((n for n in names if n.startswith(LOWER_LAYERS)),
+                       key=lambda n: next(i for i, w in enumerate(LOWER_LAYERS) if n.startswith(w)))
+        upper = sorted(n for n in names if n != '地面' and n not in lower)
+        z_of = {n: -(i + 1) for i, n in enumerate(lower)}
+        z_of.update({n: i + 1 for i, n in enumerate(upper)})
+        z_of['地面'] = 0
+        pos, used = {}, set()
+        for r in known:
+            n = nodes[r]
+            layer = n.get('layer') or '地面'
+            pos[r] = (n['x'], n['y'], z_of[layer], layer)
+            used.add((n['x'], n['y'], z_of[layer]))
+        left = [r for r in rids if r not in pos]
+        while left:
+            progress = False
+            for r in list(left):
+                links = [(d, t) for d, t in rooms[r]['exits'].items() if t in pos]
+                links += [(d, f) for f in pos for d, t in rooms[f]['exits'].items() if t == r]
+                if not links:
+                    continue
+                d, t = links[0]
+                x, y, z, layer = pos[t]
+                dx, dy = STEP.get(d, (1, 0))
+                if rooms[r]['exits'].get(d) == t:   # 從 r 往 d 到 t：r 在 t 的反方向
+                    dx, dy = -dx, -dy
+                spot = next(((x + dx * k, y + dy * k) for k in range(1, 20) if (x + dx * k, y + dy * k, z) not in used),
+                            (x + dx, y + dy))
+                pos[r] = (spot[0], spot[1], z, layer)
+                used.add((spot[0], spot[1], z))
+                left.remove(r)
+                progress = True
+            if not progress:
+                break
+        if left:
+            continue   # 接不上的房間：整區沿用圖鑑自己的排法
+        seen = set()
+        for r in rids:
+            x, y, z, layer = pos[r]
+            rooms[r]['_static'] = ((x, y, z), layer, (x, y, z) in seen)
+            seen.add((x, y, z))
+
+
 def main(out):
     data = bc.collect()
     rooms, npcs = data['rooms'], data['npcs']
@@ -534,13 +597,19 @@ def main(out):
     for a in sorted(data['areas'], key=lambda a: a['key'] != start_area):  # 出生地所在區域排第一
         rs = [r for r in a['rooms'] if r in reach]
         if rs:
-            areas.append({'key': a['key'], 'name': a['name'], 'rooms': [ids[r] for r in rs]})
+            areas.append({'key': a['key'], 'name': a['name'], 'rooms': [ids[r] for r in rs], 'rids': rs})
+    apply_static_map(areas, rooms, ids)
+    for a in areas:
+        del a['rids']
     out_rooms = {}
     for rid in reach:
         r = rooms[rid]
         objs = r['objects']
         out_rooms[ids[rid]] = {
-            'short': r['short'], 'long': text(r['long']), 'pos': r.get('pos', (0, 0, 0)), 'layer': r['layer'],
+            'short': r['short'], 'long': text(r['long']),
+            'pos': r['_static'][0] if '_static' in r else r.get('pos', (0, 0, 0)),
+            'layer': r['_static'][1] if '_static' in r else r['layer'],
+            'stacked': bool(r.get('_static', (0, 0, False))[2]),
             'exits': {DIR_ZH.get(d, d): ids[t] for d, t in r['exits'].items() if t in reach},
             'ud': [d for d in ('up', 'down') if d in r['exits']],
             'npcs': [[ids[p], n if isinstance(n, int) else 1] for p, n in objs.items() if p in npc_rooms],
@@ -674,12 +743,15 @@ def main(out):
     out_skills.sort(key=lambda s: (s['basic'] or len(s['factions']) != 1, fac_order.get((s['factions'] or [''])[0], 99),
                                    s['basic'], not s['excl'], s['cat'], s['name']))
 
+    basic_ids = {k['id'] for k in out_skills if k['basic']}
     out_factions = []
     for f in factions:
         masters = [ids[f['master']]]
         skills = [ids[s] for s in extra[f['master']]['teaches'] if s in ids]
         # 歸屬於本門、但不是掌門親傳的武功（例如竹上經心法由大弟子傳授）
         skills += [k['id'] for k in out_skills if k['factions'] == [f['id']] and k['id'] not in skills]
+        # 各門派不列基本功夫（使用者指示，2026-12-14）
+        skills = [k for k in skills if k not in basic_ids]
         out_factions.append({'id': f['id'], 'name': f['name'], 'cls': f['cls'], 'entry': f['entry'], 'intro': f['intro'],
                              'masters': masters, 'members': [k for k, v in out_npcs.items() if v['faction'] == f['id']],
                              'skills': skills})

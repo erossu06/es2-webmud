@@ -4,6 +4,7 @@ import {setupChatWindow} from './chat_window.js';
 import {setupFloatWindow,setupSideSplitter,bringToFront} from './float_window.js';
 import {setupTextColor} from './text_color.js';
 import {setupBoard} from './board.js';
+import {setupPostEditor} from './post_editor.js';
 import {bgTimeout,clearBg,keepPageAlive} from './bg_timer.js';
 
 // 畫面紀錄器已關閉（使用者指示 #33，2026-11-04）：原本把最近 200 筆指令與回應整份寫進
@@ -132,6 +133,17 @@ setupFloatWindow({
   storageKey:'es2-board-window-v1',resizable:true,rememberOpen:false,
   defaultGeometry:()=>{const w=Math.min(560,window.innerWidth-32),h=Math.min(560,window.innerHeight-60);return {left:Math.max(16,(window.innerWidth-w)/2),top:Math.max(16,(window.innerHeight-h)/3),width:w,height:h};},
   onShow:()=>board.onOpen(),
+});
+// 撰寫文章視窗：公告欄 post、回覆或寫信進入逐行編輯器時自動打開，整篇寫好一次送出（docs/WEB_POST_EDITOR.md）。
+const postEditor=setupPostEditor({
+  root:document.getElementById('postWindow'),
+  window:setupFloatWindow({
+    root:document.getElementById('postWindow'),
+    storageKey:'es2-post-window-v1',resizable:true,rememberOpen:false,
+    defaultGeometry:()=>{const w=Math.min(620,window.innerWidth-32),h=Math.min(480,window.innerHeight-60);return {left:Math.max(16,(window.innerWidth-w)/2),top:Math.max(16,(window.innerHeight-h)/4),width:w,height:h};},
+  }),
+  isEditorActive:()=>editorActive,
+  sendLine:line=>{if(ws?.readyState!==1)return false;send(line,{keepSpaces:true});return true;},
 });
 // 計算機（左側選單「計算機」）：夜叉吞魂與屬性成長，內容就是圖鑑的計算機分頁（嵌入模式），
 // 第一次打開才載入，圖鑑沒產生時視窗裡會顯示找不到頁面。
@@ -441,7 +453,7 @@ let editorActive=false;
 // 回到指令提示時 @@WEBHUD|READY 恢復。查詢若在這時送出，會被當成玩家的回答或寫進檔案。
 let serverInputWait=false;
 function updateInputMode(chunk){
-  if(cleanText(chunk).includes("結束離開用 '.'"))editorActive=true;
+  if(!editorActive&&cleanText(chunk).includes("結束離開用 '.'")){editorActive=true;postEditor.onEditorStart();}
   tail=(tail+cleanText(chunk)).slice(-700);
   const secret=passwordPrompts.some(x=>tail.includes(x));
   const wasSecret=input.type==='password';
@@ -999,6 +1011,8 @@ function renderObserved(){
 
 const vec={north:[0,-1],south:[0,1],east:[1,0],west:[-1,0],northeast:[1,-1],northwest:[-1,-1],southeast:[1,1],southwest:[-1,1]};
 const verticalDirs=new Set(['up','down']);
+// westup、northdown 這類「平面方向＋上下」的出口：在地圖上以虛線連到目的房間。
+const isSlopeExit=(d)=>{const m=/^(.+?)(up|down)$/.exec(d||'');return !!(m&&vec[m[1]]);};
 const exploredRooms=new Set();
 const roomMapMeta=new Map();
 let runtimeSnapshot=null;
@@ -1251,11 +1265,14 @@ function renderLocalMap(){
   }
   const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('class','topology-svg');svg.style.transform=`scale(${mapZoom})`;
   const xy=(id)=>{const p=visible.get(id);return p?[cx+p[0]*sx,cy+p[1]*sy]:null;};
-  const edgeSeen=new Set();
+  const edgeSeen=new Map();
   for(const [from] of visible)for(const e of adjacency.get(from)||[]){
-    if(!visible.has(e.to)||!vec[e.direction]||!sameMapLayer(currentRoomId,e.to))continue;const a=xy(from),b=xy(e.to);if(!a||!b)continue;
-    const key=[from,e.to].sort().join('↔');if(edgeSeen.has(key))continue;edgeSeen.add(key);const line=document.createElementNS(NS,'line');
-    line.setAttribute('x1',a[0]);line.setAttribute('y1',a[1]);line.setAttribute('x2',b[0]);line.setAttribute('y2',b[1]);line.setAttribute('class','map-edge'+((a[0]!==b[0]&&a[1]!==b[1])?' diagonal':''));svg.appendChild(line);
+    const slope=isSlopeExit(e.direction);
+    if(!visible.has(e.to)||!(vec[e.direction]||slope)||!sameMapLayer(currentRoomId,e.to))continue;const a=xy(from),b=xy(e.to);if(!a||!b)continue;
+    // 同一對房間只畫一條線；平面出口優先，若兩邊都是上下坡出口（westup / eastdown 這類）才畫成虛線。
+    const key=[from,e.to].sort().join('↔');const prev=edgeSeen.get(key);if(prev){if(!slope)prev.classList.remove('slope');continue;}
+    const line=document.createElementNS(NS,'line');edgeSeen.set(key,line);
+    line.setAttribute('x1',a[0]);line.setAttribute('y1',a[1]);line.setAttribute('x2',b[0]);line.setAttribute('y2',b[1]);line.setAttribute('class','map-edge'+((a[0]!==b[0]&&a[1]!==b[1])?' diagonal':'')+(slope?' slope':''));svg.appendChild(line);
   }
   for(const [id] of visible){
     const [x,y]=xy(id),raw=nodeById.get(id)?.label||'',lines=mapLabelLines(raw),g=document.createElementNS(NS,'g');
@@ -1272,7 +1289,7 @@ function renderLocalMap(){
     if(id===currentRoomId){const dot=document.createElementNS(NS,'circle');dot.setAttribute('cx',x);dot.setAttribute('cy',y-tile/2);dot.setAttribute('r',2.6);dot.setAttribute('class','map-current-dot');g.appendChild(dot);}svg.appendChild(g);
   }
   el.replaceChildren(svg);
-  const vertical=(adjacency.get(currentRoomId)||[]).filter(e=>verticalDirs.has(e.direction)||!vec[e.direction]||!sameMapLayer(currentRoomId,e.to));
+  const vertical=(adjacency.get(currentRoomId)||[]).filter(e=>!(isSlopeExit(e.direction)&&visible.has(e.to)&&sameMapLayer(currentRoomId,e.to))&&(verticalDirs.has(e.direction)||!vec[e.direction]||!sameMapLayer(currentRoomId,e.to)));
   if(trans){trans.replaceChildren();for(const e of vertical){const box=document.createElement('span');box.className='map-transition';const mark=e.direction==='up'?'▲':e.direction==='down'?'▼':'◇';const target=twoCharMapLabel(nodeById.get(e.to)?.label||'');box.innerHTML=`<b>${mark}</b> ${esc(e.direction)}${target?'：'+esc(target):''}`;trans.appendChild(box);}trans.hidden=!vertical.length;}
 }
 
@@ -1367,7 +1384,7 @@ function connect(){
     }
   };
   // 關閉代碼 4001：同一條連線在另一個分頁接回了，這個分頁不再自動重連，免得兩邊互搶。
-  ws.onclose=e=>{if(sock!==ws)return;resumeInGame=!!(currentRoomId||exactRoomTrackingReady);stopHudPolling();editorActive=false;serverInputWait=false;if(e?.code===4001){currentRoomId=null;runtimeSnapshot=null;resumeToken.set('');manualDisconnect=true;conn.textContent='DISCONNECTED';print('\n[這個連線已在另一個分頁接回；輸入 #con 可在這裡重新連線]\n',true);return;}editorActive=false;serverInputWait=false;if(mapBootstrapRetryTimer){clearTimeout(mapBootstrapRetryTimer);mapBootstrapRetryTimer=null;}pendingUserCommands=[];mapRefreshPending=false;hudBootstrapInFlight=false;hudBootstrapAttempts=0;currentRoomId=null;runtimeSnapshot=null;tail='';sessionRecorder.finishResponse();sessionRecorder.markTransportClose(e?.code??null,e?.reason||'');sessionRecorder.markReconnect();conn.textContent='DISCONNECTED';if(manualDisconnect){print('\n[已中斷連線，輸入 #con 重新連線]\n',true);return;}automation.cancelPending();if(!started)return;clearBg(retryResetTimer);retryResetTimer=null;const wait=reconnectDelay();print(`\n[${Math.round(wait/1000)} 秒後重新連線]\n`,true);reconnectTimer=bgTimeout(()=>{reconnectTimer=null;connect();},wait);};
+  ws.onclose=e=>{if(sock!==ws)return;resumeInGame=!!(currentRoomId||exactRoomTrackingReady);stopHudPolling();editorActive=false;postEditor.onEditorEnd();serverInputWait=false;if(e?.code===4001){currentRoomId=null;runtimeSnapshot=null;resumeToken.set('');manualDisconnect=true;conn.textContent='DISCONNECTED';print('\n[這個連線已在另一個分頁接回；輸入 #con 可在這裡重新連線]\n',true);return;}editorActive=false;serverInputWait=false;if(mapBootstrapRetryTimer){clearTimeout(mapBootstrapRetryTimer);mapBootstrapRetryTimer=null;}pendingUserCommands=[];mapRefreshPending=false;hudBootstrapInFlight=false;hudBootstrapAttempts=0;currentRoomId=null;runtimeSnapshot=null;tail='';sessionRecorder.finishResponse();sessionRecorder.markTransportClose(e?.code??null,e?.reason||'');sessionRecorder.markReconnect();conn.textContent='DISCONNECTED';if(manualDisconnect){print('\n[已中斷連線，輸入 #con 重新連線]\n',true);return;}automation.cancelPending();if(!started)return;clearBg(retryResetTimer);retryResetTimer=null;const wait=reconnectDelay();print(`\n[${Math.round(wait/1000)} 秒後重新連線]\n`,true);reconnectTimer=bgTimeout(()=>{reconnectTimer=null;connect();},wait);};
   ws.onerror=()=>conn.textContent='ERROR';
 }
 // Echo the player's own command into the transcript as its own line, the
@@ -1402,7 +1419,8 @@ function transmitUserCommand(c,sensitive=false){
   if(!sensitive&&['score','hp','skills','inventory','look','go'].includes(op))observer.begin(op,c);
   sessionRecorder.beginCommand(c,{sensitive});
   ws.send(c+'\r\n');
-  if(editorActive&&(c.trim()==='.'||c.trim()==='~q'))editorActive=false;
+  // 遊戲的編輯器只認剛好是「.」或「~q」的一行（前後有空白就是內容），這裡也照樣比對。
+  if(editorActive&&(c==='.'||c==='~q')){editorActive=false;postEditor.onEditorEnd();}
   input.type='text';input.autocomplete='off';tail='';
 }
 function flushPendingUserCommands(){
