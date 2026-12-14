@@ -86,9 +86,11 @@ def test_exits_two_way():
 
 
 def test_link_and_new_route():
-    # 林間道 northeast → 小徑 → 森林中 → e、n、n、nw → 亂石堆，climb 石堆 → 山谷中，山谷中 down 回亂石堆（2026-12-13）
+    # 林間道 northeast → 小徑 → 森林中 → w、n 沼澤 → n 沼澤北邊 → n、n、n、nw → 亂石堆，climb 石堆 → 山谷中，
+    # 山谷中 down 回亂石堆（2026-12-13；2026-12-14 使用者改由沼澤北邊往北，地圖才排得進九宮格）
     assert exits(B / 'trail.c')['southwest'] == '/d/qiaoyin_east/fork'
-    assert exits(B / 'forest_w2.c')['east'] == 'forest_e1'
+    assert 'east' not in exits(B / 'forest_w2.c')
+    assert exits(B / 'swamp_n.c')['north'] == 'forest_e1' and exits(B / 'forest_e1.c')['south'] == 'swamp_n'
     assert exits(B / 'forest_e1.c')['north'] == 'forest_e2'
     assert exits(B / 'forest_e2.c')['north'] == 'forest_e3'
     assert exits(B / 'forest_e3.c')['northwest'] == 'rock_pile'
@@ -156,12 +158,9 @@ def test_web_map():
     labels = {n['id']: n['label'] for n in g['nodes']}
     assert labels['/d/qiaoyin_east/outside'] == '奉茶亭' and labels['/d/qiaoyin_east/fork'] == '林間道'
     # 同區相連的房間要落在九宮格內、方向一致（使用者 2026-12-14：小地圖不要跳來跳去）。
-    # 只有沼澤和南邊森林中這條路拉長：黑森林東側那條往亂石堆的路跟湖畔一帶在舊站本來就疊在一起，
-    # 拉長這一條，其他房間都能排進九宮格。
     vec = {'north': (0, -1), 'south': (0, 1), 'east': (1, 0), 'west': (-1, 0),
            'northeast': (1, -1), 'northwest': (-1, -1), 'southeast': (1, 1), 'southwest': (-1, 1)}
     node = {n['id']: n for n in ids}
-    stretched = {('swamp', 'forest_w1'), ('forest_w1', 'swamp')}
     for e in g['edges']:
         a, b = node.get(e['from']), node.get(e['to'])
         if not a or not b or a.get('area') != b.get('area') or a.get('layer') != b.get('layer'):
@@ -172,10 +171,7 @@ def test_web_map():
             continue
         dx, dy = b['x'] - a['x'], b['y'] - a['y']
         key = (a['id'].split('/')[-1], b['id'].split('/')[-1])
-        if key in stretched:
-            assert dx == 0 and dy * vec[base][1] > 0, key
-        else:
-            assert (dx, dy) == vec[base], (key, d, (dx, dy))
+        assert (dx, dy) == vec[base], (key, d, (dx, dy))
 
 
 def test_weed_pile_and_ghost_forests():

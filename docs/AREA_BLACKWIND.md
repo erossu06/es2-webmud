@@ -27,13 +27,13 @@
 | 東側廂道 | `east_corridor` | 黑風寨 | 舊站敘述 | north→courtyard, southwest→side_yard | — |
 | 山腳下 | `foothill` | 黑風山 | 舊站敘述 | south→country_road, north→forest_path, enter→tea_shed | waiter×1 |
 | 森林 | `forest` | 黑風山 | 舊站敘述 | south→forest_path, north→hill_road, east→mist_wood2 | wild_tiger×1 |
-| 森林中 | `forest_e1` | 黑森林 | 新寫 | west→forest_w2, north→forest_e2 | — |
+| 森林中 | `forest_e1` | 黑森林 | 新寫 | south→swamp_n, north→forest_e2 | — |
 | 森林中 | `forest_e2` | 黑森林 | 新寫 | south→forest_e1, north→forest_e3 | — |
 | 森林中 | `forest_e3` | 黑森林 | 新寫 | south→forest_e2, northwest→rock_pile | — |
 | 森林小徑 | `forest_path` | 黑風山 | 舊站敘述 | south→foothill, north→forest, east→mist_wood1 | yellow_sparrow×3, rabbit×1 |
 | 森林中 | `forest_w0` | 黑森林 | 新寫 | east→forest_w1 | — |
 | 森林中 | `forest_w1` | 黑森林 | 舊站敘述 | north→swamp, east→forest_w2, west→forest_w0 | — |
-| 森林中 | `forest_w2` | 黑森林 | 舊站敘述 | west→forest_w1, south→trail, east→forest_e1 | marmot×4 |
+| 森林中 | `forest_w2` | 黑森林 | 舊站敘述 | west→forest_w1, south→trail | marmot×4 |
 | 黑風寨大廳 | `great_hall` | 黑風寨 | 舊站敘述 | out→banyan2 | yen_kuang_phon×1, hall_guard×4 |
 | 小山路 | `hill_road` | 黑風山 | 舊站敘述 | south→forest, northup→up_path | — |
 | 小丘陵 | `knoll` | 黑森林 | 舊站敘述 | east→lake_forest3, south→clearing | wild_goat×4 |
@@ -60,7 +60,7 @@
 | 山頂 | `summit` | 黑風山 | 舊站敘述 | southdown→mid_slope, north→summit_path | bandit_rough×1 |
 | 山頂小徑 | `summit_path` | 黑風山 | 舊站敘述 | south→summit, enter→wind_road1 | — |
 | 沼澤 | `swamp` | 黑森林 | 舊站敘述 | east→lakeside_nw, south→forest_w1, north→swamp_n | wild_duck×4 |
-| 森林中 | `swamp_n` | 黑森林 | 新寫 | south→swamp | macaque×4 |
+| 森林中 | `swamp_n` | 黑森林 | 新寫 | south→swamp, north→forest_e1 | macaque×4 |
 | 茶棚 | `tea_shed` | 黑風山 | 新寫 | out→foothill | — |
 | 小徑 | `trail` | 黑森林 | 舊站敘述 | north→forest_w2, southwest→fork | — |
 | 地道 | `tunnel` | 黑風寨 | 新寫 | up→stone_steps, northeast→passage | — |
@@ -73,7 +73,7 @@
 
 ## 走法與機關
 
-- 林間道 `northeast` → 小徑 → `north` 森林中 → `east`、`north`、`north`、`northwest` 到亂石堆；`climb 石堆` 翻進山谷中，山谷中 `down` 回亂石堆（使用者指示，2026-12-13）。
+- 林間道 `northeast` → 小徑 → `north` 森林中 → `west` 森林中 → `north` 沼澤 → `north` 沼澤北邊 → `north`、`north`、`north`、`northwest` 到亂石堆（2026-12-14 使用者改：原本從小徑北邊的森林中往 east、north、north、northwest，地圖會疊到湖畔與道觀）；`climb 石堆` 翻進山谷中，山谷中 `down` 回亂石堆（使用者指示，2026-12-13）。
 - 山腳下 `enter` 茶棚、`pass 雜草`（或芒草）進雜草堆，雜草堆 `east` 回山腳下；山頂小徑 `enter` 寨門進黑風道。寨門是一道門（`out`），季佩看到有人進來就把它關上，玩家可以自己 `open`。
 - 黑風道（二）`move 紅石獅子`：老榕道（二）的 `northeast` 暗門打開（到偏院），房間重置時關上。
 - 老榕道（二）`enter 大廳` 進黑風寨大廳（不列在出口上）；大廳 `out` 回老榕道。
@@ -116,9 +116,9 @@
 
 ## 網頁小地圖（2026-12-14 整理）
 
-- 同區相連的房間都落在九宮格內，方向與出口一致（`tests/test_area_blackwind.py` 會檢查）。
-- 黑森林東側往亂石堆的四格（森林中×3、亂石堆）照出口推算會和湖畔一帶疊在一起，所以把南邊入口一帶（小徑、森林中×5、亂石堆）整排往下移，
-  只有「沼澤 ↔ 南邊森林中」這一條路拉長成直線，中間不穿過其他房間。
+- 同區相連的房間都落在九宮格內，方向與出口一致，沒有拉長的連線（`tests/test_area_blackwind.py` 會檢查）。
+- 往亂石堆的路原本從小徑北邊的森林中往東走，照出口推算會疊在湖畔一帶（和道觀一起看也會疊到三清殿），
+  使用者決定改成從沼澤北邊（`swamp_n`）往北三格、再往西北到亂石堆，走在道觀東邊，不疊到任何房間。
 - 迷宮東邊、南邊兩格（森林中）移回 maze3 的正東、正南。
 - 南邊那格老榕道（banyan1，地圖 15,-20）東西兩側保留空格：east 放蕭秋山與蕭夫人的房間、west 放廚子王品的店（使用者 2026-12-14 改決定，原本預定放黑風道兩側）。
 - 山谷中（黑風寨區）刻意放得離寨子很遠，站在山谷中時小地圖不會露出寨子裡的房間。

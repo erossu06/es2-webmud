@@ -4547,22 +4547,22 @@
       "id": "/d/blackwind/forest_e1",
       "label": "森林中",
       "area": "黑森林",
-      "x": 12,
-      "y": 1
+      "x": 10,
+      "y": -8
     },
     {
       "id": "/d/blackwind/forest_e2",
       "label": "森林中",
       "area": "黑森林",
-      "x": 12,
-      "y": 0
+      "x": 10,
+      "y": -9
     },
     {
       "id": "/d/blackwind/forest_e3",
       "label": "森林中",
       "area": "黑森林",
-      "x": 12,
-      "y": -1
+      "x": 10,
+      "y": -10
     },
     {
       "id": "/d/blackwind/forest_path",
@@ -4576,21 +4576,21 @@
       "label": "森林中",
       "area": "黑森林",
       "x": 9,
-      "y": 1
+      "y": -5
     },
     {
       "id": "/d/blackwind/forest_w1",
       "label": "森林中",
       "area": "黑森林",
       "x": 10,
-      "y": 1
+      "y": -5
     },
     {
       "id": "/d/blackwind/forest_w2",
       "label": "森林中",
       "area": "黑森林",
       "x": 11,
-      "y": 1
+      "y": -5
     },
     {
       "id": "/d/blackwind/great_hall",
@@ -4737,8 +4737,8 @@
       "id": "/d/blackwind/rock_pile",
       "label": "亂石堆",
       "area": "黑森林",
-      "x": 11,
-      "y": -2
+      "x": 9,
+      "y": -11
     },
     {
       "id": "/d/blackwind/side_yard",
@@ -4794,7 +4794,7 @@
       "label": "小徑",
       "area": "黑森林",
       "x": 11,
-      "y": 2
+      "y": -4
     },
     {
       "id": "/d/blackwind/tunnel",
@@ -13022,14 +13022,14 @@
     },
     {
       "from": "/d/blackwind/forest_e1",
-      "to": "/d/blackwind/forest_w2",
-      "direction": "west",
+      "to": "/d/blackwind/forest_e2",
+      "direction": "north",
       "resolved": true
     },
     {
       "from": "/d/blackwind/forest_e1",
-      "to": "/d/blackwind/forest_e2",
-      "direction": "north",
+      "to": "/d/blackwind/swamp_n",
+      "direction": "south",
       "resolved": true
     },
     {
@@ -13108,12 +13108,6 @@
       "from": "/d/blackwind/forest_w2",
       "to": "/d/blackwind/trail",
       "direction": "south",
-      "resolved": true
-    },
-    {
-      "from": "/d/blackwind/forest_w2",
-      "to": "/d/blackwind/forest_e1",
-      "direction": "east",
       "resolved": true
     },
     {
@@ -13468,6 +13462,12 @@
       "from": "/d/blackwind/swamp_n",
       "to": "/d/blackwind/swamp",
       "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/blackwind/swamp_n",
+      "to": "/d/blackwind/forest_e1",
+      "direction": "north",
       "resolved": true
     },
     {

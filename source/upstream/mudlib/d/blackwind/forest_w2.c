@@ -15,7 +15,6 @@ LONG
     set("exits", ([
         "west" : __DIR__"forest_w1",
         "south" : __DIR__"trail",
-        "east" : __DIR__"forest_e1",
     ]));
     set("objects", ([
         __DIR__"npc/marmot" : 4,
