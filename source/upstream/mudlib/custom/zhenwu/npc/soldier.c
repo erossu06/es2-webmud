@@ -18,5 +18,5 @@ void create()
     carry_object("/d/npc/obj/clothboot")->wear();
     carry_object("/d/npc/obj/helmet")->wear();
     carry_object("/d/npc/obj/leather_armor")->wear();
-    carry_object("/custom/zhenwu/obj/short_pike")->wield();
+    carry_object("/custom/zhenwu/obj/short_pike")->wield("twohanded pike");  // 會雙握槍法，指定雙握（武器預設改為先單握，2026-12-15）。
 }

@@ -12,7 +12,7 @@ void create()
     init_damage(2, 15, 100, 8, "dagger");
 
     if( !clonep() ) {
-        set("wield_as", ({ "secondhand dagger", "dagger" }));
+        set("wield_as", ({ "dagger", "secondhand dagger" }));
         set("unit", "把");
         set("value", 80000);
         set("long",

@@ -13,7 +13,7 @@ void create()
 	setup_blade(2, 12, 80, 0);
 
 	if( !clonep() ) {
-		set("wield_as", ({ "sword", "twohanded sword", "blade" }));
+		set("wield_as", ({ "sword", "blade", "twohanded sword" }));
 		set("unit", "把");
 		set("value", 4000);
 		set("rigidity", 25);

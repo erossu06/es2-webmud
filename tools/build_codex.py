@@ -474,6 +474,8 @@ def parse_weapon(p, src, code):
     dmg = weapon_damage(code)
     if not wield:
         wield = list(dmg)
+    # 握法一律照「單握 -> 左握 -> 雙握」排列（使用者指示，2026-12-15）。
+    wield = sorted(wield, key=lambda sk: 1 if sk.startswith('secondhand') else 2 if sk.startswith('twohanded') else 0)
     it['kind'] = weapon_kind(code, wield)
     rows = []
     for sk in wield:

@@ -149,37 +149,69 @@ wear(string on_part)
     return 1;
 }
 
+// 握法的排列順序（使用者指示，2026-12-15）：所有武器一律「單握 -> 左握 -> 雙握」。
+// 不管武器檔裡 wield_as 怎麼排，顯示與預設裝備都照這個順序；同一類裡維持原本的先後。
+string *
+query_wield_types()
+{
+    mixed w = query("wield_as");
+    string *types, *one = ({}), *second = ({}), *two = ({});
+    string t;
+
+    if( stringp(w) ) return ({ w });
+    if( !arrayp(w) ) return ({});
+    types = filter_array(w, (: stringp($1) :));
+    foreach(t in types) {
+        if( t[0..9]=="secondhand" ) second += ({ t });
+        else if( t[0..8]=="twohanded" ) two += ({ t });
+        else one += ({ t });
+    }
+    return one + second + two;
+}
+
+private int wield_as_skill(string as_skill);
+
 varargs int
 wield(string as_skill)
 {
-    object owner, old;
-    mapping weapon_prop;
-    string *apply, type, base;
-    mixed valid_types;
+    object owner;
+    string *types;
+    mixed why;
+    int i;
 
     // Only character object can wear armors.
     if( !objectp(owner = environment())
     ||	!owner->is_character() ) return 0;
 
+    if( !sizeof(types = query_wield_types()) )
+        return notify_fail("這樣東西不能當作武器。\n");
+
+    if( as_skill ) {
+        if( member_array(as_skill, types)==-1 )
+            return notify_fail("這樣東西不能被當作這類武器使用。\n");
+        return wield_as_skill(as_skill);
+    }
+
+    // 沒有指定握法：照「單握 -> 左握 -> 雙握」依序試，前一種裝不上（太重、手沒空…）
+    // 才換下一種（使用者指示，2026-12-15）。全部都不行時，顯示第一種（單握）不行的原因。
+    if( wield_as_skill(types[0]) ) return 1;
+    why = query_notify_fail();
+    for(i=1; i<sizeof(types); i++)
+        if( wield_as_skill(types[i]) ) return 1;
+    if( why ) notify_fail(why);
+    return 0;
+}
+
+private int
+wield_as_skill(string as_skill)
+{
+    object owner, old;
+    mapping weapon_prop;
+
+    owner = environment();
+
     // If already equipped in another usage, unequip first.
     if( query("equipped") && !unequip() ) return 0;
-
-    // Check if this can be wielded as weapon with some skill
-    valid_types = query("wield_as");
-    if( as_skill ) {
-        if( stringp(valid_types) ) {
-            if(as_skill != valid_types) 
-                return notify_fail("這樣東西不能被當作這類武器使用。\n");
-        } else if( arrayp(valid_types) ) {
-            if(member_array(as_skill, valid_types)==-1) 
-                return notify_fail("這樣東西不能被當作這類武器使用。\n");
-        } else
-            return notify_fail("這樣東西不能當作武器。\n");
-    } else {
-        if( stringp(valid_types) ) as_skill = valid_types;
-        else if( arrayp(valid_types) ) as_skill = valid_types[0];
-        else return notify_fail("這樣東西不能當作武器。\n");
-    }
 
     // if any object occupying on the same part, unequip it.
     if( old = owner->query_temp("weapon/" + as_skill) ) 
