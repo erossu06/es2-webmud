@@ -1,0 +1,28 @@
+【職業門派】
+
+各門派的師父、技能與學習條件，請查閱該門派的說明。
+
+【 武者 】
+  fighter.fonxan   封山派            fighter.lunmay   冷梅莊
+  fighter.tiger    虎刀門            fighter.huge     哭笑門
+  fighter.snow     雪吟莊
+
+【 軍人 】
+  soldier.ber      振武軍營          soldier.wuwei    武威軍營
+
+【 道士 】
+  taoist.fire      朱衣派            taoist.storm     玄衣派
+  taoist.thunder   紫衣派            taoist.freeze    素衣派
+  mao-shan.fog     幻霧觀            mao-shan.wind    隱風觀
+  mao-shan.cloud   靈雲觀
+
+【 方士 】
+  alchemist.dragon 龍圖丹派          alchemist.wu     武陀灸堂
+
+【 盜賊 】
+  thief.longye     瑯夷派
+
+【 書生 】
+  scholar.myst     步玄派            scholar.sky      玄天派
+
+相關：help skill、help race

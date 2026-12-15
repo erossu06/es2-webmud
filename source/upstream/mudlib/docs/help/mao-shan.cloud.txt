@@ -50,3 +50,9 @@
 　 　　提昇一項技能。
 　 練成等級：20 級
 　 能力提升：無
+
+道士另可學習的技能（不經觀主傳授）：
+  taiyie           太乙劍法          chivi_sutra      天師道法【紫薇心經】
+  virtual_sword    幻劍術
+
+詳細請見 help <技能代碼>，例如 help taiyie。

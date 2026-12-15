@@ -43,8 +43,9 @@ def test_faction_help_exists():
 
 
 def test_help_topics_list_new_help_files():
-    # 玄天派、紫衣派、強化之術的說明檔都放進 help 的主題列表（docs/help/topics.txt）。
-    topics = read(MUD / 'docs/help/topics.txt')
+    # 玄天派、紫衣派、強化之術的說明檔都放進 help 的主題列表：首頁（topics.txt）
+    # 底下分出門派（classes.txt）與共通技能（skill.txt）兩頁。
+    topics = ''.join(read(MUD / 'docs/help' / f) for f in ('topics.txt', 'classes.txt', 'skill.txt'))
     for tid, name in (('scholar.sky', '玄天派'), ('taoist.thunder', '紫衣派'), ('taoist.freeze', '素衣派'),
                       ('enhance', '強化之術')):
         assert tid in topics and name in topics, tid
