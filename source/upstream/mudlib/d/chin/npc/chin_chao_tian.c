@@ -5,13 +5,16 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 「舊有 NPC 待製作清單」（2026-10-15）。放在青邪宮（d/chin）。
 舊站區域：未能判定；房間：—。
 劉愾之的信任務串（使用者，2026-12-14）：站在 V48 泥土路，對著驛馬車叫囂，不主動攻擊；
-改用 /d/chin/npc/obj/broadaxe，死的時候才加上任務記號，打倒後交給劉尚民（偷來的不算）。
+身上是普通的板斧（/obj/area/obj/broadaxe）；被劉尚民託付過的人（暫存記號 chin/shangmin_asked）打死他，
+才取出染血的板斧（/d/chin/npc/obj/broadaxe），普通板斧刪掉（使用者，2026-12-15）。
 設計：docs/martial_arts/共通_行雲舞天腳.md。
 */
 inherit "/custom/legacy_npc/legacy_npc";
 
 #define SHOUT 6    // 3 tick 叫囂一次（使用者，2026-12-15）
-#define AXE   "/d/chin/npc/obj/broadaxe"
+#define AXE        "/obj/area/obj/broadaxe"
+#define BLOODY_AXE "/d/chin/npc/obj/broadaxe"
+#define ASKED      "chin/shangmin_asked"
 #define GREET 2    // 有人進來，過 1 tick 先喊一句
 
 void init()
@@ -55,11 +58,30 @@ void shout()
     call_out("shout", SHOUT);
 }
 
-/* 死的時候才在身上的板斧加任務記號：被偷走的斧頭沒有記號，劉尚民不收（使用者，2026-12-15）。 */
+/* 打死他的人在場、且被劉尚民託付過，才取出染血的板斧；身上的普通板斧刪掉，屍體裡就沒有。
+   沒被託付過的人打死，屍體裡只有普通的板斧（使用者，2026-12-15）。 */
+private object find_player_killer()
+{
+    object env = environment(), *cands = ({ last_damage_giver() });
+
+    if( arrayp(query_enemy()) ) cands += query_enemy();
+    foreach( mixed ob in cands )
+        if( objectp(ob) && userp(ob) && environment(ob) == env ) return ob;
+    return 0;
+}
+
 void die()
 {
-    foreach( object ob in all_inventory(this_object()) )
-        if( base_name(ob) == AXE ) ob->set("chin/kaizhi_axe", 1);
+    object killer = find_player_killer(), axe;
+
+    if( objectp(killer) && killer->query_temp(ASKED) ) {
+        foreach( object ob in all_inventory(this_object()) )
+            if( base_name(ob) == AXE ) destruct(ob);
+        axe = new(BLOODY_AXE);
+        tell_object(killer, "你從" + name() + "的身上取出沾血的板斧。\n");
+        if( !axe->move(killer) ) axe->move(environment());
+        killer->delete_temp(ASKED);
+    }
     ::die();
 }
 
@@ -82,5 +104,5 @@ void create()
     carry_object("/d/baihua/npc/obj/straw_boots")->wear();   // 草鞋
     carry_object("/obj/area/obj/robe")->wear();   // 布袍
     carry_object("/obj/armor/fur_hat")->wear();   // 毛皮帽
-    carry_object(AXE)->wield();   // 板斧（任務記號）
+    carry_object(AXE)->wield();   // 板斧（普通的，會擲詞綴）
 }
