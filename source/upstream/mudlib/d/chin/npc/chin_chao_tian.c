@@ -73,16 +73,21 @@ private object find_player_killer()
 void die()
 {
     object killer = find_player_killer(), axe;
+    string who = name();
 
+    // 先換掉斧頭：普通板斧刪掉，染血的板斧先做好放在一旁（不進屍體）。
     if( objectp(killer) && killer->query_temp(ASKED) ) {
         foreach( object ob in all_inventory(this_object()) )
             if( base_name(ob) == AXE ) destruct(ob);
         axe = new(BLOODY_AXE);
-        tell_object(killer, "你從" + name() + "的身上取出沾血的板斧。\n");
-        if( !axe->move(killer) ) axe->move(environment());
-        killer->delete_temp(ASKED);
     }
     ::die();
+    // 確定死了（屍體出現、「死了」的敘述之後）才交給打死他的人。
+    if( !objectp(axe) ) return;
+    if( !objectp(killer) ) { destruct(axe); return; }
+    tell_object(killer, "你從" + who + "的身上取出沾血的板斧。\n");
+    if( !axe->move(killer) ) axe->move(environment(killer));
+    killer->delete_temp(ASKED);
 }
 
 void create()
