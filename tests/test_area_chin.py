@@ -245,16 +245,18 @@ def test_web_map():
 def test_kaizhi_letter_quest():
     # 劉愾之的信任務串（使用者，2026-12-14）：打倒秦朝天拿板斧 → 交給劉尚民放行 → 劉愾之寫信。
     axe = read(C / 'npc' / 'obj' / 'broadaxe.c')
-    assert 'set("chin/kaizhi_axe", 1);' not in axe and 'roll_affix' not in axe and 'setup_axe(2, 11, 100, 0);' in axe
+    assert 'set_name("染血的板斧"' in axe and 'roll_affix' not in axe and 'setup_axe(2, 11, 100, 0);' in axe
     chin = read(C / 'npc' / 'chin_chao_tian.c')
-    assert 'carry_object(AXE)->wield();' in chin and 'ob->set("chin/kaizhi_axe", 1);' in chin and 'void die()' in chin and '/obj/area/obj/broadaxe' not in chin
-    assert 'random(4)' in chin and '#define SHOUT 6' in chin and '#define GREET 2' in chin and '"military service": 150' in chin and 'set("attitude"' not in chin
+    assert '#define AXE        "/obj/area/obj/broadaxe"' in chin and 'carry_object(AXE)->wield();' in chin
+    assert 'killer->query_temp(ASKED)' in chin and 'new(BLOODY_AXE)' in chin and '的身上取出沾血的板斧。' in chin
+    assert 'random(4)' in chin and 'set("attitude"' not in chin and '#define SHOUT 6' in chin and '"military service": 150' in chin
     for line in ('別再躲著了！快出來！', '別以為躲在車子中就沒事，我的人很快就到了。', '就你們兩個手無縛雞之力的人，別再躲了。'):
         assert line in chin
     min_ = read(C / 'npc' / 'liu_shang_min.c')
     assert 'set("age", 20);' in min_ and 'string block(object me)' in min_
     assert 'guard->block(me)' in room_src('V46')
     assert 'rank("respectful")' in min_ and 'set_temp(PASS, 1)' in min_ and 'destruct(ob)' in min_
+    assert 'me->set_temp(ASKED, 1);' in min_ and 'kaizhi_axe' not in min_
     assert '父親大人正在休息，請' in min_ and '真有要事要找父親，先去把前面的無賴幫忙打發走。' in min_
     k = read(C / 'npc' / 'liu_kai_zhi.c')
     assert 'set("age", 50);' in k and '中年人' in k and '年輕人' not in k

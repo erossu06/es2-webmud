@@ -6,7 +6,8 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 舊站區域：未能判定；房間：—。
 劉愾之的信任務串（使用者，2026-12-14）：劉愾之之子，守在驛馬車（V46）擋往車廂（V44）的路
 （攔人由 V46 的 valid_leave 呼叫 block()）；
-收到秦朝天的板斧（任務記號 chin/kaizhi_axe）就放行（玩家暫存記號 chin/kaizhi_pass，到領信或離線為止）。
+說第二句話時給往北的人暫存記號 chin/shangmin_asked（打死秦朝天才拿得到染血的板斧）；
+只認染血的板斧（/d/chin/npc/obj/broadaxe），收到就放行（玩家暫存記號 chin/kaizhi_pass，到領信或離線為止）。
 設計：docs/martial_arts/共通_行雲舞天腳.md。
 */
 inherit "/custom/legacy_npc/legacy_npc";
@@ -14,6 +15,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 #define AXE   "/d/chin/npc/obj/broadaxe"
 #define PASS  "chin/kaizhi_pass"
 #define TIMES "chin/shangmin_blocked"
+#define ASKED "chin/shangmin_asked"
 #define PAUSE 2   // 停頓 1 tick
 
 void ask_help(object me);
@@ -45,11 +47,12 @@ void ask_help(object me)
 {
     if( !objectp(me) || environment(me) != environment() || !living(this_object()) ) return;
     command("say 如若" + me->rank("respectful") + "真有要事要找父親，先去把前面的無賴幫忙打發走。");
+    me->set_temp(ASKED, 1);   // 受託的人打死秦朝天，才取得染血的板斧
 }
 
 int accept_object(object who, object ob)
 {
-    if( base_name(ob) != AXE || !ob->query("chin/kaizhi_axe") ) return 0;
+    if( base_name(ob) != AXE ) return 0;   // 只認染血的板斧
     call_out("destruct_axe", 0, ob);
     who->set_temp(PASS, 1);
     call_out("let_in", 0, who);   // 等「交給」的敘述出現後再開口
