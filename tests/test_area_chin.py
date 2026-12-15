@@ -248,7 +248,7 @@ def test_kaizhi_letter_quest():
     assert 'set("chin/kaizhi_axe", 1);' in axe and 'roll_affix' not in axe and 'setup_axe(2, 11, 100, 0);' in axe
     chin = read(C / 'npc' / 'chin_chao_tian.c')
     assert 'carry_object("/d/chin/npc/obj/broadaxe")->wield();' in chin and '/obj/area/obj/broadaxe' not in chin
-    assert 'random(4)' in chin and 'set("attitude"' not in chin
+    assert 'random(4)' in chin and '#define SHOUT 4' in chin and 'set("attitude"' not in chin
     for line in ('別再躲著了！快出來！', '別以為躲在車子中就沒事，我的人很快就到了。', '就你們兩個手無縛雞之力的人，別再躲了。'):
         assert line in chin
     min_ = read(C / 'npc' / 'liu_shang_min.c')

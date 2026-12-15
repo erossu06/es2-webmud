@@ -10,7 +10,7 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 */
 inherit "/custom/legacy_npc/legacy_npc";
 
-#define SHOUT 10   // 5 tick 叫囂一次
+#define SHOUT 4    // 2 tick 叫囂一次（使用者，2026-12-15）
 
 void init()
 {
@@ -19,7 +19,7 @@ void init()
         call_out("shout", SHOUT);
 }
 
-/* 每 5 tick 隨機一種：三句叫囂或不說話；房間裡沒有玩家就停。 */
+/* 每 2 tick 隨機一種：三句叫囂或不說話；房間裡沒有玩家就停。 */
 void shout()
 {
     object env = environment();
