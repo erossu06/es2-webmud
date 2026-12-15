@@ -266,7 +266,8 @@ def test_help_files():
             assert w <= 76, (n, plain)
     for n in ('wuwei_pike', 'wuwei_grapple', 'tiger_array', 'iron_wall_steps', 'strategy'):
         assert '\x1b[1;33m◎' in read(h / (n + '.txt')), n
-    assert 'soldier.wuwei' in read(h / 'topics.txt')
+    # help 首頁的門派改列在 help classes（docs/help/classes.txt）。
+    assert 'soldier.wuwei' in read(h / 'classes.txt')
 
 
 def test_task_three_clues():

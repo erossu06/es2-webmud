@@ -1,0 +1,15 @@
+【共通技能】
+
+不限單一門派的技能，各有各的學習條件與任務起點。
+
+  halieutics       捕魚技巧          soonlight_axe    迅雷斧法
+  fonxiaoken       風嘯拳法          uenfon           雲峰筆招
+  sky_pike         穹槍訣            kee_anatomy      經脈穴道之學
+  enhance          強化之術          ice-fire_axe     玄冰烈焰斧
+  taiyie           太乙劍法          chivi_sutra      天師道法【紫薇心經】
+  butterfly-steps  蝶影幻步          quake_hammer     撼山鎚法
+  virtual_sword    幻劍術            buddha_zarn      慈顏除障手
+  sevencook        廚燒七訣          drunkleg         行雲舞天腳
+  thunder_hammer   天雷鎚法
+
+相關：help skill_help、help classes

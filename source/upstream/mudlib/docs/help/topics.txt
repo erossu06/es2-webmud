@@ -1,77 +1,28 @@
-╭────────────────────────────────────────────────────────────╮
+╭──────────────────────────────╮
 │                    東 方 故 事 II                          │
 │                       HELP 說明                            │
-╰────────────────────────────────────────────────────────────╯
+╰──────────────────────────────╯
 
 【 新手入門 】
-  newbie       新手指引          movement     移動與觀察
-  combat       戰鬥入門          death        昏迷與死亡
+  newbie        新手指引          movement      移動與觀察
+  combat        戰鬥入門          race          種族說明
+  death         昏迷與死亡
 
 【 常用指令 】
-  commands     常用指令總覽      items        物品操作
-  communication 溝通聊天         combat_cmds  戰鬥指令
+  commands      常用指令總覽      items         物品操作
+  communication 溝通聊天          combat_cmds   戰鬥指令
 
 【 遊戲資訊 】
-  rules        遊戲基本規則      world        世界與探索
-  web          網頁版用戶端      zmud         zMUD／Telnet 直連
+  rules         遊戲基本規則      world         世界與探索
+  web           網頁版用戶端      zmud          zMUD／Telnet 直連
 
 【 角色成長 】
-  character    角色資訊          skill_help   技能與學習
-  master       拜師與師父        books        書籍與讀書
-
-【 門派：武者 】
-  fighter.fonxan   封山派         fighter.lunmay   冷梅莊
-  fighter.tiger    虎刀門         fighter.huge     哭笑門
-  fighter.snow     雪吟莊
-
-【 門派：軍人 】
-  soldier.ber      振武軍營       soldier.wuwei    武威軍營
-  strategy         戰術兵法
-
-【 門派：道士 】
-  taoist.fire      朱衣派         taoist.storm     玄衣派
-  taoist.thunder   紫衣派         taoist.freeze    素衣派
-  mao-shan.fog     幻霧觀         mao-shan.wind    隱風觀
-  mao-shan.cloud   靈雲觀
-
-【 門派：方士 】
-  alchemist.dragon 龍圖丹派       alchemist.wu     武陀灸堂
-  alchemist.pill   龍圖丹藥煉製
-
-【 門派：盜賊 】
-  thief.longye     瑯夷派
-
-【 門派：書生 】
-  scholar.myst     步玄派         scholar.sky      玄天派
-
-【 茅山技能 】
-  mao-shan_magic     茅山法術      taoism_of_nature   茅山幻術
-  taoism_of_dunja    遁甲書        taoism_of_darkness 茅山奇術
-  mao-shan_mysticism 奇門術        taoism_of_purify   幽冥三箭
-  mao-shan_lightning 五雷術
-
-【 共通技能 】
-  halieutics         捕魚技巧      soonlight_axe      迅雷斧法
-  fonxiaoken         風嘯拳法      uenfon             雲峰筆招
-  sky_pike           穹槍訣        kee_anatomy        經脈穴道之學
-  enhance            強化之術      ice-fire_axe       玄冰烈焰斧
-  taiyie             太乙劍法      chivi_sutra        天師道法【紫薇心經】
-  butterfly-steps    蝶影幻步      quake_hammer       撼山鎚法
-  virtual_sword      幻劍術        buddha_zarn        慈顏除障手
-  sevencook          廚燒七訣      drunkleg           行雲舞天腳
-  thunder_hammer     天雷鎚法
-
-【 種族 】
-  human        人類／人類族      blackteeth   黑齒
-  woochan      無腸              yenhold      厭火
-  jiaojao      焦僥              dingling     釘靈
-  rainner      雨師妾            headless     刑天
-  malik        巫首              ashura       阿修羅
-  yaksa        夜叉              dance        刑天戰舞
-  race.detail  種族詳細資料
+  character     角色資訊          skill_help    技能與學習
+  master        拜師與師父        skill         共通技能
+  classes       職業門派          books         書籍與讀書
 
 使用方式：help <主題>
-例如：help newbie、help tiger、help halieutics
+例如：help newbie、help classes、help race
 
 一般指令也可直接查詢，例如：help look、help who、help skills。
 本 HELP 僅整理目前 ES2 WebMUD 已存在或已確認的功能；未完成內容不會自行補寫。
