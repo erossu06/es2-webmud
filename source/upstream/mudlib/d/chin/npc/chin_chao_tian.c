@@ -10,28 +10,47 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 */
 inherit "/custom/legacy_npc/legacy_npc";
 
-#define SHOUT 4    // 2 tick 叫囂一次（使用者，2026-12-15）
+#define SHOUT 6    // 3 tick 叫囂一次（使用者，2026-12-15）
+#define GREET 2    // 有人進來，過 1 tick 先喊一句
 
 void init()
 {
     ::init();
-    if( userp(this_player()) && find_call_out("shout") < 0 )
-        call_out("shout", SHOUT);
+    if( userp(this_player()) ) {
+        remove_call_out("greet");
+        call_out("greet", GREET);
+    }
 }
 
-/* 每 2 tick 隨機一種：三句叫囂或不說話；房間裡沒有玩家就停。 */
-void shout()
+private int has_player()
 {
     object env = environment();
+    return env && sizeof(filter_array(all_inventory(env), (: userp :)));
+}
 
-    if( !env || !sizeof(filter_array(all_inventory(env), (: userp :))) ) return;
-    if( living(this_object()) && !is_fighting() ) {
-        switch( random(4) ) {
-        case 0: command("say 別再躲著了！快出來！"); break;
-        case 1: command("say 別以為躲在車子中就沒事，我的人很快就到了。"); break;
-        case 2: command("say 就你們兩個手無縛雞之力的人，別再躲了。"); break;
-        }
+private void say_line(int i)
+{
+    switch( i ) {
+    case 0: command("say 別再躲著了！快出來！"); break;
+    case 1: command("say 別以為躲在車子中就沒事，我的人很快就到了。"); break;
+    case 2: command("say 就你們兩個手無縛雞之力的人，別再躲了。"); break;
     }
+}
+
+/* 有人進來：先喊一句（三句之一，一定開口），之後每 3 tick 照常隨機。 */
+void greet()
+{
+    if( !has_player() ) return;
+    if( living(this_object()) && !is_fighting() ) say_line(random(3));
+    remove_call_out("shout");
+    call_out("shout", SHOUT);
+}
+
+/* 每 3 tick 隨機一種：三句叫囂或不說話；房間裡沒有玩家就停。 */
+void shout()
+{
+    if( !has_player() ) return;
+    if( living(this_object()) && !is_fighting() ) say_line(random(4));
     call_out("shout", SHOUT);
 }
 
