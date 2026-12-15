@@ -47,6 +47,8 @@ void create()
     set("long",
         "一身草繩繫綁厚皮裘衣的高瘦大漢﹐由他一臉瘡疤褐黃的麻子臉看來﹐\n"
         "此人約莫四十來歲。\n");
+    // 擊殺者獲得戰場功勳（使用者，2026-12-15）。
+    set("bounty", ([ "military service": 150 ]));
     set_power("B");
     setup();
     carry_object("/d/baihua/npc/obj/straw_boots")->wear();   // 草鞋
