@@ -5,12 +5,13 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 「舊有 NPC 待製作清單」（2026-10-15）。放在青邪宮（d/chin）。
 舊站區域：未能判定；房間：—。
 劉愾之的信任務串（使用者，2026-12-14）：站在 V48 泥土路，對著驛馬車叫囂，不主動攻擊；
-改用 /d/chin/npc/obj/broadaxe（帶任務記號），打倒後交給劉尚民。
+改用 /d/chin/npc/obj/broadaxe，死的時候才加上任務記號，打倒後交給劉尚民（偷來的不算）。
 設計：docs/martial_arts/共通_行雲舞天腳.md。
 */
 inherit "/custom/legacy_npc/legacy_npc";
 
 #define SHOUT 6    // 3 tick 叫囂一次（使用者，2026-12-15）
+#define AXE   "/d/chin/npc/obj/broadaxe"
 #define GREET 2    // 有人進來，過 1 tick 先喊一句
 
 void init()
@@ -54,6 +55,14 @@ void shout()
     call_out("shout", SHOUT);
 }
 
+/* 死的時候才在身上的板斧加任務記號：被偷走的斧頭沒有記號，劉尚民不收（使用者，2026-12-15）。 */
+void die()
+{
+    foreach( object ob in all_inventory(this_object()) )
+        if( base_name(ob) == AXE ) ob->set("chin/kaizhi_axe", 1);
+    ::die();
+}
+
 void create()
 {
     seteuid(getuid());
@@ -73,5 +82,5 @@ void create()
     carry_object("/d/baihua/npc/obj/straw_boots")->wear();   // 草鞋
     carry_object("/obj/area/obj/robe")->wear();   // 布袍
     carry_object("/obj/armor/fur_hat")->wear();   // 毛皮帽
-    carry_object("/d/chin/npc/obj/broadaxe")->wield();   // 板斧（任務記號）
+    carry_object(AXE)->wield();   // 板斧（任務記號）
 }
