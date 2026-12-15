@@ -59,6 +59,7 @@
   butterfly-steps    蝶影幻步      quake_hammer       撼山鎚法
   virtual_sword      幻劍術        buddha_zarn        慈顏除障手
   sevencook          廚燒七訣      drunkleg           行雲舞天腳
+  thunder_hammer     天雷鎚法
 
 【 種族 】
   human        人類／人類族      blackteeth   黑齒

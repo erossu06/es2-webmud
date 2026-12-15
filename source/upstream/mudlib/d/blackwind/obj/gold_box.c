@@ -10,6 +10,7 @@ void init()
 
 void create()
 {
+    seteuid(getuid());   // 打開時要 new() 印鑑，沒有 euid 會失敗
     set_name("黃金寶盒", ({ "gold box", "box" }));
     set_weight(30000);
     set("unit", "個");
