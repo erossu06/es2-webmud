@@ -4,7 +4,8 @@ LEGACY NPC. 名稱、英文 ID、敘述、年紀、性別、種族、裝備取�
 docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行為依使用者提供的
 「舊有 NPC 待製作清單」（2026-10-15）。
 舊站區域：隱教；房間：山洞峭壁前。2026-12-16 放進野羊山（docs/AREA_GOAT.md），
-只在山洞峭壁前與兩段小路（/d/goat/cliff、wpath2、wpath1）之間走動（使用者定案）。
+只在山洞峭壁前與兩段小路（/d/goat/cliff、wpath2、wpath1）之間走動，看到玩家就
+主動出手（使用者定案）；同為隱教弟子的不出手。
 */
 inherit "/custom/legacy_npc/legacy_npc";
 
@@ -35,6 +36,18 @@ void create()
     carry_object("/custom/weapon/dagger/dire_spike")->wield();   // 椎心刺
     carry_object("/custom/armor/neck/dark_necklace")->wear();   // 闇之項鏈
     if( clonep() ) call_out("wander", WANDER_INTERVAL);
+}
+
+// 看到玩家就下殺手，同門的隱教弟子例外。
+void init()
+{
+    object ob = this_player();
+
+    ::init();
+    if( objectp(ob) && userp(ob) && ob->query("custom_faction") != "thief.yin"
+    &&  living(this_object()) && !is_fighting(ob)
+    &&  environment() && !environment()->query("no_fight") && visible(ob) )
+        kill_ob(ob);
 }
 
 void wander()
