@@ -8,7 +8,7 @@
 
 技能：
 
-◎ 茅山法術（mao-shan magic）
+[1;33m◎ 茅山法術（mao-shan magic）[0m
 　 技能種類：法術
 　 學習條件：拜師後即可習得（幻霧觀、隱風觀、靈雲觀共通）
 　 任務起始：杜風凌
@@ -19,7 +19,7 @@
 　 　●conjure vision：提昇警覺並開啟陰陽眼。
 　 相關參考：help mao-shan_magic
 
-◎ 茅山奇術（taoism of darkness）
+[1;33m◎ 茅山奇術（taoism of darkness）[0m
 　 技能種類：咒術
 　 學習條件：拜師後即可習得
 　 任務起始：杜風凌
@@ -29,7 +29,7 @@
 　 　●cast hell_fire：幽冥之火。
 　 相關參考：help taoism_of_darkness
 
-◎ 茅山道法【奇門術】（mao-shan mysticism）
+[1;33m◎ 茅山道法【奇門術】（mao-shan mysticism）[0m
 　 技能種類：法術
 　 學習條件：茅山奇術 >=100
 　 任務起始：杜風凌

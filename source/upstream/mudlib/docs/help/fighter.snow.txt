@@ -8,7 +8,7 @@
 
 技能：
 
-◎ 凌潮心法（tidy force）
+[1;33m◎ 凌潮心法（tidy force）[0m
 　 技能種類：內功
 　 學習條件：等級 >=5
 　 任務起始：魚鐵山
@@ -17,7 +17,7 @@
 　 　●exert refresh：運氣回精。
 　 相關參考：help tidy_force
 
-◎ 深空刀法（deep blade）
+[1;33m◎ 深空刀法（deep blade）[0m
 　 技能種類：刀法
 　 學習條件：拜師後即可習得
 　 任務起始：魚鐵山
@@ -26,7 +26,7 @@
 　 　●口訣絕招
 　 相關參考：help deep_blade
 
-◎ 六陰追魂劍法（six-chaos-sword）
+[1;33m◎ 六陰追魂劍法（six-chaos-sword）[0m
 　 技能種類：劍術、招架
 　 學習條件：拜師後即可習得
 　 任務起始：魚鐵山
@@ -34,7 +34,7 @@
 　 　●無
 　 相關參考：help six-chaos-sword
 
-◎ 天邪神功（celestial force）
+[1;33m◎ 天邪神功（celestial force）[0m
 　 技能種類：內功
 　 學習條件：等級 >=10，凌潮心法練到極處
 　 任務起始：魚鐵山

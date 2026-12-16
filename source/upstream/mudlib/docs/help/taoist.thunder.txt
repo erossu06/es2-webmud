@@ -8,7 +8,7 @@
 
 技能：
 
-◎ 天師道法【雷法】（taoism-thunder）
+[1;33m◎ 天師道法【雷法】（taoism-thunder）[0m
 　 技能種類：咒術
 　 學習條件：拜師後即可習得
 　 任務起始：華子儀
@@ -19,7 +19,7 @@
 　 　●cast hexagram thunder：六卦熒雷。
 　 相關參考：help taoism-thunder
 
-◎ 清河映星劍（reflecting star sword）
+[1;33m◎ 清河映星劍（reflecting star sword）[0m
 　 技能種類：劍術
 　 學習條件：拜師後即可習得
 　 任務起始：華子儀
@@ -27,7 +27,7 @@
 　 　●無
 　 相關參考：help reflecting_star_sword
 
-◎ 陰陽奇門步（magic steps）
+[1;33m◎ 陰陽奇門步（magic steps）[0m
 　 技能種類：閃躲
 　 學習條件：拜師後即可習得
 　 任務起始：華子儀
@@ -35,7 +35,7 @@
 　 　●無
 　 相關參考：help magic_steps
 
-◎ 九龍神功（nine-dragon force）
+[1;33m◎ 九龍神功（nine-dragon force）[0m
 　 技能種類：內功
 　 學習條件：拜師後，等級 >=10
 　 任務起始：華子儀

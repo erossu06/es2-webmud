@@ -2,7 +2,5 @@
 
 目前 HELP 只列出已在本專案中落地、可確認的區域與功能：
   help snowkeep        雪亭
-  help inn             客棧
-  help home_help       私人家園
 
 世界仍持續擴充；不存在或來源不足的區域不會在 HELP 中自行補完。

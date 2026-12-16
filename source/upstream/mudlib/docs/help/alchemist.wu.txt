@@ -1,6 +1,6 @@
 ○ 武陀灸堂資料
 
-職業：方士（須為平民才能拜師）
+職業：方士（需為平民才能拜師）
 
 條件：不限
 
@@ -8,15 +8,14 @@
 
 技能：
 
-◎ 針灸之術（cauterization）
+[1;33m◎ 針灸之術（cauterization）[0m
 　 技能種類：基本技能
 　 學習條件：拜師後
 　 任務起始：武道通
-　 特殊能力：
-　 　●無
+　 能力提升：每 5 級精、氣、神上限各 +10。
 　 相關參考：help cauterization
 
-◎ 經脈穴道之學（kee anatomy）
+[1;33m◎ 經脈穴道之學（kee anatomy）[0m
 　 技能種類：基本技能
 　 學習條件：研讀醫書，不用拜師
 　 任務起始：書籍
@@ -24,7 +23,7 @@
 　 　●每升到 5 的倍數級判定一次，成功時精、氣、神上限提升。
 　 相關參考：help kee_anatomy
 
-◎ 武陀灸術【驚異二針】（amazing-needle）
+[1;33m◎ 武陀灸術【驚異二針】（amazing-needle）[0m
 　 技能種類：針灸之術
 　 學習條件：拜師後
 　 任務起始：武道通
@@ -34,7 +33,7 @@
 　 　●acupuncture self_test：消耗自己氣的上限獲得經驗。
 　 相關參考：help amazing-needle
 
-◎ 武陀灸術【五敗針法】（wuto-needle）
+[1;33m◎ 武陀灸術【五敗針法】（wuto-needle）[0m
 　 技能種類：針灸之術
 　 學習條件：拜師後
 　 任務起始：武道通
@@ -46,7 +45,7 @@
 　 　●acupuncture fumble：根據自身和目標的機敏傷害目標精神。
 　 相關參考：help wuto-needle
 
-◎ 武陀灸術【引源針法】（potency-needle）
+[1;33m◎ 武陀灸術【引源針法】（potency-needle）[0m
 　 技能種類：針灸之術
 　 學習條件：經脈穴道之學 >=80
 　 任務起始：武道通
@@ -57,7 +56,7 @@
 　 　●acupuncture element：消耗神增加目標的元素傷害。
 　 相關參考：help potency-needle
 
-◎ 武陀灸術【三自回針法】（recovery-needle）
+[1;33m◎ 武陀灸術【三自回針法】（recovery-needle）[0m
 　 技能種類：針灸之術
 　 學習條件：經脈穴道之學 >=80
 　 任務起始：武道通
@@ -67,12 +66,12 @@
 　 　●acupuncture sen-up：恢復神。
 　 相關參考：help recovery-needle
 
-◎ 丹道【神農之術】（alchemy-medication）
+[1;33m◎ 丹道【神農之術】（alchemy-medication）[0m
 　 技能種類：法術
 　 學習條件：付柴火錢後向江述仁學習
 　 任務起始：江述仁
 　 特殊能力：
-　 　●七色印
+　 　●七色印：conjure <印> on reactor
 　 相關參考：help alchemy-medication
 
 ○ 丹藥煉製

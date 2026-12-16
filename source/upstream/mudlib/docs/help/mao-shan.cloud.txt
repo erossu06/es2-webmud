@@ -8,7 +8,7 @@
 
 技能：
 
-◎ 茅山法術（mao-shan magic）
+[1;33m◎ 茅山法術（mao-shan magic）[0m
 　 技能種類：法術
 　 學習條件：拜師後即可習得（幻霧觀、隱風觀、靈雲觀共通）
 　 任務起始：林正陽
@@ -19,7 +19,7 @@
 　 　●conjure vision：提昇警覺並開啟陰陽眼。
 　 相關參考：help mao-shan_magic
 
-◎ 幽冥三箭（taoism of purify）
+[1;33m◎ 幽冥三箭（taoism of purify）[0m
 　 技能種類：咒術
 　 學習條件：拜師後即可習得
 　 任務起始：林正陽
@@ -29,7 +29,7 @@
 　 　●cast feeblebolt：蒼靈之箭。
 　 相關參考：help taoism_of_purify
 
-◎ 茅山【五雷術】（mao-shan lightning）
+[1;33m◎ 茅山【五雷術】（mao-shan lightning）[0m
 　 技能種類：法術
 　 學習條件：幽冥三箭 >=90
 　 任務起始：林正陽
