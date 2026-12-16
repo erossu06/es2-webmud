@@ -78,11 +78,76 @@ void init()
     add_action("do_clan_reset", "clan_reset");
 }
 
+// 幫派成員列表的欄位（使用者指示，2026-12-16）：
+//   ●等級靠右，個位數對齊。
+//   ●門派（頭銜）頭尾兩字對齊：寬度取這次列出的最長頭銜，較短的在中間補全形空白，
+//     例如「平　　　民」「冷梅莊　弟子」「龍圖丹派弟子」；補全形空白，網頁版換字型也對得齊。
+//   ●暱稱（ccmd nick 設定，最多八個中文字）放在「」裡，欄寬固定。
+#define NICK_WIDTH 16
+
+// 畫面上佔的格數：中文（多位元組字元）算兩格，ANSI 顏色碼不佔格。
+private int dwidth(string s)
+{
+    int w = 0, in_ansi = 0;
+
+    foreach( string ch in explode(s, "") ) {
+	if( in_ansi ) {
+	    if( ch == "m" ) in_ansi = 0;
+	    continue;
+	}
+	if( ch == "\x1b" ) {
+	    in_ansi = 1;
+	    continue;
+	}
+	w += (strlen(ch) > 1) ? 2 : 1;
+    }
+    return w;
+}
+
+// 補空白到 width 格：能用全形空白就用全形空白，剩一格才補半形空白。
+private string fill(int width)
+{
+    if( width <= 0 ) return "";
+    return repeat_string("　", width / 2) + repeat_string(" ", width % 2);
+}
+
+// 頭銜頭尾對齊：兩個字的在兩字中間補空白，三個字以上的補在最後兩個字之前
+// （「冷梅莊　弟子」），讓第一個字與最後一個字都對齊。
+private string justify_title(string title, int width)
+{
+    string *chs;
+    int gap = width - dwidth(title), n;
+
+    if( gap <= 0 ) return title;
+    if( strsrch(title, "\x1b") != -1 ) return title + fill(gap);
+    chs = explode(title, "");
+    n = sizeof(chs);
+    if( n < 2 ) return fill(gap / 2) + title + fill(gap - gap / 2);
+    if( n == 2 ) return chs[0] + fill(gap) + chs[1];
+    return implode(chs[0..n-3], "") + fill(gap) + implode(chs[n-2..n-1], "");
+}
+
+private string member_title(object ob)
+{
+    string title = ob->query("title");
+    return stringp(title) && title != "" ? title : "平民";
+}
+
+private string member_nick(object ob)
+{
+    string nick = ob->query("clan/nick");
+
+    if( !stringp(nick) || nick == "" || nick == "無"
+    || dwidth(nick) > NICK_WIDTH )
+	return "　無　" + fill(NICK_WIDTH - 2);
+    return "「" + nick + "」" + fill(NICK_WIDTH - dwidth(nick));
+}
+
 int do_members()
 {
-    object *usr, temp, me;
-    string nick, title;
-    int i, j;
+    object *usr, me;
+    string line, color;
+    int i, tw;
     me = this_player();
     usr = users();
 	
@@ -95,40 +160,32 @@ int do_members()
     usr = filter_array( usr, "filter_clan", this_object() );
     usr = filter_array( usr, (: wiz_level($1) <= wiz_level($(me)) || $1->visible($(me)) :) );
     usr = sort_array( usr, "sort_usrs", this_object() );
-    if ( sizeof(usr) ) {
-	i = sizeof(usr);
-	write("目前共有 " + i + " 位幫派成員連線中:\n"
-"========================================================================\n");
-	while(i--) {
- 	    if( strlen(usr[i]->query("clan/nick")) > 20
-	    || usr[i]->query("clan/nick") == "無" ) {
-		nick = "  無"; }
-	    else nick = "「"+usr[i]->query("clan/nick")+"」";
-		
-	    if( usr[i]->query("title") ) {
-		title = usr[i]->query("title"); }
-            else title = "平民";
+    if( !sizeof(usr) ) {
+	write("似乎沒有任何幫派成員在線上....。\n");
+	return 1;
+    }
 
-	    if( usr[i]->query("clan/clan_level") == 3 ) {
-		printf(HIY
-		"【%s】"NOR"[%-2d %|12s] %-25s %s(%s)\n"NOR, 
-		usr[i]->query("clan/rank"),
-		usr[i]->query("level"), title, nick, usr[i]->name(),
-		capitalize(usr[i]->query("id")) ); }
-	    else if( usr[i]->query("clan/clan_level") == 2  ) {
-		printf(HIG
-		"【%s】"NOR"[%-2d %|12s] %-25s %s(%s)\n"NOR,
-		usr[i]->query("clan/rank"),
-		usr[i]->query("level"),	title, nick, usr[i]->name(),
-		capitalize(usr[i]->query("id")) ); }
-	    else {
-		printf(
-		"【%s】[%-2d %|12s] %-25s %s(%s)\n"NOR,
-		usr[i]->query("clan/rank"),
-		usr[i]->query("level"),	title, nick, usr[i]->name(),
-		capitalize(usr[i]->query("id")) ); } }
-	} else 
-	    write("似乎沒有任何幫派成員在線上....。\n");
+    tw = 4;
+    foreach( object ob in usr )
+	if( dwidth(member_title(ob)) > tw ) tw = dwidth(member_title(ob));
+
+    i = sizeof(usr);
+    write("目前共有 " + i + " 位幫派成員連線中:\n"
+"========================================================================\n");
+    while(i--) {
+	switch( usr[i]->query("clan/clan_level") ) {
+	case 3: color = HIY; break;
+	case 2: color = HIG; break;
+	default: color = ""; break;
+	}
+	line = sprintf("%s【%s】%s[%2d %s]  %s  %s(%s)\n",
+	    color, usr[i]->query("clan/rank"), color == "" ? "" : NOR,
+	    usr[i]->query("level"),
+	    justify_title(member_title(usr[i]), tw),
+	    member_nick(usr[i]),
+	    usr[i]->name(), capitalize(usr[i]->query("id")) );
+	write(line);
+    }
 
     return 1;
 }
