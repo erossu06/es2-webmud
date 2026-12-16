@@ -1,6 +1,6 @@
 // /d/qiaoyin/npc/crone.c — 喬陰縣 NPC：老乞婆（依使用者設計表，2026-10-16）。
-// 瑯夷派弟子把古錢交給她，會學到殺手本能（使用者定案，2026-11-06；
-// 見 docs/martial_arts/瑯夷派_瑯夷派內功.md）。
+// 盜賊把古錢交給她，會學到殺手本能，不限門派、沒有門派也可以（使用者定案，2026-11-06；
+// 2026-12-17 改為盜賊都收；見 docs/martial_arts/瑯夷派_瑯夷派內功.md）。
 
 #include <ansi.h>
 #include <npc.h>
@@ -25,7 +25,7 @@ LONG
 }
 
 // ------------------------------------------------------------------
-// 古錢：瑯夷派弟子、還不會殺手本能的才收；兩句敘述間隔 1～2 回合（一回合兩秒），
+// 古錢：盜賊（不限門派）、還不會殺手本能的才收；兩句敘述間隔 1～2 回合（一回合兩秒），
 // 第二句時學到殺手本能（技能經驗 100）。其他人給古錢她不收。
 // ------------------------------------------------------------------
 
@@ -35,7 +35,7 @@ int accept_object(object who, object ob)
 {
     if( !ob->query("thief_token") ) return 0;
     if( query_temp(BUSY) ) return 0;
-    if( who->query("custom_faction") != "thief.longye" ) return 0;
+    if( who->query_class() != "thief" ) return 0;
     if( who->query_skill("killerhood", 1) || who->query_learn("killerhood") ) return 0;
 
     set_temp(BUSY, 1);
