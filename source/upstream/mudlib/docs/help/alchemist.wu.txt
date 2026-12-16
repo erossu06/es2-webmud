@@ -72,7 +72,7 @@
 　 學習條件：付柴火錢後向江述仁學習
 　 任務起始：江述仁
 　 特殊能力：
-　 　●七色印
+　 　●七色印：conjure <印> on reactor
 　 相關參考：help alchemy-medication
 
 ○ 丹藥煉製
