@@ -2,9 +2,7 @@
 
 職業：道士
 
-種族：不收夜叉、刑天、厭火、黑齒
-
-性別：不限
+條件：不收夜叉、刑天、厭火、黑齒
 
 師傅：隱風觀觀主 歐陽無極(Ou-yan wu ji)
 
@@ -15,59 +13,32 @@
 　 學習條件：拜師後即可習得（幻霧觀、隱風觀、靈雲觀共通）
 　 任務起始：歐陽無極
 　 特殊能力：
-　 　●安裝：enable magic with mao-shan magic，之後用 conjure 施法；與遁
-　 　　　　　甲書共用法術欄，要換用時重新 enable。
-　 　●blank：conjure blank，把符紙化回空白符紙，耗神 5。
-　 　●yin / yang / nature：conjure yin（或 yang、nature），在空白符紙上
-　 　　　　　　　　　　　　 畫出少陰符、正陽符、先天符，耗神 10。
-　 　●remedy：conjure remedy，消耗先天符，恢復 gin kee sen。
-　 　●vision：conjure vision，消耗先天符，提昇警覺並開啟陰陽眼。
-　 練成等級：1 級
-　 能力提昇：每級精、氣上限各 +1～2，神上限 +3。
-　 歷練提昇：無
+　 　●conjure blank：把符紙化回空白符紙。
+　 　●conjure yin（或 yang、nature）：在空白符紙上畫出少陰符、正陽符、
+　 　　先天符。
+　 　●conjure remedy：消耗先天符。
+　 　●conjure vision：消耗先天符。
+　 相關參考：help mao-shan_magic
 
 ◎ 茅山幻術（taoism of nature）
 　 技能種類：咒術
 　 學習條件：拜師後即可習得
 　 任務起始：歐陽無極
 　 特殊能力：
-　 　●安裝：enable spells with taoism of nature，之後用 cast 施咒。
-　 　●消耗：每次施展消耗一張先天符與一些神，神不足不能施展。
-　 　●dog：cast dog，喚犬之術，召喚犬隻保護自己，技能越高犬隻越強、越
-　 　　　　 多，耗神 10。
-　 　●monkey：cast monkey [on <對象>]，茅山幻術 35，擾亂對手使其停頓 2
-　 　　　　　　回合，耗神 20。
-　 　●hydra：cast hydra [on <對象>]，茅山幻術 55，吞食正在交手的對
-　 　　　　　 手，有機會吐出對方身上的物品，耗神 50。
-　 　●rain：cast rain，祈天之術，茅山幻術 90，恢復同一處其他玩家的
-　 　　　　　gin kee sen，並稍減其疲勞，耗神 60。施術者會逐漸疲
-　 　　　　　憊，過於疲憊時無法施展。
-　 練成等級：20 級
-　 能力提昇：無
-　 歷練提昇：每次施咒，法術修為 +1～（靈性 ÷ 2 + 1）。
+　 　●cast dog：喚犬之術。
+　 　●cast monkey [on <對象>]：擾亂對手使其停頓 2回合。
+　 　●cast hydra [on <對象>]：吞食正在交手的對手。
+　 　●cast rain：祈天之術。
+　 相關參考：help taoism_of_nature
 
 ◎ 茅山奇術【遁甲書】（taoism of dunja）
 　 技能種類：法術
-　 學習條件：茅山幻術 >=90，人物等級 >=30，靈性（不含裝備）>=30
+　 學習條件：茅山幻術 >=90，等級 >=30，靈性（不含裝備）>=30
 　 任務起始：歐陽無極
 　 特殊能力：
-　 　●安裝：enable magic with taoism of dunja，之後用 conjure
-　 　　　　　施法；與茅山法術共用法術欄，要換用時重新 enable。
-　 　●fate：conjure fate，天命，耗神 20。開啟後用
-　 　　　　　conjure <技能> on <玩家>，悄悄說出對方這項技能的潛力，
-　 　　　　　說過一次就用掉。
-　 　●experience：conjure experience，心眼，耗神 30。開啟後用
-　 　　　　　　　　conjure <技能> on <玩家>，把自己的法術修為渡給
-　 　　　　　　　　對方，成為該技能的經驗，渡過一次就用掉；
-　 　　　　　　　　心眼中可以再次施展。
-　 　●用法：<技能> 寫英文代碼，例如 conjure literate on <玩家>；
-　 　　　　　對象要在同一處，而且是玩家；天命與心眼擇一，
-　 　　　　　開一個會收起另一個。
-　 　●心眼限制：遁甲書 60 以上才渡得出經驗；自己的法術修為要深厚，
-　 　　　　　　　對方在該技能上也要有根基。
-　 練成等級：20 級
-　 能力提昇：無
-　 歷練提昇：無；渡出心眼時反而會消耗法術修為（渡出量 ÷ 10）。
+　 　●conjure fate：天命。
+　 　●conjure experience：心眼。
+　 相關參考：help taoism_of_dunja
 
 道士另可學習的技能（不經觀主傳授）：
   taiyie           太乙劍法          chivi_sutra      天師道法【紫薇心經】

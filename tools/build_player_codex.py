@@ -182,12 +182,12 @@ def load_help():
     """遊戲說明檔（mudlib/docs/help/*.txt）裡的技能段落：技能代碼 -> {kind, cond, start, abilities, gain}。
 
     格式見 CLAUDE.md「說明檔格式」：每項技能一段「◎ 名稱（id）」，依序寫技能種類、學習條件、
-    任務起始、特殊能力（每項「●」開頭）、能力提昇。門派說明檔（職業.門派.txt）是精簡版，
-    優先採用；只有技能自己的說明檔（詳細版）時才用它。圖鑑照說明檔的寫法，不另外寫公式。"""
+    任務起始、特殊能力（每項「●」開頭）、能力提昇。技能自己的說明檔（help <技能>）是詳細版，
+    優先採用；門派說明檔（職業.門派.txt）只列技能名稱與指令（2026-12-16 起），沒有詳細版時才用它。圖鑑照說明檔的寫法，不另外寫公式。"""
     out = {}
     if not HELP_DIR.exists():
         return out
-    files = sorted(HELP_DIR.glob('*.txt'), key=lambda p: '.' not in p.stem)  # 門派說明檔排前面
+    files = sorted(HELP_DIR.glob('*.txt'), key=lambda p: '.' in p.stem)  # 技能自己的說明檔（詳細版）排前面
     for f in files:
         cur = None
         last = None

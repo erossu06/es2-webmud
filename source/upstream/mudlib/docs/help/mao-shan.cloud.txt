@@ -2,9 +2,7 @@
 
 職業：道士
 
-種族：不收形天、焦僥、厭火、釘靈
-
-性別：不限
+條件：不收形天、焦僥、厭火、釘靈
 
 師傅：靈雲觀觀主 林正陽(Lin zheng yang)
 
@@ -17,39 +15,29 @@
 　 特殊能力：
 　 　●conjure blank：把符紙化回空白符紙。
 　 　●conjure yin / yang / nature：在空白符紙上畫出少陰符、正陽符、先天符。
-　 　●conjure remedy：消耗先天符，恢復 gin kee sen。
-　 　●conjure vision：消耗先天符，提昇警覺並開啟陰陽眼。
-　 練成等級：1 級
-　 能力提升：每級精、氣上限各 +1～2，神上限 +3。
+　 　●conjure remedy：恢復 gin kee sen。
+　 　●conjure vision：提昇警覺並開啟陰陽眼。
+　 相關參考：help mao-shan_magic
 
 ◎ 幽冥三箭（taoism of purify）
 　 技能種類：咒術
 　 學習條件：拜師後即可習得
 　 任務起始：林正陽
 　 特殊能力：
-　 　●每次施展消耗一張正陽符與一些神，只能對活的 NPC 施展，
-　 　　不能對假人。
-　 　●cast netherbolt：青冥之箭，射中後補回自己的神。
-　 　●cast drainerbolt：紫幽之箭，幽冥三箭 25，射中後補回自己的精。
-　 　●cast feeblebolt：蒼靈之箭，幽冥三箭 50，射中後補回自己的氣。
-　 　●三種箭對殭屍、鬼魂和動物傷害加倍。
-　 練成等級：10 級
-　 能力提升：無
+　 　●cast netherbolt：青冥之箭。
+　 　●cast drainerbolt：紫幽之箭。
+　 　●cast feeblebolt：蒼靈之箭。
+　 相關參考：help taoism_of_purify
 
 ◎ 茅山【五雷術】（mao-shan lightning）
 　 技能種類：法術
 　 學習條件：幽冥三箭 >=90
 　 任務起始：林正陽
 　 特殊能力：
-　 　●三道法術都要持劍，只能對人形生物，預設對自己。
-　 　●conjure cleanse：凝靈之術，耗神 20，凝聚一股靈力。
-　 　●conjure consume：五雷歸元，耗神 20、靈力和先天符，
-　 　　恢復目標的精和神。
-　 　●conjure bless：五雷加持，耗精、氣、神各 20、靈力和先天符，
-　 　　提昇目標的屬性、元素傷害、元素抗性和護甲，並依目標職業
-　 　　提昇一項技能。
-　 練成等級：20 級
-　 能力提升：無
+　 　●conjure cleanse：凝靈之術。
+　 　●conjure consume：五雷歸元。
+　 　●conjure bless：五雷加持。
+　 相關參考：help mao-shan_lightning
 
 道士另可學習的技能（不經觀主傳授）：
   taiyie           太乙劍法          chivi_sutra      天師道法【紫薇心經】

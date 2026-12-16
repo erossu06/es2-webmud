@@ -2,9 +2,7 @@
 
 職業：方士（須為平民才能拜師）
 
-種族：不限
-
-性別：不限
+條件：不限
 
 師傅：武陀灸堂堂主「鬼華陀」武道通(Wu dauton)
 
@@ -14,18 +12,8 @@
 　 技能種類：基本技能
 　 學習條件：拜師後
 　 任務起始：武道通
-　 安裝針法：enable cauterization with <針法>
-　 　　　　　例如 enable cauterization with wuto-needle
-　 　　　　　同一時間只能安裝一套針法，要用別套針法須先換裝。
-　 施針：acupuncture <針法> [to <對象>]
-　 　　　須裝備針類武器；不指定對象時扎在自己身上
-　 　　　（五敗針法扎向正在交手的對手）。
-　 　　　例如 acupuncture amazing_armor to wu
 　 特殊能力：
-　 　●無；以下四套針法安裝在針灸之術上施展。
-　 練成等級：1 級
-　 能力提升：每 5 級精、氣、神上限各 +10。
-　 歷練提昇：無
+　 　●無
 　 相關參考：help cauterization
 
 ◎ 經脈穴道之學（kee anatomy）
@@ -37,10 +25,6 @@
 　 　　神上限各 +10（非灸堂弟子各 +5）。
 　 　●【脈穴內經】【五脈內經】【藥石脈錄】【八脈注】要針灸之術才讀得懂。
 　 　●引源針法、三自回針法要經脈穴道之學 80 以上。
-　 練成等級：1 級
-　 能力提昇：每升到 5 的倍數級判定一次，成功時精、氣、神上限各 +10
-　 　　　　　（非灸堂弟子各 +5）。
-　 歷練提昇：無
 　 相關參考：help kee_anatomy
 
 ◎ 武陀灸術【驚異二針】（amazing-needle）
@@ -48,16 +32,9 @@
 　 學習條件：拜師後
 　 任務起始：武道通
 　 特殊能力：
-　 　●acupuncture amazing_armor：消耗神增加目標的護甲和防禦能力，
-　 　　少量傷害和攻擊能力。
-　 　●acupuncture amazing_power：消耗神增加目標的傷害和攻擊能力，
-　 　　少量護甲和防禦能力。
+　 　●acupuncture amazing_armor：消耗神增加目標的護甲和防禦能力。
+　 　●acupuncture amazing_power：消耗神增加目標的傷害和攻擊能力。
 　 　●acupuncture self_test：消耗自己氣的上限獲得經驗。
-　 　●霸甲和霸氣不能對同一目標同時施展，對自己施展的效果
-　 　　是對其他目標效果的四倍。
-　 練成等級：1 級
-　 能力提升：無
-　 歷練提昇：無
 　 相關參考：help amazing-needle
 
 ◎ 武陀灸術【五敗針法】（wuto-needle）
@@ -70,12 +47,6 @@
 　 　●acupuncture fail：根據自身和目標的膂力傷害目標氣。
 　 　●acupuncture fling：根據自身和目標的定力傷害目標精神。
 　 　●acupuncture fumble：根據自身和目標的機敏傷害目標精神。
-　 　●每一針都會削減目標該項屬性一段時間；施針必中。
-　 　●對沒交手的人下針即與對方開打，NPC 會下殺手；交手中下針維持原狀。
-　 　●自身停頓一回合，有機會讓目標停頓兩回合。
-　 練成等級：1 級
-　 能力提升：無
-　 歷練提昇：無
 　 相關參考：help wuto-needle
 
 ◎ 武陀灸術【引源針法】（potency-needle）
@@ -84,13 +55,9 @@
 　 任務起始：武道通
 　 特殊能力：
 　 　●acupuncture fatigue：緩解目標疲勞。
-　 　●acupuncture awareness：消耗神增加目標的警覺，少量行動力和元素傷害。
-　 　●acupuncture move：消耗神增加目標的行動力，少量警覺和元素傷害。
-　 　●acupuncture element：消耗神增加目標的元素傷害，少量警覺和行動力。
-　 　●強警、強動和強元素不能對同一目標同時施展。
-　 練成等級：1 級
-　 能力提升：無
-　 歷練提昇：無
+　 　●acupuncture awareness：消耗神增加目標的警覺。
+　 　●acupuncture move：消耗神增加目標的行動力。
+　 　●acupuncture element：消耗神增加目標的元素傷害。
 　 相關參考：help potency-needle
 
 ◎ 武陀灸術【三自回針法】（recovery-needle）
@@ -98,13 +65,9 @@
 　 學習條件：經脈穴道之學 >=80
 　 任務起始：武道通
 　 特殊能力：
-　 　●acupuncture gin-up：增加疲勞，恢復精。
-　 　●acupuncture kee-up：增加疲勞，恢復氣。
-　 　●acupuncture sen-up：增加疲勞，恢復神。
-　 　●只能扎在自己身上。
-　 練成等級：1 級
-　 能力提升：無
-　 歷練提昇：無
+　 　●acupuncture gin-up：恢復精。
+　 　●acupuncture kee-up：恢復氣。
+　 　●acupuncture sen-up：恢復神。
 　 相關參考：help recovery-needle
 
 ◎ 丹道【神農之術】（alchemy-medication）
@@ -112,12 +75,7 @@
 　 學習條件：付柴火錢後向江述仁學習
 　 任務起始：江述仁
 　 特殊能力：
-　 　●七色印：封住或解開青銅丹鼎，用法與龍圖丹派相同。
-　 　●武陀灸堂弟子不能辨藥，藥鋪只當一般客人看待。
-　 練成等級：15 級
-　 能力提升：無
-　 歷練提昇：每次施印成功，丹道修養 +1，
-　 　　　　　另依神農之術深淺增加（最多約等級 ÷ 2）；失敗也 +1。
+　 　●七色印
 　 相關參考：help alchemy-medication
 
 ○ 龍圖丹藥煉製

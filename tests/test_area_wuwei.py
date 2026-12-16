@@ -321,11 +321,16 @@ def test_plate_gauntlets():
 def test_soldier_wuwei_help_follows_soldier_ber_layout():
     t = read(MUD / 'docs/help/soldier.wuwei.txt')
     b = read(MUD / 'docs/help/soldier.ber.txt')
-    for head in ('職業：', '種族：', '性別：', '入伍：', '技能：', '◎ '):
+    # 門派說明是精簡版（2026-12-16）：只列技能名稱、指令與 help <技能>，詳細數值在技能自己的說明檔
+    for head in ('職業：', '條件：', '入伍：', '技能：', '◎ '):
         assert head in t and head in b
     for sk in ('powerblow', 'wuwei_pike', 'wuwei_grapple', 'tiger_array', 'iron_wall_steps'):
         assert f'（{sk}）' in t
-    for field in ('技能種類：', '學習條件：', '特殊能力：', '練成等級：', '能力提昇：', '歷練提昇：'):
+        assert f'相關參考：help {sk}' in t
+        detail = read(MUD / f'docs/help/{sk}.txt')
+        for field in ('技能種類：', '學習條件：', '特殊能力：'):
+            assert field in detail, (sk, field)
+    for field in ('技能種類：', '學習條件：', '特殊能力：', '相關參考：'):
         assert t.count(field) >= 5, field
     assert 'tactic arrow' in t and 'tactic snake' in t and 'tactic circle' in t
 
