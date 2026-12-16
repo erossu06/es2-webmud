@@ -400,3 +400,9 @@
 /custom/legacy_npc/hsiao_chu_san /d/blackwind/npc/hsiao_chu_san
 # 2026-12-14：幫派信物改成身分令牌，檔名改為 clan_mark（使用者指示）。
 /obj/clan_symbol /obj/clan_mark
+# 2026-12-16：羊頭刀、羊角刀改由李家村與野羊山的山賊共用（docs/AREA_GOAT.md）。
+/d/lee/npc/obj/goat_blade /d/npc/obj/goat_blade
+/d/lee/npc/obj/horn_blade /d/npc/obj/horn_blade
+# 2026-12-16：隱教兩位舊站 NPC 放進野羊山。
+/custom/legacy_npc/huang /d/goat/npc/huang
+/custom/legacy_npc/li_fong_hwa /d/goat/npc/li_fong_hwa

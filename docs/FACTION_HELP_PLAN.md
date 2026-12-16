@@ -40,7 +40,7 @@
 | 門派 | 代碼 | 狀態 |
 |---|---|---|
 | 瑯夷派 | `thief.longye` | 待補說明 |
-| 隱教 | `thief.yin` | 待補說明 |
+| 隱教 | `thief.yin` | 已完成（2026-12-16，設計見 `martial_arts/隱教_門派設計.md`） |
 | 黑龍使者（進階） | `thief.adv` | 未製作 |
 
 ### 方士（alchemist）　共通指令：assess、acupuncture

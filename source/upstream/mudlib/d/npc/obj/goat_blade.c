@@ -1,4 +1,4 @@
-// /d/lee/npc/obj/goat_blade.c
+// /d/npc/obj/goat_blade.c
 // NEW（野羊山事件新增道具，設計見 docs/LEE_BANDIT_RAID.md）
 #include <ansi.h>
 #include <weapon.h>

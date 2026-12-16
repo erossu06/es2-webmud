@@ -132,8 +132,8 @@
 | 106 | 刑龍 | Xing long | `custom/legacy_npc/xing_long.c` | 銅佛寺／客房 | 形天族 | 武者 | 35 | A | 哭笑門（`fighter.huge`） | — |
 | 107 | 魯驚 | Lu jing | `custom/legacy_npc/lu_jing.c` | 銅佛寺／客房 | 人類 | 軍人 | 25 | B | — | — |
 | 108 | 邯逸山 | Island master | `d/chin/npc/island_master.c` | 陷空島／賓客室側房 | 人類 | 武者 | 40 | B | — | — |
-| 109 | 利丰華 | Li fong-hwa | `custom/legacy_npc/li_fong_hwa.c` | 隱教／練武場 | 阿修羅族 | 盜賊 | 50 | A | 隱教（`thief.yin`） | — |
-| 110 | 黃十四娘 | Huang | `custom/legacy_npc/huang.c` | 隱教／山洞峭壁前 | 人類 | 盜賊 | 40 | B | 隱教（`thief.yin`） | — |
+| 109 | 利丰華 | Li fong-hwa | `d/goat/npc/li_fong_hwa.c` | 野羊山／練武場 | 阿修羅族 | 盜賊 | 50 | A | 隱教（`thief.yin`） | 隱教師父（2026-12-16） |
+| 110 | 黃十四娘 | Huang | `d/goat/npc/huang.c` | 野羊山／山洞峭壁前 | 人類 | 盜賊 | 40 | B | 隱教（`thief.yin`） | 在山洞峭壁前一帶走動（2026-12-16） |
 | 111 | 佛心 | Phoxin | `d/snowkeep/npc/phoxin.c` | 雪吟莊／天井 | 人類 | 盜賊 | 50 | S | — | — |
 | 112 | 哭無望 | Ku wu wang | `d/snowkeep/npc/ku_wu_wang.c` | 雪吟莊／東廂房 | 厭火族 | 武者 | 40 | A | 哭笑門（`fighter.huge`） | — |
 | 113 | 褚商魂 | Chu xang-when | `d/snowkeep/npc/chu_xang_when.c` | 雪吟莊／雪吟莊大廳 | 人類 | 武者 | 25 | B | 雪吟莊（`fighter.snow`） | — |

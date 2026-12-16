@@ -28,7 +28,10 @@ int main(object me, string arg)
     if( me->is_busy() )
         return notify_fail("請先用 halt 停止你正在做的事。\n");
 
-    if( me->is_fighting() )
+    // 戰鬥中原則上不能偷襲；只有運起鷹爪功的人，在下面檢查完目標之後
+    // 交給鷹爪功處理戰中快速背刺（隱教，使用者同意，2026-12-16，
+    // docs/martial_arts/隱教_門派設計.md）。其他人照舊。
+    if( me->is_fighting() && me->skill_mapped("unarmed") != "eagle claw" )
         return notify_fail("你已經在戰鬥中了。\n");
 
     if( !arg
@@ -70,6 +73,14 @@ int main(object me, string arg)
     else {
         write("你必須 enable 「" + to_chinese("backstab") + "」才能進行偷襲。\n");
         return 1;
+    }
+
+    // 戰中快速背刺：不必慢慢靠近，判斷、傷害、敘述都在鷹爪功的技能檔裡。
+    if( me->is_fighting() ) {
+        object art = SKILL_D("eagle claw");
+        if( !objectp(art) || !function_exists("combat_backstab", art) )
+            return notify_fail("你已經在戰鬥中了。\n");
+        return art->combat_backstab(me, victim);
     }
 
     // 讓玩家可以利用stake來練backstab -Dragoon
