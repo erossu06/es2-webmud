@@ -8,7 +8,7 @@
 
 技能：
 
-◎ 青邪杖法（chin_staff）
+[1;33m◎ 青邪杖法（chin_staff）[0m
 　 技能種類：杖法、雙握杖法、招架
 　 學習條件：哭笑門弟子，拜師後即可習得
 　 特殊能力：
@@ -18,21 +18,21 @@
 　 　●反震
 　 相關參考：help chin_staff
 
-◎ 殘蟻五劍訣（chitensword）
+[1;33m◎ 殘蟻五劍訣（chitensword）[0m
 　 技能種類：劍術
 　 學習條件：哭笑門弟子，拜師後即可習得
 　 特殊能力：
 　 　●無
 　 相關參考：help chitensword
 
-◎ 黑山八卦掌（hesanzhang）
+[1;33m◎ 黑山八卦掌（hesanzhang）[0m
 　 技能種類：徒手
 　 學習條件：哭笑門弟子，拜師後即可習得
 　 特殊能力：
 　 　●無
 　 相關參考：help hesanzhang
 
-◎ 大邪心法（huge force）
+[1;33m◎ 大邪心法（huge force）[0m
 　 技能種類：內功
 　 學習條件：哭笑門弟子，等級 >=11
 　 特殊能力：
@@ -42,7 +42,7 @@
 　 　●exert armor：大邪金身。
 　 相關參考：help huge_force
 
-◎ 殘蟻六象步法（chin-steps）
+[1;33m◎ 殘蟻六象步法（chin-steps）[0m
 　 技能種類：閃躲
 　 學習條件：哭笑門弟子，拜師後即可習得
 　 特殊能力：

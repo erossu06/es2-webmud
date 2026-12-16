@@ -8,7 +8,7 @@
 
 技能：
 
-◎ 天師道法【冰咒】（taoism-freeze）
+[1;33m◎ 天師道法【冰咒】（taoism-freeze）[0m
 　 技能種類：咒術
 　 學習條件：拜師後即可習得
 　 任務起始：白齊
@@ -19,7 +19,7 @@
 　 　●cast polar freeze：七重玄冰。
 　 相關參考：help taoism-freeze
 
-◎ 冰蠶奇功（polar-silkworm force）
+[1;33m◎ 冰蠶奇功（polar-silkworm force）[0m
 　 技能種類：內功
 　 學習條件：等級 >=15
 　 任務起始：白齊
@@ -31,7 +31,7 @@
 　 　●exert ice-shield：消耗全部飲水（沒有飲水時改為耗去 vapour的效果）。
 　 相關參考：help polar-silkworm_force
 
-◎ 五行迷蹤步（five-steps）
+[1;33m◎ 五行迷蹤步（five-steps）[0m
 　 技能種類：閃躲
 　 學習條件：拜師後即可習得
 　 任務起始：上清道長

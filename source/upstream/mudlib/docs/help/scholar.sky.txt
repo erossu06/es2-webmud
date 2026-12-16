@@ -9,7 +9,7 @@
 
 技能：
 
-◎ 玄天劍訣（advance-sky sword）
+[1;33m◎ 玄天劍訣（advance-sky sword）[0m
 　 技能種類：劍術、招架
 　 學習條件：拜師後即可習得
 　 任務起始：東方孤冥
@@ -21,7 +21,7 @@
 　 　●招架加倍
 　 相關參考：help advance-sky_sword
 
-◎ 玄天心法（sky force）
+[1;33m◎ 玄天心法（sky force）[0m
 　 技能種類：內功
 　 學習條件：等級 >=5
 　 任務起始：東方孤冥

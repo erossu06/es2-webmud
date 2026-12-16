@@ -8,7 +8,7 @@
 
 技能：
 
-◎ 茅山法術（mao-shan magic）
+[1;33m◎ 茅山法術（mao-shan magic）[0m
 　 技能種類：法術
 　 學習條件：拜師後即可習得（幻霧觀、隱風觀、靈雲觀共通）
 　 任務起始：歐陽無極
@@ -20,7 +20,7 @@
 　 　●conjure vision：消耗先天符。
 　 相關參考：help mao-shan_magic
 
-◎ 茅山幻術（taoism of nature）
+[1;33m◎ 茅山幻術（taoism of nature）[0m
 　 技能種類：咒術
 　 學習條件：拜師後即可習得
 　 任務起始：歐陽無極
@@ -31,7 +31,7 @@
 　 　●cast rain：祈天之術。
 　 相關參考：help taoism_of_nature
 
-◎ 茅山奇術【遁甲書】（taoism of dunja）
+[1;33m◎ 茅山奇術【遁甲書】（taoism of dunja）[0m
 　 技能種類：法術
 　 學習條件：茅山幻術 >=90，等級 >=30，靈性（不含裝備）>=30
 　 任務起始：歐陽無極
