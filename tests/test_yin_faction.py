@@ -27,7 +27,7 @@ def test_quick_backstab_rules():
     body = s[s.index('int combat_backstab('):]
     assert 'me->skill_mapped("force") == "shadow shift"' in s and 'me->skill_mapped("dodge") == "shadow shift"' in s
     assert '#define QB_FATIGUE  3' in s and '#define QB_MAX_FAT  50' in s and '#define QB_BUSY     3' in s
-    assert 'atk = bonus * 3 / 4;' in body and 'dmg = bonus / 8;' in body
+    assert 'atk = bonus * 3 / 4;' in body and 'dmg = bonus * 3 / 8;' in body
     # 不給經驗、不算重大惡行、失敗對手不反擊
     assert 'improve_skill' not in body and 'mortal sin' not in body and 'victim->attack' not in body
     b = read('cmds/std/backstab.c')
