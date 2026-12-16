@@ -39,7 +39,7 @@ def test_shadow_shift():
     s = read('daemon/skill/shadow_shift.c')
     assert 'return usage == "force" || usage == "dodge";' in s
     assert '#define ENTRY     10' in s and '#define FADE_COST 100' in s and '#define FADE_TICK 60' in s
-    assert 'me->query_level() < 5' in s
+    assert 'me->query_level() < 10' in s and 'query_personal_skill_cap("lightswift")' in s
     assert 'improve_skill' not in s   # 只能靠閃躲修練
 
 
@@ -47,13 +47,17 @@ def test_lightswift():
     s = read('daemon/skill/lightswift.c')
     assert '#define ENTRY   15' in s and 'me->advance_stat("gin", 2);' in s and 'me->advance_stat("sen", 1);' in s
     assert 'perform_action' not in s
+    # 只能靠閃躲累積經驗：沒有 exert lightswift，也不給基本內功點數（使用者定案，2026-12-16）。
+    assert 'me->query_level() < 5' in s
+    assert 'do_exercise' not in s and 'improve_restored_force_tick' not in s
 
 
 def test_master_li_fong_hwa():
     s = read('d/goat/npc/li_fong_hwa.c')
     assert 'ob->query("thief_token")' in s
     assert '笑吟吟地望著' in s and 'set("title", "隱教弟子")' in s
-    assert '({ "lightswift", "eagle claw", "shadow shift" })' in s
+    assert '({ "lightswift", "eagle claw", "shadow shift", "force" })' in s
+    assert 'skill == "force" && me->query_level() < 5' in s
     assert 'exert_function("fade shadow")' in s and 'perform_action("eagle claw", "soar")' in s
     assert 'backstab' not in s
 

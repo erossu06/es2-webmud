@@ -7,7 +7,7 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 隱教師父（使用者定案，2026-12-16，docs/martial_arts/隱教_門派設計.md）：
 - 拜師信物是瞎眼老太婆給的古錢（d/snow/npc/obj/coin.c）；交古錢、承認是老人家給的，才能拜師。
 - 只收沒有門派的盜賊；拜師後成為「隱教弟子」。
-- 傳授小孚遊功、鷹爪功、移形換影（玩家自己 acquire，拜師不自動給）。
+- 傳授小孚遊功、鷹爪功、移形換影，人物等級 5 起另教基本內功（玩家自己 acquire，拜師不自動給）。
 - 在練武場與峭壁之間潛行走動，警覺性不夠的人看不見她。
 - 戰鬥中施展無影千重（exert fade shadow）與搏空之勢（perform eagle claw:soar）；不會快速背刺。
 */
@@ -230,6 +230,7 @@ int init_apprentice(object me)
 
 // ------------------------------------------------------------------
 // 傳授：隱教弟子才教小孚遊功、鷹爪功、移形換影；學習條件照各武功的 valid_learn()。
+// 基本內功（force）人物等級 5 才教（使用者定案，2026-12-16，比照吳長貴）。
 // 每門只補足到剛好可以升到 1 級的經驗（比照吳長貴）。
 // ------------------------------------------------------------------
 
@@ -238,7 +239,9 @@ int acquire_skill(object me, string skill)
     object art;
 
     if( me->query("custom_faction") != FACTION ) return 0;
-    if( member_array(skill, ({ "lightswift", "eagle claw", "shadow shift" })) == -1 ) return 0;
+    if( member_array(skill, ({ "lightswift", "eagle claw", "shadow shift", "force" })) == -1 ) return 0;
+    if( skill == "force" && me->query_level() < 5 )
+        return notify_fail("利丰華搖頭道：你的根基尚淺﹐還摸不透內功的門道。\n");
     if( objectp(art = SKILL_D(skill)) && !art->valid_learn(me) ) return 0;
 
     if( me->query_learn(skill) >= me->skill_threshold(skill, 1) )

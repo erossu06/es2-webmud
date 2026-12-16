@@ -1,7 +1,7 @@
 /*---
 description: 小孚遊功（NEW 新版武功寫法）。隱教四大護教神功之一，既是內功心法，也是輕功步法，
              可 enable 在 force 與 dodge。沒有特殊能力，練成後每升一級精 +2、神 +1。
-             exert lightswift 打坐修練。設計見 docs/martial_arts/隱教_門派設計.md。
+             只能 enable 在閃躲上靠閃躲累積經驗，沒有 exert 指令。設計見 docs/martial_arts/隱教_門派設計.md。
 ---*/
 #include <ansi.h>
 
@@ -46,11 +46,13 @@ int valid_enable(string usage)
     return usage == "force" || usage == "dodge";
 }
 
-/* 學習條件：隱教弟子（向利丰華 acquire lightswift）。 */
+/* 學習條件：隱教弟子、人物等級 5（向利丰華 acquire lightswift；使用者定案，2026-12-16）。 */
 int valid_learn(object me)
 {
     if( !is_faction(me, FACTION) )
         return notify_fail("你不是隱教弟子﹐無從修練小孚遊功。\n");
+    if( me->query_level() < 5 )
+        return notify_fail("你的根基尚淺﹐還領會不了小孚遊功的心法。\n");
     return 1;
 }
 
@@ -74,43 +76,10 @@ void skill_advanced(object me, string skill)
     }
 }
 
-/* 修習：每回合消耗 精 3、氣 2、神 2（受傷減少上限 精 1、神 1），
- * 得到 基本公式 + random(身法) 的小孚遊功點數，同時累積基本內功。 */
-int do_exercise(object me)
-{
-    if( me->query_stat("gin") < 4 || me->query_stat("kee") < 3 || me->query_stat("sen") < 3 ) {
-        tell_object(me, "你只覺氣息越來越浮﹐再也守不住小孚遊功的那一縷真氣。\n");
-        return 0;
-    }
-
-    me->consume_stat("gin", 3);
-    me->damage_stat("gin", 1);
-    me->consume_stat("kee", 2);
-    me->consume_stat("sen", 2);
-    me->damage_stat("sen", 1);
-
-    me->improve_restored_force_tick();
-    me->improve_skill_exact("lightswift",
-        COMBAT_D->int_formula_exp(me)
-        + random(me->query_attr("dex")));
-    return 1;
-}
-
-int halt_exercise(object me, object owner, object from, string how)
-{
-    return 1;
-}
-
+/* 沒有 exert 指令，打坐也練不起來；只能裝在閃躲上，閃過攻擊時累積經驗（使用者定案，2026-12-16）。 */
 varargs int exert_function(object me, string func, object target)
 {
-    switch(func) {
-    case "lightswift":
-        message_vision(HIC "$N盤膝坐下﹐呼吸漸漸細長﹐整個人靜得像一片將落未落的葉子。\n" NOR, me, 0, 1);
-        me->start_busy((: do_exercise, me :), (: halt_exercise, me :));
-        return 1;
-    default:
-        return notify_fail("小孚遊功沒有這種功能。\n");
-    }
+    return notify_fail("小孚遊功沒有這種功能。\n");
 }
 
 /* 閃避機率照 ES2 原本的公式，身法只提供有效閃躲值；這裡先選好一句閃避敘述。 */
