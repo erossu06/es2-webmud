@@ -9,7 +9,5 @@
 　 任務起始：黑風山寨 山腳下 雜草堆 受傷漢子
 　 安裝：enable blunt with thunder hammer
 　 　　　enable twohanded blunt with thunder hammer
-　 特殊能力：無
 　 練成等級：1 級
-　 能力提昇：無
 　 歷練提昇：每升一級，武學之道 +（等級 × 10）。
