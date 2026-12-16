@@ -2,46 +2,30 @@
 
 職業：道士
 
-種族：不限，但是 spi >=18 才可以入門
-
-性別：不限
+條件：靈性 >=18 才可以入門
 
 師傅：安懶道人(Old taoist)
 
 技能：
 
-◎ 天師道法【風符】（taoism-storm）
+[1;33m◎ 天師道法【風符】（taoism-storm）[0m
 　 技能種類：咒術
 　 學習條件：拜師後即可習得
 　 任務起始：安懶道人
 　 特殊能力：
-　 　●風符每次施法，同一處所有與你交手的對手都會受到攻擊。
-　 　●cast quick storm：疾風，消耗 sen 10 delay 1 傷害 20%，
-　 　　　　　　　　　　　技能滿足條件時，下次風符必出三重催咒。
-　 　●cast crazy storm：暴風，風符 30，消耗 sen 30 delay 1 傷害 33%，
-　 　　　　　　　　　　　施法成功命中時忽視目標風抗性。
-　 　●cast killer storm：飛戮風，風符 55，消耗 sen 50 delay 2 傷害 50%。
-　 　●cast whirl storm：轉輪大風，風符 85，消耗 sen 75 delay 3 傷害 90%。
-　 　●風符技能足夠且隨機咒文技巧夠高時，有機會出現第二、三重催咒。
-　 練成等級：1 級
-　 能力提升：無
-　 歷練提昇：每次施咒，法術修為 +1～（靈性 ÷ 2 + 1）；
-　 　　　　　法術命中對手另得實戰經驗 +1～20。
+　 　●cast quick storm：疾風。
+　 　●cast crazy storm：暴風。
+　 　●cast killer storm：飛戮風。
+　 　●cast whirl storm：轉輪大風。
+　 相關參考：help taoism-storm
 
-◎ 明道心法（dao force）
+[1;33m◎ 明道心法（dao force）[0m
 　 技能種類：內功
-　 學習條件：人物等級 >=20
+　 學習條件：等級 >=20
 　 任務起始：安懶道人
 　 特殊能力：
-　 　●exert dao force：打坐修練，同時累積基本內功。
-　 　●exert recover：明道心法 30，恢復 gin kee sen 受損的最大值，
-　 　　　　　　　　　 會增加疲勞。
-　 　●exert remedy：明道心法 60，消耗飲水恢復 gin kee sen 當前值，
-　 　　　　　　　　　會增加疲勞。
-　 　●exert windarmor：明道心法 90，風符 90，提高人物守勢等級、護甲、
-　 　　　　　　　　　　 慧根和冰火風雷的四防。
-　 練成等級：25 級
-　 能力提升：之後每級提昇 1 點 gin，1 點 kee，3 點 sen。130 級慧根 +2，
-　 　　　　　gin kee sen 亂數加 30-45 點。
-　 歷練提昇：練成之後，每升一級，武術造詣 +（等級 × 10）；
-　 　　　　　30 級起另加武學之道 +（等級 - 29）× 10。
+　 　●exert dao force：打坐修練。
+　 　●exert recover：恢復 gin kee sen 受損的最大值。
+　 　●exert remedy：消耗飲水恢復 gin kee sen 當前值。
+　 　●exert windarmor：提高人物守勢等級、護甲、慧根和冰火風雷的四防。
+　 相關參考：help dao_force

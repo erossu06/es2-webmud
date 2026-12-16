@@ -2,58 +2,44 @@
 
 職業：道士
 
-種族：只收阿修羅、巫首、雨師妾、無腸、夜叉
-
-性別：不限
+條件：只收阿修羅、巫首、雨師妾、無腸、夜叉
 
 師傅：幻霧觀觀主 杜風凌(Du feng ling)
 
 技能：
 
-◎ 茅山法術（mao-shan magic）
+[1;33m◎ 茅山法術（mao-shan magic）[0m
 　 技能種類：法術
 　 學習條件：拜師後即可習得（幻霧觀、隱風觀、靈雲觀共通）
 　 任務起始：杜風凌
 　 特殊能力：
 　 　●conjure blank：把符紙化回空白符紙。
 　 　●conjure yin / yang / nature：在空白符紙上畫出少陰符、正陽符、先天符。
-　 　●conjure remedy：消耗先天符，恢復 gin kee sen。
-　 　●conjure vision：消耗先天符，提昇警覺並開啟陰陽眼。
-　 練成等級：1 級
-　 能力提升：每級精、氣上限各 +1～2，神上限 +3。
-　 歷練提昇：無
+　 　●conjure remedy：恢復 gin kee sen。
+　 　●conjure vision：提昇警覺並開啟陰陽眼。
+　 相關參考：help mao-shan_magic
 
-◎ 茅山奇術（taoism of darkness）
+[1;33m◎ 茅山奇術（taoism of darkness）[0m
 　 技能種類：咒術
 　 學習條件：拜師後即可習得
 　 任務起始：杜風凌
 　 特殊能力：
-　 　●每次施展消耗一張少陰符，不另外消耗精氣神。
-　 　●cast ghost_fire：鬼火術，對目標造成法術傷害。
-　 　●cast smoke：鬼煙術，茅山奇術 30，脫離戰鬥並隱藏自己。
-　 　●cast hell_fire：幽冥之火，茅山奇術 50，對目標造成一次大量法術傷害。
-　 練成等級：20 級
-　 能力提升：無
-　 歷練提昇：每次施咒，法術修為 +1～（靈性 ÷ 2 + 1）；
-　 　　　　　法術命中對手另得實戰經驗 +1～20。
+　 　●cast ghost_fire：鬼火術。
+　 　●cast smoke：鬼煙術。
+　 　●cast hell_fire：幽冥之火。
+　 相關參考：help taoism_of_darkness
 
-◎ 茅山道法【奇門術】（mao-shan mysticism）
+[1;33m◎ 茅山道法【奇門術】（mao-shan mysticism）[0m
 　 技能種類：法術
 　 學習條件：茅山奇術 >=100
 　 任務起始：杜風凌
 　 特殊能力：
-　 　●conjure memory：記憶之術，記錄一個地點。
-　 　●conjure recall：翔空之術，飛去記錄中的地點。
-　 　●conjure collect：集靈之術，分解一具屍體得到一個陰魂，
-　 　　　　　　　　　　 陰魂數不超過自己的靈性。
-　 　●conjure slave：通靈之術，奇門術 30，讓陰魂控制目標的身體來保護自
-　 　　　　　　　　　 己，對玩家和動物無效。
-　 　●conjure devour：噬魂之術，奇門術 60，犧牲受控制的目標，
-　 　　　　　　　　　　恢復自己大量的氣和神。
-　 　●記憶與集靈之術耗神，其他法術消耗少陰符。
-　 練成等級：20 級
-　 能力提升：無
-　 歷練提昇：無
+　 　●conjure memory：記憶之術。
+　 　●conjure recall：翔空之術。
+　 　●conjure collect：集靈之術。
+　 　●conjure slave：通靈之術。
+　 　●conjure devour：噬魂之術。
+　 相關參考：help mao-shan_mysticism
 
 道士另可學習的技能（不經觀主傳授）：
   taiyie           太乙劍法          chivi_sutra      天師道法【紫薇心經】

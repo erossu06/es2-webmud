@@ -2,68 +2,46 @@
 
 職業：道士
 
-種族：不限；尚未拜入任何門派的平民，慧根夠的，才可以拜師
-
-性別：不限
+條件：尚未拜入任何門派的平民，慧根夠的，才可以拜師
 
 師傅：青雲觀主 華子儀(Hua zi yi)
 
 技能：
 
-◎ 天師道法【雷法】（taoism-thunder）
+[1;33m◎ 天師道法【雷法】（taoism-thunder）[0m
 　 技能種類：咒術
 　 學習條件：拜師後即可習得
 　 任務起始：華子儀
 　 特殊能力：
-　 　●雷法的威力每次施咒都會浮動，從原本的 130% 到 180% 不等。
-　 　●cast swamp thunder：澤雷，消耗 sen 5 delay 1，傷害 50%。
-　 　●cast blaster thunder：爆雷，雷法 30，消耗 sen 50 delay 1，
-　 　　　　　　　　　　　　　傷害 25% 加上施法者神的八分之一。
-　 　●cast divine thunder：神光雷，雷法 60，消耗 sen 75 delay 2，
-　 　　　　　　　　　　　　 無視抗性，不打氣，改打對手的神。
-　 　●cast hexagram thunder：六卦熒雷，雷法 90，
-　 　　　　　　　　　　　　　 消耗 sen 90 delay 2，傷害 175%。
-　 　●雷法每次施法有 10% 機率雷力反噬，多停頓一回合。
-　 練成等級：1 級
-　 能力提升：無
-　 歷練提昇：每次施咒，法術修為 +1～（靈性 ÷ 2 + 1）；
-　 　　　　　法術命中對手另得實戰經驗 +1～20。
+　 　●cast swamp thunder：澤雷。
+　 　●cast blaster thunder：爆雷。
+　 　●cast divine thunder：神光雷。
+　 　●cast hexagram thunder：六卦熒雷。
+　 相關參考：help taoism-thunder
 
-◎ 清河映星劍（reflecting star sword）
+[1;33m◎ 清河映星劍（reflecting star sword）[0m
 　 技能種類：劍術
 　 學習條件：拜師後即可習得
 　 任務起始：華子儀
 　 特殊能力：
 　 　●無
-　 練成等級：20 級
-　 能力提升：無
-　 歷練提昇：練成起，每升一級，武術造詣 +（等級 × 10）；
-　 　　　　　41 級起另加武學之道 +（等級 - 40）× 10。
+　 相關參考：help reflecting_star_sword
 
-◎ 陰陽奇門步（magic steps）
+[1;33m◎ 陰陽奇門步（magic steps）[0m
 　 技能種類：閃躲
 　 學習條件：拜師後即可習得
 　 任務起始：華子儀
 　 特殊能力：
 　 　●無
-　 練成等級：10 級
-　 能力提升：無
-　 歷練提昇：每升一級，武術造詣 +（等級 × 10）；
-　 　　　　　41 級起另加武學之道 +（等級 - 40）× 10。
+　 相關參考：help magic_steps
 
-◎ 九龍神功（nine-dragon force）
+[1;33m◎ 九龍神功（nine-dragon force）[0m
 　 技能種類：內功
-　 學習條件：拜師後，人物等級 >=10
+　 學習條件：拜師後，等級 >=10
 　 任務起始：華子儀
 　 特殊能力：
-　 　●exert nine-dragon force：打坐修練，每回合消耗精 2、氣 2、神 3，
-　 　　　　　　　　　　　　　　 並減少精 1、氣 1、神 2 的上限；
-　 　　　　　　　　　　　　　　 同時累積基本內功。
-　 　●exert heal：以精化氣，消耗精的現在值，回復氣的現在值。
-　 　●exert regenerate：以精化神，消耗精的現在值，回復神的現在值。
-　 　●exert overload：消耗神 75，下次施展天師道法的基礎傷害提昇 50%。
-　 練成等級：5 級
-　 能力提升：每升一級提昇精、氣、神的上限；100 級時根骨 +2、慧根 +1。
-　 歷練提昇：練成之後，每升一級，武術造詣 +（等級 × 10）；
-　 　　　　　30 級起另加武學之道 +（等級 - 29）× 10。
+　 　●exert nine-dragon force：打坐修練。
+　 　●exert heal：以精化氣。
+　 　●exert regenerate：以精化神。
+　 　●exert overload：下次施展天師道法的基礎傷害提昇 50%。
 　 相關參考：help nine-dragon_force
