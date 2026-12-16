@@ -1,6 +1,6 @@
 [1;33m◎ 武威槍法（wuwei_pike）[0m
 　 技能種類：雙手槍（twohanded pike）、招架（parry）
-　 學習條件：武威軍營的軍人（男性平民入伍者可學，武者入伍的學不到），
+　 學習條件：武威軍營的軍人（平民入伍者可學，武者入伍的學不到），
 　 　　　　　向槍術教頭請教
 　 任務起始：武威軍營 槍術教頭
 　 安裝：enable twohanded pike with wuwei_pike
