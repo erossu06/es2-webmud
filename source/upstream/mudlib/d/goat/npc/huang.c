@@ -1,11 +1,18 @@
-// /custom/legacy_npc/huang.c — 舊站 NPC：黃十四娘（Huang）。
+// /d/goat/npc/huang.c — 舊站 NPC：黃十四娘（Huang）。
 /*
 LEGACY NPC. 名稱、英文 ID、敘述、年紀、性別、種族、裝備取自舊站畫面紀錄（DOCUMENTED，
 docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行為依使用者提供的
-「舊有 NPC 待製作清單」（2026-10-15）。尚未放入地圖。
-舊站區域：隱教；房間：山洞峭壁前。
+「舊有 NPC 待製作清單」（2026-10-15）。
+舊站區域：隱教；房間：山洞峭壁前。2026-12-16 放進野羊山（docs/AREA_GOAT.md），
+只在山洞峭壁前與兩段小路（/d/goat/cliff、wpath2、wpath1）之間走動（使用者定案）。
 */
 inherit "/custom/legacy_npc/legacy_npc";
+
+#define WANDER_INTERVAL 4      // 每 2 tick 擲一次
+#define WANDER_CHANCE   10     // 10% 機率走動
+
+// 只在這三間房間之間走動。
+private string *rooms = ({ "/d/goat/cliff", "/d/goat/wpath2", "/d/goat/wpath1" });
 
 void create()
 {
@@ -27,4 +34,20 @@ void create()
     carry_object("/custom/armor/cloth/black_robe")->wear();   // 黑袍
     carry_object("/custom/weapon/dagger/dire_spike")->wield();   // 椎心刺
     carry_object("/custom/armor/neck/dark_necklace")->wear();   // 闇之項鏈
+    if( clonep() ) call_out("wander", WANDER_INTERVAL);
+}
+
+void wander()
+{
+    object env;
+    mapping exits;
+    string *dirs = ({});
+
+    call_out("wander", WANDER_INTERVAL);
+    if( !living(this_object()) || is_fighting() || is_busy() ) return;
+    if( !objectp(env = environment()) || random(100) >= WANDER_CHANCE ) return;
+    if( !mapp(exits = env->query("exits")) ) return;
+    foreach( string dir, mixed dest in exits )
+        if( stringp(dest) && member_array(dest, rooms) != -1 ) dirs += ({ dir });
+    if( sizeof(dirs) ) command("go " + dirs[random(sizeof(dirs))]);
 }

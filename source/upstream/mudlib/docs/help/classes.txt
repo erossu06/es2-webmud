@@ -20,7 +20,7 @@
   alchemist.dragon 龍圖丹派          alchemist.wu     武陀灸堂
 
 【 盜賊 】
-  thief.longye     瑯夷派
+  thief.longye     瑯夷派            thief.yin        隱教
 
 【 書生 】
   scholar.myst     步玄派            scholar.sky      玄天派

@@ -27,7 +27,7 @@ void create()
     set("long", "一個鬼鬼祟祟的漢子，縮著脖子躲在樹叢的暗處，賊眉鼠眼地四下張望，腰間掛著一把磨得發亮的短刀。\n");
     set_power("C");
     setup();
-    carry_object("/d/lee/npc/obj/goat_blade")->wield("blade");
+    carry_object("/d/npc/obj/goat_blade")->wield("blade");
 }
 
 private int here(object who)

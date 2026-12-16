@@ -16,9 +16,9 @@ LONG
   );
   set("outdoors", "snow");
   set("connect-p", 1);
-  set("exits", ([ /* sizeof() == 1 */
+  set("exits", ([ /* sizeof() == 2 */
 	"south" : __DIR__"nstreet2",
-//	"north" : "/d/goat/sroad1",
+	"north" : "/d/goat/sroad1",   // 野羊山（2026-12-16，docs/AREA_GOAT.md）；官兵會攔
   ]));
   set("objects", ([
 	__DIR__"npc/garrison": 4,

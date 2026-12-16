@@ -24,6 +24,6 @@ void create()
     set_power("A");
     setup_raider();
     setup();
-    carry_object("/d/lee/npc/obj/goat_blade")->wield("blade");
-    carry_object("/d/lee/npc/obj/horn_blade")->wield("secondhand blade");
+    carry_object("/d/npc/obj/goat_blade")->wield("blade");
+    carry_object("/d/npc/obj/horn_blade")->wield("secondhand blade");
 }

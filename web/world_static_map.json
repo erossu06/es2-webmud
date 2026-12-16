@@ -4867,6 +4867,127 @@
       "x": 16,
       "y": -20,
       "layer": "二樓"
+    },
+    {
+      "id": "/d/goat/sroad1",
+      "label": "泥土路",
+      "area": "野羊山",
+      "x": 0,
+      "y": -2
+    },
+    {
+      "id": "/d/goat/sroad2",
+      "label": "野羊山",
+      "area": "野羊山",
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "/d/goat/hut",
+      "label": "小屋",
+      "area": "野羊山",
+      "x": 1,
+      "y": -3
+    },
+    {
+      "id": "/d/goat/gate",
+      "label": "野羊山山寨",
+      "area": "野羊山",
+      "x": 0,
+      "y": -4
+    },
+    {
+      "id": "/d/goat/path1",
+      "label": "山寨",
+      "area": "野羊山",
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "/d/goat/path2",
+      "label": "山寨",
+      "area": "野羊山",
+      "x": 1,
+      "y": -6
+    },
+    {
+      "id": "/d/goat/hut2",
+      "label": "木屋",
+      "area": "野羊山",
+      "x": 0,
+      "y": -6
+    },
+    {
+      "id": "/d/goat/closet",
+      "label": "隔間",
+      "area": "野羊山",
+      "x": -1,
+      "y": -6
+    },
+    {
+      "id": "/d/goat/square",
+      "label": "廣場",
+      "area": "野羊山",
+      "x": 0,
+      "y": -7
+    },
+    {
+      "id": "/d/goat/hall",
+      "label": "聚義堂",
+      "area": "野羊山",
+      "x": 1,
+      "y": -7
+    },
+    {
+      "id": "/d/goat/smithy",
+      "label": "鐵匠鋪",
+      "area": "野羊山",
+      "x": 1,
+      "y": -8
+    },
+    {
+      "id": "/d/goat/wgate",
+      "label": "寨門",
+      "area": "野羊山",
+      "x": -1,
+      "y": -7
+    },
+    {
+      "id": "/d/goat/wpath1",
+      "label": "小路",
+      "area": "野羊山",
+      "x": -2,
+      "y": -7
+    },
+    {
+      "id": "/d/goat/wpath2",
+      "label": "小路",
+      "area": "野羊山",
+      "x": -3,
+      "y": -8
+    },
+    {
+      "id": "/d/goat/cliff",
+      "label": "山洞峭壁前",
+      "area": "野羊山",
+      "x": -3,
+      "y": -9
+    },
+    {
+      "id": "/d/goat/cliff_top",
+      "label": "峭壁",
+      "area": "野羊山",
+      "x": -3,
+      "y": -10,
+      "layer": "峭壁上"
+    },
+    {
+      "id": "/d/goat/yard",
+      "label": "練武場",
+      "area": "野羊山",
+      "x": -3,
+      "y": -11,
+      "layer": "峭壁上"
     }
   ],
   "edges": [
@@ -13652,6 +13773,222 @@
       "from": "/d/blackwind/attic",
       "to": "/d/blackwind/weapon_room",
       "direction": "down",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/sroad1",
+      "to": "/d/goat/sroad2",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/sroad1",
+      "to": "/d/snow/ngate",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/sroad2",
+      "to": "/d/goat/gate",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/sroad2",
+      "to": "/d/goat/hut",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/sroad2",
+      "to": "/d/goat/sroad1",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/hut",
+      "to": "/d/goat/sroad2",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/gate",
+      "to": "/d/goat/path1",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/gate",
+      "to": "/d/goat/sroad2",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/path1",
+      "to": "/d/goat/path2",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/path1",
+      "to": "/d/goat/gate",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/path2",
+      "to": "/d/goat/hall",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/path2",
+      "to": "/d/goat/hut2",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/path2",
+      "to": "/d/goat/path1",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/hut2",
+      "to": "/d/goat/square",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/hut2",
+      "to": "/d/goat/path2",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/hut2",
+      "to": "/d/goat/closet",
+      "direction": "enter",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/closet",
+      "to": "/d/goat/hut2",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/square",
+      "to": "/d/goat/hall",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/square",
+      "to": "/d/goat/wgate",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/square",
+      "to": "/d/goat/hut2",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/hall",
+      "to": "/d/goat/smithy",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/hall",
+      "to": "/d/goat/square",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/hall",
+      "to": "/d/goat/path2",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/smithy",
+      "to": "/d/goat/hall",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/wgate",
+      "to": "/d/goat/square",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/wgate",
+      "to": "/d/goat/wpath1",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/wpath1",
+      "to": "/d/goat/wgate",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/wpath1",
+      "to": "/d/goat/wpath2",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/wpath2",
+      "to": "/d/goat/cliff",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/wpath2",
+      "to": "/d/goat/wpath1",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/cliff",
+      "to": "/d/goat/cliff_top",
+      "direction": "up",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/cliff",
+      "to": "/d/goat/wpath2",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/cliff_top",
+      "to": "/d/goat/yard",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/cliff_top",
+      "to": "/d/goat/cliff",
+      "direction": "down",
+      "resolved": true
+    },
+    {
+      "from": "/d/goat/yard",
+      "to": "/d/goat/cliff_top",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/snow/ngate",
+      "to": "/d/goat/sroad1",
+      "direction": "north",
       "resolved": true
     }
   ],
