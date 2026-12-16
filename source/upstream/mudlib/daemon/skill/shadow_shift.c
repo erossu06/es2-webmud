@@ -50,13 +50,18 @@ int valid_enable(string usage)
     return usage == "force" || usage == "dodge";
 }
 
-/* 學習條件：隱教弟子、人物等級 5（使用者定案，2026-12-16）。 */
+/* 學習條件：隱教弟子、人物等級 10、小孚遊功練到個人上限（天賦值）（使用者定案，2026-12-16）。 */
 int valid_learn(object me)
 {
+    int lv;
+
     if( !is_faction(me, FACTION) )
         return notify_fail("你不是隱教弟子﹐無從修練移形換影。\n");
-    if( me->query_level() < 5 )
+    if( me->query_level() < 10 )
         return notify_fail("你的根基尚淺﹐還領會不了移形換影的心法。\n");
+    lv = me->query_skill("lightswift", 1);
+    if( lv < 1 || lv < me->query_personal_skill_cap("lightswift") )
+        return notify_fail("你的小孚遊功尚未練到極處﹐還無法轉修移形換影。\n");
     return 1;
 }
 

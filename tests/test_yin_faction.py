@@ -39,7 +39,7 @@ def test_shadow_shift():
     s = read('daemon/skill/shadow_shift.c')
     assert 'return usage == "force" || usage == "dodge";' in s
     assert '#define ENTRY     10' in s and '#define FADE_COST 100' in s and '#define FADE_TICK 60' in s
-    assert 'me->query_level() < 5' in s
+    assert 'me->query_level() < 10' in s and 'query_personal_skill_cap("lightswift")' in s
     assert 'improve_skill' not in s   # 只能靠閃躲修練
 
 
@@ -48,6 +48,7 @@ def test_lightswift():
     assert '#define ENTRY   15' in s and 'me->advance_stat("gin", 2);' in s and 'me->advance_stat("sen", 1);' in s
     assert 'perform_action' not in s
     # 只能靠閃躲累積經驗：沒有 exert lightswift，也不給基本內功點數（使用者定案，2026-12-16）。
+    assert 'me->query_level() < 5' in s
     assert 'do_exercise' not in s and 'improve_restored_force_tick' not in s
 
 

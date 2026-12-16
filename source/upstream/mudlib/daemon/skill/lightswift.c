@@ -46,11 +46,13 @@ int valid_enable(string usage)
     return usage == "force" || usage == "dodge";
 }
 
-/* 學習條件：隱教弟子（向利丰華 acquire lightswift）。 */
+/* 學習條件：隱教弟子、人物等級 5（向利丰華 acquire lightswift；使用者定案，2026-12-16）。 */
 int valid_learn(object me)
 {
     if( !is_faction(me, FACTION) )
         return notify_fail("你不是隱教弟子﹐無從修練小孚遊功。\n");
+    if( me->query_level() < 5 )
+        return notify_fail("你的根基尚淺﹐還領會不了小孚遊功的心法。\n");
     return 1;
 }
 
