@@ -5,7 +5,7 @@
   jiaojao      焦僥              dingling     釘靈
   rainner      雨師妾            headless     刑天
   malik        巫首              ashura       阿修羅
-  yaksa        夜叉
+  yaksa        夜叉              avatar       人類族
 
 種族的額外說明：
   dance        刑天戰舞          race.detail  種族詳細資料
