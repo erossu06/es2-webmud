@@ -22,8 +22,8 @@
 　 學習條件：龍圖丹派弟子；付柴火錢後向大師兄江述仁學習
 　 任務起始：江述仁
 　 特殊能力：
-　 　●銀咒：conjure silver seal
-　 　●金咒：conjure gold seal
+　 　●銀咒：conjure silver seal on <目標>
+　 　●金咒：conjure gold seal on <目標>
 　 　●丹藥
 　 相關參考：help alchemy-wealth
 
