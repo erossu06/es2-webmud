@@ -7,6 +7,8 @@
 入伍：在振武軍營徵兵處的五十斤大石前下 enlist 指令，由 魯熙年(Lu xinien) 接
 　　　待；入伍後成為軍人，稱號「振武軍營軍人」。
 
+軍務：軍階請見 help soldier.rank
+
 技能：
 
 ◎ 狂擊亂鬥（berserk）
