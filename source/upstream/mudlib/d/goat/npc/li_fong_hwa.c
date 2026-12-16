@@ -241,7 +241,7 @@ int acquire_skill(object me, string skill)
     if( me->query("custom_faction") != FACTION ) return 0;
     if( member_array(skill, ({ "lightswift", "eagle claw", "shadow shift", "force" })) == -1 ) return 0;
     if( skill == "force" && me->query_level() < 5 )
-        return notify_fail("利丰華搖頭道：你的根基尚淺﹐還摸不透本門內功的門道。\n");
+        return notify_fail("利丰華搖頭道：你的根基尚淺﹐還摸不透內功的門道。\n");
     if( objectp(art = SKILL_D(skill)) && !art->valid_learn(me) ) return 0;
 
     if( me->query_learn(skill) >= me->skill_threshold(skill, 1) )
