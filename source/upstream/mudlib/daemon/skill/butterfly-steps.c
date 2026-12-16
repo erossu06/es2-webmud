@@ -1,5 +1,5 @@
 /*---
-description: 蝶影幻步。盜賊的閃躲步法，輕盈如蝶；90 級起可用 perform butterfly-steps:disappear
+description: 蝶影幻步。盜賊的閃躲步法，輕盈如蝶；90 級起可用 perform butterfly-steps:hide（瑯夷派專屬：內功需運瑯夷派內功）
              施展「蝶影迷蹤步」，必定脫離戰鬥並進入潛行狀態。
              設計見 docs/martial_arts/瑯夷派_蝶影幻步.md；任務見 d/wutang/npc/yaesae.c。
 ---*/
@@ -88,7 +88,11 @@ int perform_action(object me, string act, object target)
     object *enemies;
     int sk, sneak;
 
-    if( act != "disappear" ) return notify_fail("蝶影幻步沒有這種絕招。\n");
+    if( act != "hide" ) return notify_fail("蝶影幻步沒有這種絕招。\n");
+    // 瑯夷派專屬：內功運瑯夷派內功、閃躲運蝶影幻步（使用者定案，2026-12-16）。
+    if( me->skill_mapped("force") != "longyeforce"
+    ||  me->skill_mapped("dodge") != "butterfly-steps" )
+        return notify_fail("蝶影幻步需搭配瑯夷派內功才能施展蝶影迷蹤步。\n");
 
     enemies = filter(me->query_enemy(), (: objectp($1) :));
     if( !sizeof(enemies) ) return notify_fail("你並未與人交手﹐用不著脫身。\n");

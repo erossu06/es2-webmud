@@ -10,8 +10,9 @@
 　 安裝：enable dodge with butterfly-steps
 　 特殊能力：
 　 　●輕盈如蝶的步法，閃躲時身形飄忽，讓對手撲空。
-　 　●perform butterfly-steps:disappear
+　 　●perform butterfly-steps:hide
 　 　　施展「蝶影迷蹤步」，蝶影幻步 90 起可用；只能在戰鬥中使用，
+　 　　而且內功要運瑯夷派內功、閃躲要運蝶影幻步（瑯夷派專屬）；
 　 　　使出後必定脫離戰鬥並進入潛行狀態；消耗精 100、累積疲勞 10，
 　 　　自己不會停頓；精不足或疲勞已滿時不能使用。
 　 　　看得穿你的對手仍可重新出手。
