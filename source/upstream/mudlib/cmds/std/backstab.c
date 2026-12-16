@@ -10,8 +10,12 @@ inherit F_CLEAN_UP;
 #define ENGAGE_COUNTDOWN        DELAY_COUNTDOWN + 2
 #define DOIT_COUNTDOWN          DELAY_COUNTDOWN + 3
 
+#define QUICK_RATE              80      // 瑯夷派快 b：成功率是慢 b 的 80%
+
 int do_backstab(object, object);
 int halt_backstab(object me);
+void caught_backstab(object me, object victim);
+int quick_backstab(object me, object victim);
 
 private void create() { seteuid(getuid()); }
 
@@ -98,6 +102,12 @@ int main(object me, string arg)
     me->set_temp("pending/hidden", 0);
     write("你開始不動聲色地從" + victim->name() + "背後慢慢靠近 ... 。\n\n");
 
+    // 瑯夷派快 b：內功運瑯夷派內功、身在夜遊神之境時，不必慢慢靠近，
+    // 下指令就判斷、就出手（使用者定案，2026-12-16，docs/martial_arts/瑯夷派_快速背刺.md）。
+    if( me->skill_mapped("force") == "longyeforce"
+    &&  me->query_temp("longyeforce/darkpower") )
+        return quick_backstab(me, victim);
+
     me->set_temp("backstab_countdown", INITIAL_COUNTDOWN);
     me->start_busy( (: do_backstab, victim :), (: halt_backstab :) );
 
@@ -155,24 +165,7 @@ int do_backstab(object victim, object me)
                  + random(victim->query_stat("gin"));
 
         if( living(victim) && defend > ability ) {
-            message_vision(HIY "\n$N發現$n在$P背後想偷施暗算！\n" NOR,
-                        victim, me);
-            me->kill_ob(victim);
-            me->start_busy(3);
-            write(HIR "\n糟糕！被發現了！\n\n" NOR "你被"
-                        + victim->name() + "攻了個措手不及！\n\n");
-
-
-	    // 降低失敗的傷害和命中率, for thief's low hp -dragoon
-            victim->kill_ob(me);
-            victim->add_temp("apply/attack", 2 * victim->query_level() );
-            victim->add_temp("apply/damage", victim->query_level() );
-            victim->attack(me);
-            victim->add_temp("apply/attack", -2 * victim->query_level() );
-            victim->add_temp("apply/damage", -victim->query_level() );
-
-
-            me->gain_score("mortal sin", 1);
+            caught_backstab(me, victim);
             me->set_temp("backstab_countdown", DELAY_COUNTDOWN);
             return 1;
         }
@@ -262,3 +255,63 @@ TEXT
         return 1;
 }
 
+
+// 到了背後才被發現：自己停頓 3 回合，對方反擊一下（慢 b 第二關失敗，瑯夷派快 b 失敗也用這段）。
+void caught_backstab(object me, object victim)
+{
+    message_vision(HIY "\n$N發現$n在$P背後想偷施暗算！\n" NOR,
+                victim, me);
+    me->kill_ob(victim);
+    me->start_busy(3);
+    tell_object(me, HIR "\n糟糕！被發現了！\n\n" NOR "你被"
+                + victim->name() + "攻了個措手不及！\n\n");
+
+    // 降低失敗的傷害和命中率, for thief's low hp -dragoon
+    victim->kill_ob(me);
+    victim->add_temp("apply/attack", 2 * victim->query_level() );
+    victim->add_temp("apply/damage", victim->query_level() );
+    catch( victim->attack(me) );
+    if( objectp(victim) ) {
+        victim->add_temp("apply/attack", -2 * victim->query_level() );
+        victim->add_temp("apply/damage", -victim->query_level() );
+    }
+
+    me->gain_score("mortal sin", 1);
+}
+
+// 瑯夷派快 b（使用者定案，2026-12-16）：一次判斷就出手，成功率是慢 b 的 80%
+// （照慢 b 依序擲靠近、到背後兩關，兩關都過再擲 80%）；成功時的命中、傷害、
+// 殺手本能追擊、經驗與重大惡行都照慢 b；失敗照慢 b 第二關失敗（停頓 3、對方反擊）。
+int quick_backstab(object me, object victim)
+{
+    int ability, defend;
+
+    // 第一關：靠近。
+    ability = 3 * (me->query_attr("dex") + me->query_skill("backstab"));
+    defend = victim->query_ability("awarness")
+             + random(victim->query_stat("gin"));
+    if( living(victim) && defend > ability ) {
+        caught_backstab(me, victim);
+        return 1;
+    }
+    me->improve_skill("backstab", random(me->query_attr("cor")));
+
+    // 第二關：到背後；再乘上 80% 的成功率。
+    ability = 2 * (me->query_attr("dex") + me->query_skill("backstab"));
+    defend = victim->query_ability("awarness")
+             + random(victim->query_stat("gin"));
+    if( living(victim) && (defend > ability || random(100) >= QUICK_RATE) ) {
+        caught_backstab(me, victim);
+        return 1;
+    }
+
+    write(CYN "\n你成功地來到" + victim->name() + "的背後，準備動手了 ...\n\n" NOR);
+    me->improve_skill("backstab", random(me->query_attr("int")));
+    me->gain_score("mortal sin", random(10)+1);
+
+    // 出手：直接走慢 b 的出手段落。
+    me->set_temp("backstab_countdown", DOIT_COUNTDOWN);
+    do_backstab(victim, me);
+    if( objectp(me) ) me->delete_temp("backstab_countdown");
+    return 1;
+}

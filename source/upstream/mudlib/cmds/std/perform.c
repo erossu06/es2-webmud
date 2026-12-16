@@ -37,7 +37,7 @@ int main(object me, string arg)
     // 先判斷施展的技能屬於哪一類，再決定要檢查什麼、說什麼（使用者指示，2026-12-16）：
     //   1. 技能種類（perform sword:xxx、perform dodge:xxx）：交給目前運用在該種類上的武功；
     //      只有兵器類的種類才要求手上有對應的兵器。
-    //   2. 武功名稱（perform butterfly-steps:disappear、perform chin_staff:crazy）：
+    //   2. 武功名稱（perform butterfly-steps:hide、perform chin_staff:crazy）：
     //      這門武功要運用在某個種類上；要不要拿武器由武功自己判斷。
     if( is_usage(martial_skill) )
         return perform_by_usage(me, martial_skill, act, target);
@@ -118,7 +118,7 @@ int help (object me)
 
 在你使用某一個技能的絕招之前﹐你必須先用 enable 指令來指定你要使用的技能。
 
-也可以直接寫武功名稱﹐例如 perform butterfly-steps:disappear﹐
+也可以直接寫武功名稱﹐例如 perform butterfly-steps:hide﹐
 這門武功要先 enable 在某個技能種類上。
 
 劍、刀、槍等兵器類的絕招要手持對應的兵器﹔徒手、閃躲、招架、

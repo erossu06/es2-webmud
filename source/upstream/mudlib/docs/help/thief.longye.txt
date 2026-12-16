@@ -16,4 +16,5 @@
 　 　●exert longyeforce：打坐修練。
 　 　●exert refresh：消耗 kee 與少許 kee 最大值。
 　 　●exert darkpower：進入「夜遊神」之境。
+　 　●backstab <目標>：夜遊神之境中偷襲不必慢慢靠近，只判斷一次就出手。
 　 相關參考：help longyeforce
