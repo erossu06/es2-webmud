@@ -2,9 +2,7 @@
 
 職業：道士
 
-種族：不限
-
-性別：不限
+條件：不限
 
 師傅：太乙觀觀主 白齊(Taoist leader)
 
@@ -15,43 +13,22 @@
 　 學習條件：拜師後即可習得
 　 任務起始：白齊
 　 特殊能力：
-　 　●冰咒的威力比同等的其他咒術高兩成。
-　 　●cast chill freeze：寒冰，消耗 sen 5 delay 1，傷害 50%。
-　 　●cast ominous freeze：兆冰，冰咒 25，消耗 sen 20 delay 2，
-　 　　　　　　　　　　　　 無視抗性，打對手的精與神，
-　 　　　　　　　　　　　　 並回復施法者的精與神。
-　 　●cast shadow freeze：無相冰，冰咒 45，消耗 sen 30，不造成傷害；
-　 　　　　　　　　　　　　命中時對手停頓 3，自己不停頓；
-　 　　　　　　　　　　　　施法失敗時自己停頓 1。
-　 　●cast polar freeze：七重玄冰，冰咒 70，消耗 sen 50 delay 2，
-　 　　　　　　　　　　　 傷害 150%，命中後吸取對手的精氣神，
-　 　　　　　　　　　　　 慧根越高吸得越多。
-　 練成等級：1 級
-　 能力提升：無
-　 歷練提昇：每次施咒，法術修為 +1～（靈性 ÷ 2 + 1）；
-　 　　　　　法術命中對手另得實戰經驗 +1～20。
+　 　●cast chill freeze：寒冰。
+　 　●cast ominous freeze：兆冰。
+　 　●cast shadow freeze：無相冰。
+　 　●cast polar freeze：七重玄冰。
+　 相關參考：help taoism-freeze
 
 ◎ 冰蠶奇功（polar-silkworm force）
 　 技能種類：內功
-　 學習條件：人物等級 >=15
+　 學習條件：等級 >=15
 　 任務起始：白齊
 　 特殊能力：
-　 　●exert polar-silkworm force：打坐修練，每回合消耗精 1～2、
-　 　　　　　　　　　　　　　　　　氣 1～2、神 1～3，並減少精、氣、
-　 　　　　　　　　　　　　　　　　神的上限；同時累積基本內功。
-　 　●exert heal：消耗精當前值，恢復氣當前值，使用後停頓兩回合。
-　 　●exert regenerate：消耗精當前值，恢復神當前值，使用後停頓一回合。
-　 　●exert vapour：消耗全部飲水，暫時提昇冰火雷風四種元素的傷害力，
-　 　　　　　　　　　使用後停頓一回合。
-　 　●exert ice-shield：冰蠶奇功 100，冰咒 100，只能在戰鬥中使用，
-　 　　　　　　　　　　　消耗全部飲水（沒有飲水時改為耗去 vapour
-　 　　　　　　　　　　　的效果），脫離戰鬥並進入潛行狀態，同時
-　 　　　　　　　　　　　按上限比例恢復 gin kee sen。
-　 練成等級：20 級
-　 能力提升：之後每級提昇 1 點 gin，1 點 kee，2 點 sen。
-　 　　　　　80 級慧根 +1，靈性 +2。
-　 歷練提昇：練成之後，每升一級，武術造詣 +（等級 × 10）；
-　 　　　　　51 級起另加武學之道 +（等級 - 50）× 10。
+　 　●exert polar-silkworm force：打坐修練。
+　 　●exert heal：恢復氣當前值。
+　 　●exert regenerate：恢復神當前值。
+　 　●exert vapour：暫時提昇冰火雷風四種元素的傷害力。
+　 　●exert ice-shield：消耗全部飲水（沒有飲水時改為耗去 vapour的效果）。
 　 相關參考：help polar-silkworm_force
 
 ◎ 五行迷蹤步（five-steps）
@@ -60,8 +37,4 @@
 　 任務起始：上清道長
 　 特殊能力：
 　 　●無
-　 練成等級：10 級
-　 能力提升：無
-　 歷練提昇：每升一級，武術造詣 +（等級 × 10）；
-　 　　　　　41 級起另加武學之道 +（等級 - 40）× 10。
 　 相關參考：help five-steps
