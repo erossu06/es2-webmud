@@ -16,5 +16,19 @@
 　 　●exert longyeforce：打坐修練。
 　 　●exert refresh：消耗 kee 與少許 kee 最大值。
 　 　●exert darkpower：進入「夜遊神」之境。
-　 　●backstab <目標>：夜遊神之境中偷襲不必慢慢靠近，只判斷一次就出手。
+　 　●backstab <目標>：內功運瑯夷派內功、身在夜遊神之境時，偷襲不必
+　 　　　　　　　　　　 慢慢靠近，下手前只判斷一次；成功率是一般偷襲
+　 　　　　　　　　　　 的八成，得手時威力與一般偷襲相同，被看穿時
+　 　　　　　　　　　　 照一般偷襲失敗處理。只能在戰鬥外使用。
 　 相關參考：help longyeforce
+
+◎ 蝶影幻步（butterfly-steps）
+　 技能種類：閃躲
+　 學習條件：盜賊
+　 任務起始：五堂鎮 葉翔
+　 特殊能力：
+　 　●perform butterfly-steps:hide
+　 　　蝶影幻步 90 起，戰鬥中施展「蝶影迷蹤步」，必定脫離戰鬥並進入
+　 　　潛行狀態；內功要運瑯夷派內功、閃躲要運蝶影幻步（瑯夷派專屬）。
+　 　　脫身後可以接著在夜遊神之境中再次偷襲。
+　 相關參考：help butterfly-steps
