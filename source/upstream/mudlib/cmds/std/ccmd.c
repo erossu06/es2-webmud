@@ -64,9 +64,24 @@ int main(object me, string arg)
 	return notify_fail("請用help ccmd查詢正確的指令格式。\n");
 
     // function 4: nick - change clan nickname
+    // 暱稱顯示在幫派成員列表（clans）裡，最多八個中文字（使用者指示，2026-12-16）。
     if( arg == "nick" ) {
+	int w = 0;
+	if( !me->query("clan/clan_name") )
+	    return notify_fail("你並非幫派成員。\n");
+	if( target == "none" || target == "無" ) {
+	    me->set("clan/nick", "無");
+	    tell_object(me, "你拿掉了自己在幫中的暱稱。\n");
+	    return 1;
+	}
+	if( strsrch(target, "\x1b") != -1 || strsrch(target, "\n") != -1 )
+	    return notify_fail("暱稱裡不能夾帶顏色或換行。\n");
+	foreach( string ch in explode(target, "") )
+	    w += (strlen(ch) > 1) ? 2 : 1;
+	if( w > 16 )
+	    return notify_fail("暱稱太長了﹐最多八個中文字（英文字母算半個）。\n");
 	me->set("clan/nick", target);
-	tell_object(me, "Ok.\n");
+	tell_object(me, "你在幫中的暱稱改為「" + target + "」。\n");
 	return 1 ;
     }
 
@@ -156,7 +171,7 @@ int main(object me, string arg)
 	tell_object(who, HIY"你已經不再是" +
 	    who->query("clan/clan_name") + "的幫眾了。\n"NOR);
 	who->delete("clan/clan_name");
-	who->delete("clan/clan_nick");
+	who->delete("clan/nick");
 	who->delete("clan/clan_level");
 	who->delete("clan/rank");
 	if( obj = present("clan mark", who) )
@@ -306,7 +321,8 @@ write(@HELP
    1. ccmd: 可查詢目前已成立的幫派及負責人
    2. ccmd verify: 補發身分令牌
    3. ccmd leave: 叛幫
-   4. ccmd nick <敘述>: 更改你在幫派的匿稱
+   4. ccmd nick <暱稱>: 更改你在幫派的暱稱（最多八個中文字，
+      會顯示在 clans 成員列表；ccmd nick none 拿掉暱稱）
    5. ccmd join <玩家id>: 申請加入幫派（暫停，幫眾由巫師發放）
 HELP
 	);
