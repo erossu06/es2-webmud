@@ -13,7 +13,7 @@ inherit "/std/martial_art";
 #define SOAR_COST   80      // 精、氣、神各 80（使用者定案，2026-12-16）
 #define QB_FATIGUE  3       // 戰中背刺每次疲勞 +3
 #define QB_MAX_FAT  50      // 疲勞高於 50 不能用
-#define QB_BUSY     3       // 失敗自身停頓 3 回合（對手不反擊，使用者定案）
+#define QB_BUSY     2       // 失敗自身停頓 2 回合（對手不反擊，使用者定案 2026-12-16）
 
 private void create()
 {
