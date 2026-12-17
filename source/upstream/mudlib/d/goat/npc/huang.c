@@ -57,6 +57,12 @@ void attack_on_sight(object ob)
     if( !objectp(ob) || !living(this_object()) || is_fighting(ob) ) return;
     if( environment(ob) != environment() || !environment() ) return;
     if( environment()->query("no_fight") || !ob->visible(this_object()) ) return;
+    // 先試著偷襲，跟土匪檔一樣（使用者指示，2026-12-17）：條件由偷襲指令自己判斷，
+    // 偷襲開始了（進入忙碌）就交給它，不符合條件才直接下殺手。
+    if( !is_busy() && !is_fighting() ) {
+        command("backstab " + ob->query("id"));
+        if( is_busy() || is_fighting(ob) ) return;
+    }
     kill_ob(ob);
 }
 
