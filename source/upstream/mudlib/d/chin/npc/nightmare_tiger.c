@@ -37,6 +37,7 @@ void create()
     set_class("commoner");
     set_level(1);
     set("unit", "頭");
+    set("attitude", "aggressive");   // 看到玩家就下殺手（戰鬥程式處理，見 combatd.c 的 start_aggressive）
     set("long", "一頭身形碩大的斑紋猛虎，額上的王字紋路深得像是刀刻出來的，是青邪山上許多人的惡夢。官府與江湖好手幾番上山討伐都鎩羽而歸，牠的傳說也就越傳越玄。\n");
     set("beast_actions", ({
         ([ "action": "$N一聲咆哮，張開血盆大口往$n的$l咬落", "damage_type": "咬傷" ]),
