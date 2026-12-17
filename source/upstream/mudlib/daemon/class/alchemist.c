@@ -22,7 +22,7 @@ string query_rank(object ob, string politeness)
 }
 
 // 升級門檻（x 種族基數）：江湖歷練 (lv-1)^2x100、法術道行 (lv-16)^2x100、
-// 丹道修養 (lv-1)^2x100、法術修為 (lv-6)^2x100。
+// 丹道修養 (lv-1)^2x100、法術修為 (lv-6)^2x150（照升級試算表；使用者指示，2026-12-17）。
 void set_next_target(object ob, int cur_lv)
 {
     int lv, coef;
@@ -34,7 +34,7 @@ void set_next_target(object ob, int cur_lv)
     ob->set_target_score("survive", sq_from(lv, 1) * 100 * coef / 100);
     ob->set_target_score("magic mastery", sq_from(lv, 16) * 100 * coef / 100);
     ob->set_target_score("alchemy", sq_from(lv, 1) * 100 * coef / 100);
-    ob->set_target_score("magic", sq_from(lv, 6) * 100 * coef / 100);
+    ob->set_target_score("magic", sq_from(lv, 6) * 150 * coef / 100);
 }
 
 void initialize(object ob)
