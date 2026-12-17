@@ -106,7 +106,8 @@ pre.code { font-family: var(--mono); font-size: 0.8rem; background: var(--sunk);
 /* 版面（使用者指示，2026-12-14）：上方整排是地圖，下方左邊房間敘述、右邊人物 */
 .area-grid { display: grid; gap: 16px; }
 .map-box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-width: 0; }
-.map-view { overflow: auto; max-height: 62vh; }
+.map-view { overflow: auto; max-height: calc(62vh - 76px); }
+#main.fit { padding-bottom: 16px; }
 .map-scroll { overflow: visible; }
 .side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; min-width: 0; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 0.8rem; padding: 6px 2px 0; }
@@ -980,9 +981,26 @@ html.embed .tools { padding-top: 10px; }
     const mv = $('.map-view'), keep = mv && state.tab === 'areas' ? [state.area, mv.scrollLeft, mv.scrollTop] : null;
     $('#main').innerHTML = f();
     const mv2 = $('.map-view');
+    fitMap();
     if (keep && mv2 && keep[0] === state.area) { mv2.scrollLeft = keep[1]; mv2.scrollTop = keep[2]; }
     if (hadFocus && $('#q')) { $('#q').focus(); $('#q').setSelectionRange(pos, pos); }
   }
+  // 地圖分頁（使用者指示，2026-12-18）：地圖比原本短約 2 公分；下方的房間敘述與人物最多貼齊畫面底部，
+  // 整頁不出現捲軸。下方內容較長時再把地圖縮短，地圖至少留 160 像素高。手機版上下排，照常捲動。
+  function fitMap() {
+    const mv = $('.map-view'), side = $('.area-grid .side');
+    $('#main').classList.remove('fit');
+    if (!mv || !side) return;
+    mv.style.height = '';
+    $('#main').classList.toggle('fit', window.innerWidth > 760);
+    if (window.innerWidth <= 760) return;
+    const cap = window.innerHeight * 0.62 - 76;
+    const top = mv.getBoundingClientRect().top + window.scrollY;
+    const below = side.getBoundingClientRect().bottom - mv.getBoundingClientRect().bottom;
+    const room = window.innerHeight - top - below - 16;   // 16：#main.fit 的下方留白
+    mv.style.height = Math.max(160, Math.min(cap, room, mv.scrollHeight)) + 'px';
+  }
+  window.addEventListener('resize', fitMap);
   // 注音等輸入法組字時不重繪，組字完成再搜尋。
   function onSearch(e) { if (e.target.id !== 'q' || e.isComposing) return; state.q = e.target.value; state.open = null; render(); }
   document.addEventListener('input', onSearch);
