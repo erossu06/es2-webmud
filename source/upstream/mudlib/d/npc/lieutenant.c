@@ -10,7 +10,7 @@ void create()
     set_name("武官", "lieutenant" );
     set_race("human");
     set_class("soldier");
-    set_level(25);
+    set_level(30);
 
     set_skill("twohanded sword", 80);
     set_skill("blade", 60);
