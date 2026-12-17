@@ -2,7 +2,7 @@
 
 #include <npc.h>
 
-inherit F_BANDIT;
+inherit F_ROGUE;
 
 void create()
 {

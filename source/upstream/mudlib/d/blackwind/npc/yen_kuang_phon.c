@@ -8,7 +8,7 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 舊站區域：黑風寨；房間：黑風寨大廳。
 */
 inherit "/custom/legacy_npc/legacy_npc";
-inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
+inherit "/feature/npc/bandit.c";   // 土匪檔（F_BANDIT）：預設主動攻擊，殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -28,7 +28,6 @@ void create()
         "逐出師門, 但因為其天資聰穎早已習得封山武功精髓, 加上長年\n"
         "自行修練, 已經到了爐火純青的地步。\n");
     set("custom_faction", "fighter.fonxan");   // 封山派（docs/martial_arts/門派武功對照表.md）
-    set("attitude", "aggressive");   // 看到玩家就下殺手
     set_power("A");
     setup();
     foreach( string st in ({ "gin", "kee" }) ) {

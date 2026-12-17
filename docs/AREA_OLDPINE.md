@@ -61,7 +61,7 @@
 | 野鹿、老鼠、松鼠、土狼、凶暴的野熊、小黑熊、大黑熊 | `npc/*.c` | 見上方強度表；凶暴的野熊身上帶一團肉塊 |
 | 山羊 | `npc/goat.c` | 野獸強度 2，不主動攻擊（2026-10-24 新增，草叢 grass2 與百花村山腰上各 3 隻）；土狼目前沒有放在任何房間 |
 
-戰場功勳以 `set("bounty", ([ "military service": N ]))` 設定，由 `CHAR_D->make_corpse()` 發給擊殺者。原本 `std/char/npc.c` 的 `die()` 也會再發一次，造成兩倍，已移除。（2026-12-17 起改由土匪檔 `/feature/npc/outlaw.c` 依等級計算，不再逐隻設定，見 `docs/BANDIT_MERIT.md`。）
+戰場功勳以 `set("bounty", ([ "military service": N ]))` 設定，由 `CHAR_D->make_corpse()` 發給擊殺者。原本 `std/char/npc.c` 的 `die()` 也會再發一次，造成兩倍，已移除。（2026-12-17 起改由土匪檔 `/feature/npc/bandit.c` 依等級計算，不再逐隻設定，見 `docs/BANDIT_MERIT.md`。）
 
 ## 新物品（d/oldpine/obj）
 

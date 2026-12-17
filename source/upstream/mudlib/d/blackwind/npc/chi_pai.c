@@ -4,7 +4,7 @@
 #include <room.h>
 #include <npc.h>
 inherit F_FIGHTER;
-inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
+inherit F_BANDIT;   // 土匪檔：預設主動攻擊，殺死的軍人得到戰場功勳
 
 // 有人從寨門進來，季佩就叫人把寨門關上（舊站紀錄：關著的時候出口只剩 north）。
 void init()

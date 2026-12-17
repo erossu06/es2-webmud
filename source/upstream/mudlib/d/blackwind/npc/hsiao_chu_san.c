@@ -7,7 +7,7 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 使用者指示不主動攻擊。區域文件見 docs/AREA_BLACKWIND.md。
 */
 inherit "/custom/legacy_npc/legacy_npc";
-inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
+inherit "/feature/npc/bandit.c";   // 土匪檔（F_BANDIT）：預設主動攻擊，殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -24,6 +24,7 @@ void create()
         "同意, 若未經許可偷學習武功, 通常命運是相當悲慘的, 他同時也是\n"
         "黑風寨中高手之一, 所以整個山寨的人也都很怕他。\n");
     set_power("B");
+    set("attitude", "peaceful");   // 不主動攻擊（土匪檔預設主動攻擊，使用者指示 2026-12-17）
     setup();
     carry_object("/custom/weapon/sword/hero_sword")->wield();   // 英雄劍
     carry_object("/custom/armor/armor/iron_armor")->wear();   // 鐵戰甲

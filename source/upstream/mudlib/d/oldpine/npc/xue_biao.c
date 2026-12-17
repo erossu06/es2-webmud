@@ -3,7 +3,7 @@
 #include <npc.h>
 
 inherit F_FIGHTER;
-inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
+inherit F_BANDIT;   // 土匪檔：預設主動攻擊，殺死的軍人得到戰場功勳
 
 
 // 看到玩家就下殺手（kill），玩家昏倒後也會繼續攻擊直到死亡。
@@ -23,7 +23,6 @@ void create()
 LONG
     );
     set_power("B");
-    set("attitude", "aggressive");   // 看到玩家就下殺手（戰鬥程式處理，見 combatd.c 的 start_aggressive）
     setup();
     carry_object("/d/npc/obj/coarse_cloth")->wear();
     carry_object("/obj/area/obj/glaive")->wield();

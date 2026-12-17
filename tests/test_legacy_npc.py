@@ -43,7 +43,9 @@ def test_npc_settings_follow_list():
         assert f'set_class("{CLASS[cls.strip()]}");' in s, f
         assert f'set_level({lv});' in s, f
         assert f'set_power("{tier}");' in s, f
-        assert ('set("attitude", "aggressive");' in s) == ('主動攻擊' in beh), f
+        # 土匪檔（F_BANDIT）預設主動攻擊，不主動的土匪另設 peaceful（使用者指示，2026-12-17）。
+        bandit = 'inherit "/feature/npc/bandit.c";' in s and 'set("attitude", "peaceful");' not in s
+        assert ('set("attitude", "aggressive");' in s or bandit) == ('主動攻擊' in beh), f
         assert ('set("legacy_patrol", 1);' in s) == ('巡邏' in beh), f
         assert 'set_skill(' not in s or name.strip() in ('馬鍾聖', '軒轅劍月', '孟驚鴻', '吳長貴', '於蘭兼毅', '程槐', '正閒道長', '張霸', '利丰華'), f   # 利丰華：隱教三套武功與潛行（使用者定案，2026-12-16）；張霸：瘋虎刀法與瘋虎功 200（使用者指示，2026-12-13）；這七位另外設了技能（程槐：玄冰烈焰斧，2026-11-18；正閒道長：引神篇，2026-12-11）（各檔案內有註明來源）
         assert 'set_attr(' not in s or name.strip() in ('劉乙忘玄', '正閒道長', '張霸'), f   # 張霸膽識 45、力量 40、根骨 60（2026-12-13）； 劉乙忘玄根骨 60（使用者指示，2026-11-19）；正閒道長靈性 45、根骨 50（2026-12-10）

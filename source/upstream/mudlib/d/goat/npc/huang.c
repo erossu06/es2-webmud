@@ -5,7 +5,7 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 「舊有 NPC 待製作清單」（2026-10-15）。
 舊站區域：隱教；房間：山洞峭壁前。2026-12-16 放進野羊山（docs/AREA_GOAT.md），
 只在山洞峭壁前與兩段小路（/d/goat/cliff、wpath2、wpath1）之間走動，看到玩家就
-主動出手（使用者定案）；同為隱教弟子的不出手。
+主動出手（使用者定案）；盜賊（不分門派，含隱教、瑯夷派）不出手（使用者指示，2026-12-17）。
 */
 inherit "/custom/legacy_npc/legacy_npc";
 
@@ -44,7 +44,7 @@ void init()
     object ob = this_player();
 
     ::init();
-    if( objectp(ob) && userp(ob) && ob->query("custom_faction") != "thief.yin"
+    if( objectp(ob) && userp(ob) && ob->query_class() != "thief"
     &&  living(this_object()) && !is_fighting(ob)
     &&  environment() && !environment()->query("no_fight") && visible(ob) )
         kill_ob(ob);

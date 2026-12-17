@@ -4,7 +4,7 @@ author: Annihilator <taedlar@gmail.com>
 ---*/
 #include <npc.h>
 
-inherit F_BANDIT;
+inherit F_ROGUE;
 
 private void
 create()

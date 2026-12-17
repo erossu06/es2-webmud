@@ -30,7 +30,7 @@
 
 ## 三、入侵者
 
-力道以 `set_power()` 設定；「戰場功勳」以 `set("bounty", ([ "military service": N ]))` 設定（照老松林土匪的寫法，見 `AREA_OLDPINE.md`）。（2026-12-17 起改由土匪檔 `/feature/npc/outlaw.c` 依等級計算，不再逐隻設定，見 `docs/BANDIT_MERIT.md`。）
+力道以 `set_power()` 設定；「戰場功勳」以 `set("bounty", ([ "military service": N ]))` 設定（照老松林土匪的寫法，見 `AREA_OLDPINE.md`）。（2026-12-17 起改由土匪檔 `/feature/npc/bandit.c` 依等級計算，不再逐隻設定，見 `docs/BANDIT_MERIT.md`。）
 所有入侵者都是人類，**不能離開李家村**（移動時擋掉通往村外的出口：`gate_w` 以西、其他村門以外）。
 
 | 名字 | 年齡 | 職業 | 武功 | 戰場功勳 | 等級 | 強度 |

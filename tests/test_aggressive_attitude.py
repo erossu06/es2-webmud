@@ -25,7 +25,7 @@ def test_start_aggressive_always_attacks():
 
 
 def test_no_npc_writes_own_aggression():
-    # 除了黃十四娘（不打陰風門弟子）之外，NPC 不再自己在 init() 裡下殺手，也不再用 legacy_aggressive。
+    # 除了黃十四娘（不打盜賊）之外，NPC 不再自己在 init() 裡下殺手，也不再用 legacy_aggressive。
     for p in list((MUD / 'd').rglob('*.c')) + list((MUD / 'custom').rglob('*.c')):
         s = p.read_text(encoding='utf-8', errors='ignore')
         assert 'legacy_aggressive' not in s, p

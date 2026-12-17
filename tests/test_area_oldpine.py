@@ -78,12 +78,13 @@ def test_command_exits_and_inn():
 
 
 def test_bandit_bounty_and_aggression():
-    # 土匪、徐彪看到玩家就下殺手；土匪嘍囉不主動攻擊。
+    # 土匪、土匪嘍囉、徐彪看到玩家就下殺手。
     # 戰場功勳改由土匪檔依等級計算（使用者指示，2026-12-17），不再逐隻設 bounty。
-    for f, aggro in [('bandit', True), ('bandit_minion', False), ('xue_biao', True)]:
+    for f in ('bandit', 'bandit_minion', 'xue_biao'):
         s = read(O / 'npc' / (f + '.c'))
-        assert 'inherit "/feature/npc/outlaw.c";' in s and '"military service"' not in s, f
-        assert ('set("attitude", "aggressive");' in s) == aggro, f
+        assert 'inherit F_BANDIT;' in s and '"military service"' not in s, f
+        # 土匪檔預設主動攻擊（使用者指示，2026-12-17），土匪嘍囉也會出手。
+        assert 'set("attitude", "peaceful");' not in s, f
         assert 'kill_ob(ob);' not in s, f
     # 懸賞只由 CHAR_D->make_corpse() 發一次。
     die = read(MUD / 'std/char/npc.c').split('void\ndie()', 1)[1].split('\n}', 1)[0]
