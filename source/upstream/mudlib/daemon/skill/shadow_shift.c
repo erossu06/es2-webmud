@@ -11,7 +11,7 @@ inherit "/std/martial_art";
 
 #define FACTION   "thief.yin"
 #define ENTRY     10        // 練成等級
-#define BONUS_LV  100       // 身法 +1、根骨 +1、神上限 +30（只給一次）
+#define BONUS_LV  100       // 機敏 +1、根骨 +1、神上限 +30（只給一次）
 #define FADE_LV   120       // 無影千重
 #define FADE_COST 100       // 精、神各 100（使用者定案，2026-12-16）
 #define FADE_TICK 60        // 持續 60 tick（一 tick 兩秒）
@@ -73,7 +73,7 @@ void skill_completed(object me, string skill)
 }
 
 /* 練成之後每升一級精、氣、神上限 +2／+2／+1；
- * 100 級：身法 +1、根骨 +1、神上限 +30（只給一次）。 */
+ * 100 級：機敏 +1、根骨 +1、神上限 +30（只給一次）。 */
 void skill_advanced(object me, string skill)
 {
     int lv;

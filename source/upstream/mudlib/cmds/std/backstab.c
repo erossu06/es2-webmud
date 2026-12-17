@@ -67,9 +67,12 @@ int main(object me, string arg)
 
         if( !mapp(weapon) || !sizeof(weapon) ) skill = "unarmed";
         else {
+            // 拿兵器時：主手一定要是匕首，副手只能空著或也拿匕首，
+            // 不能拿其他兵器（使用者指示，2026-12-17）。
             skill = "dagger";
-            if( !objectp(weapon["dagger"]) )
-                return notify_fail("你只能以空手或匕首類武器進行偷襲。\n");
+            if( !objectp(weapon["dagger"])
+            ||  sizeof(keys(weapon) - ({ "dagger", "secondhand dagger" })) )
+                return notify_fail("你只能空手，或主手持匕首、副手空著或也持匕首，才能進行偷襲。\n");
         }
         if( ! me->skill_mapped(skill) )
             return notify_fail("你必須 enable 你的攻擊技能。\n");
@@ -249,7 +252,9 @@ int help()
 失敗也會讓你付出不少代價。
 
 偷襲的成功率主要跟你的「偷襲暗算技倆」這個技能有關，而傷害力則受此一技
-能與「殺手本能」的影響，偷襲時只能空手，或使用匕首等短兵刃。
+能與「殺手本能」的影響。
+
+偷襲時只能空手，或要裝備匕首類武器：主手持匕首，副手空著或也持匕首。
 TEXT
     );
         return 1;

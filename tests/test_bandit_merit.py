@@ -81,6 +81,7 @@ def test_rogue_renamed():
 
 def test_huang_spares_thieves():
     s = read(MUD / 'd/goat/npc/huang.c')
+    assert 'command("backstab " + ob->query("id"));' in s   # 先試偷襲（2026-12-17）
     assert 'ob->query_class() != "thief"' in s and 'query("custom_faction") != "thief.yin"' not in s
 
 
@@ -96,3 +97,16 @@ def test_lee_raid_starter_merit():
     # 不是軍人改得聲望。
     assert '#define STARTER_FAME  1500' in s
     assert 'query_class() == "soldier"' in r and 'gain_score("reputation", STARTER_FAME)' in r
+
+
+def test_bandit_backstab_first():
+    # 主動攻擊時符合偷襲條件就先偷襲，不符合才直接下殺手（使用者指示，2026-12-17）。
+    c = read(MUD / 'adm/daemons/combatd.c')
+    body = c.split('start_aggressive (object me, object obj)', 1)[1].split('\n}', 1)[0]
+    hook = 'if( function_exists("aggressive_attack", me) && me->aggressive_attack(obj) ) return;'
+    assert hook in body and body.index(hook) < body.index('message_vision') < body.index('me->kill_ob(obj);')
+    s = read(MUD / 'feature/npc/bandit.c')
+    f = s.split('aggressive_attack(object ob)\n', 1)[1].split('\n}', 1)[0]
+    # 不必練過偷襲暗算（使用者指示，2026-12-17）。
+    assert 'query_skill' not in f and 'command("backstab " + ob->query("id"));' in f
+    assert 'return this_object()->is_busy() || is_fighting(ob);' in f

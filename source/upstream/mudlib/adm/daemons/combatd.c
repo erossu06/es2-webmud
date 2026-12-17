@@ -669,6 +669,10 @@ start_aggressive (object me, object obj)
     ||  obj->query("life_form") == "ghost"	// Only kill living -Dragoon
     )   return;
 
+    // 人物自己有別的出手方式就交給它（使用者指示，2026-12-17），例如土匪檔
+    // （/feature/npc/bandit.c）符合偷襲條件時先偷襲；它傳回 0 才照下面直接下殺手。
+    if( function_exists("aggressive_attack", me) && me->aggressive_attack(obj) ) return;
+
     /* 讓阿修羅族遇到其他玩家時﹐只打攻勢比自己強的 */
 //  好像設反了?? 先取消 -dragoon
 //    if( userp(me) && userp(obj) 

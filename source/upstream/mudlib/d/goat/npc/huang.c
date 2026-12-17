@@ -33,21 +33,37 @@ void create()
     carry_object("/custom/armor/feet/soft_leather_boots")->wear();   // 軟皮靴
     carry_object("/custom/armor/armor/shapeless_heartguard")->wear();   // 無形心鏡
     carry_object("/custom/armor/cloth/black_robe")->wear();   // 黑袍
-    carry_object("/custom/weapon/dagger/dire_spike")->wield();   // 椎心刺
+    // 兩把椎心刺，主手與副手各一（使用者指示，2026-12-17）。
+    carry_object("/custom/weapon/dagger/dire_spike")->wield("dagger");              // 椎心刺（主手）
+    carry_object("/custom/weapon/dagger/dire_spike")->wield("secondhand dagger");   // 椎心刺（副手）
     carry_object("/custom/armor/neck/dark_necklace")->wear();   // 闇之項鏈
     if( clonep() ) call_out("wander", WANDER_INTERVAL);
 }
 
 // 看到玩家就下殺手，同門的隱教弟子例外。
+// 見面時（init）先不出手，等玩家看完房間再動手：init() 在玩家移動途中就會被呼叫，
+// 那時房間敘述還沒顯示（使用者回報，2026-12-17）。與系統主動攻擊一樣延後一下。
 void init()
 {
     object ob = this_player();
 
     ::init();
-    if( objectp(ob) && userp(ob) && ob->query_class() != "thief"
-    &&  living(this_object()) && !is_fighting(ob)
-    &&  environment() && !environment()->query("no_fight") && visible(ob) )
-        kill_ob(ob);
+    if( objectp(ob) && userp(ob) && ob->query_class() != "thief" )
+        call_out("attack_on_sight", 1, ob);
+}
+
+void attack_on_sight(object ob)
+{
+    if( !objectp(ob) || !living(this_object()) || is_fighting(ob) ) return;
+    if( environment(ob) != environment() || !environment() ) return;
+    if( environment()->query("no_fight") || !ob->visible(this_object()) ) return;
+    // 先試著偷襲，跟土匪檔一樣（使用者指示，2026-12-17）：條件由偷襲指令自己判斷，
+    // 偷襲開始了（進入忙碌）就交給它，不符合條件才直接下殺手。
+    if( !is_busy() && !is_fighting() ) {
+        command("backstab " + ob->query("id"));
+        if( is_busy() || is_fighting(ob) ) return;
+    }
+    kill_ob(ob);
 }
 
 void wander()

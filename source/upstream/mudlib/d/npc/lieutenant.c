@@ -19,7 +19,7 @@ void create()
     set("long", "這是一名指揮官兵的武官﹐他們通常是軍人中出類拔萃的佼佼者。\n");
     set("vendetta_mark", "authority");
     set("bounty/martial art", 250);
-    set("bounty/martial mastery", 150);
+    // 武學之道只給武者，改在 killed_by() 發（使用者指示，2026-12-17）。
     set_power("B");
     setup();
     carry_object( STOCK_ARMOR("cloth") )->wear();
@@ -27,6 +27,17 @@ void create()
     carry_object("/d/npc/obj/helmet")->wear();
     carry_object("/d/npc/obj/clothboot")->wear();
     carry_object( STOCK_WEAPON("broadsword") )->wield();
+}
+
+// 被殺時的處理：先保留官兵檔的部分（盜賊得黑道聲望），
+// 再給武者 150 點武學之道；其他職業不給（使用者指示，2026-12-17）。
+void
+killed_by(object killer, object corpse)
+{
+    ::killed_by(killer, corpse);
+    if( !objectp(killer) || killer == this_object() ) return;
+    if( killer->query_class() == "fighter" )
+        killer->gain_score("martial mastery", 150);
 }
 
 int accept_fight(object ob)
