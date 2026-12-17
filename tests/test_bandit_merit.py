@@ -81,6 +81,7 @@ def test_rogue_renamed():
 
 def test_huang_spares_thieves():
     s = read(MUD / 'd/goat/npc/huang.c')
+    assert 'command("backstab " + ob->query("id"));' in s   # 先試偷襲（2026-12-17）
     assert 'ob->query_class() != "thief"' in s and 'query("custom_faction") != "thief.yin"' not in s
 
 
