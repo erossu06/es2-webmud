@@ -18,7 +18,6 @@
 // 由 adm/daemons/chard.c 在人物被殺時呼叫 killed_by()。設計見 docs/BANDIT_MERIT.md、docs/AGGRESSIVE_NPC.md。
 
 int query_level();
-varargs int query_skill(string skill, int raw);
 varargs int is_fighting(object ob);
 
 // 預設主動攻擊：用全域變數的初始值設定，物件一建立、create() 執行之前就生效，
@@ -34,14 +33,14 @@ private int set_bandit_attitude()
 static int bandit_attitude_set = set_bandit_attitude();
 
 // 主動攻擊時先試著偷襲（使用者指示，2026-12-17）：由戰鬥程式的 start_aggressive() 呼叫。
-// 會偷襲暗算（backstab 技能有練）的土匪，直接下偷襲指令；武器、疲勞、是否在戰鬥中等條件
+// 土匪一律先下偷襲指令，不必練過偷襲暗算（使用者指示，2026-12-17）；武器、疲勞、是否在戰鬥中等條件
 // 一律交給偷襲指令（cmds/std/backstab.c）自己判斷，這裡不重寫一份。
 // 指令開始偷襲（土匪進入忙碌）或已經動起手來就傳回 1；不符合條件、指令沒動作就傳回 0，
 // 由戰鬥程式照常直接下殺手。
 int
 aggressive_attack(object ob)
 {
-    if( !objectp(ob) || query_skill("backstab", 1) < 1 ) return 0;
+    if( !objectp(ob) ) return 0;
     if( this_object()->is_busy() || is_fighting() ) return 0;
 
     command("backstab " + ob->query("id"));

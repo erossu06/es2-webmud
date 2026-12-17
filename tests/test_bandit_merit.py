@@ -106,5 +106,6 @@ def test_bandit_backstab_first():
     assert hook in body and body.index(hook) < body.index('message_vision') < body.index('me->kill_ob(obj);')
     s = read(MUD / 'feature/npc/bandit.c')
     f = s.split('aggressive_attack(object ob)\n', 1)[1].split('\n}', 1)[0]
-    assert 'query_skill("backstab", 1) < 1' in f and 'command("backstab " + ob->query("id"));' in f
+    # 不必練過偷襲暗算（使用者指示，2026-12-17）。
+    assert 'query_skill' not in f and 'command("backstab " + ob->query("id"));' in f
     assert 'return this_object()->is_busy() || is_fighting(ob);' in f

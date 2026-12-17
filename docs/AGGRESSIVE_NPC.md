@@ -18,7 +18,7 @@
 
 - `start_aggressive()` 出手前，人物如果有 `aggressive_attack(玩家)` 就先交給它；它傳回 1 表示已經用自己的方式出手，
   傳回 0 才照常撲上去下殺手。
-- 土匪檔（`/feature/npc/bandit.c`）的 `aggressive_attack()`：偷襲暗算（backstab）有練的土匪，直接下偷襲指令；
+- 土匪檔（`/feature/npc/bandit.c`）的 `aggressive_attack()`：土匪一律先下偷襲指令，不必練過偷襲暗算（backstab）；
   武器（空手或匕首）、疲勞、是否在戰鬥中等條件都由偷襲指令 `cmds/std/backstab.c` 自己判斷，不另寫一份。
   偷襲開始（土匪進入忙碌）或已經動手就算出手；不符合條件時才直接下殺手。
 - 偷襲時不顯示「撲了過來」的敘述，玩家只會在被發現或被偷襲得手時看到。
