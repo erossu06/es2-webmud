@@ -822,7 +822,7 @@ html.embed .tools { padding-top: 10px; }
     const none = '<p style="margin:0">這一級不需要任何經驗。</p>';
     return `<h3>升到下一級（${next} 級）</h3>${nextRows.length ? levelTable(['項目', `升到 ${next} 級的累積需求`], nextRows) : none}
       <h3>升到目標等級（${lv} 級）</h3>${tgRows.length ? levelTable(['項目', '累積需求', `從 ${cur} 級起尚需`], tgRows) : none}
-      <p class="hint" style="margin:0">種族基數 ${R.base}%。數字是整個人生累積的點數，不是每一級重新計算；「尚需」是從剛升上 ${cur} 級算起，已經多累積的部分要再扣掉。</p>`;
+      <p class="hint" style="margin:0">種族係數 ${R.base}%。數字是整個人生累積的點數，不是每一級重新計算；「尚需」是從剛升上 ${cur} 級算起，已經多累積的部分要再扣掉。</p>`;
   }
   function renderLevel() {
     const { R, C, cap } = levelFix();
