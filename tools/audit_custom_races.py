@@ -33,8 +33,8 @@ checks={
      {'human':100,'avatar':100,'blackteeth':120,'yenhold':115,'jiaojao':95,'woochan':100,'dingling':95,'headless':160,'rainner':100,'malik':150,'yaksa':140,'ashura':180}.items()),
  'score_base_used_by_classes': all('query("commoner_score_base")' in c for c in (soldier, taoist)) and 'query("commoner_score_base")' in read('include/class_level.h') and all('* coef / 100' in c for c in newcls.values()),
  'class_level_formulas': all(x in newcls['fighter'] for x in ['"combat", sq_from(lv, 1) * 150','"martial art", sq_from(lv, 1) * 150','"martial mastery", sq_from(lv, 10) * 100','grow_stats(ob, 4, 2, 8,'])
-     and all(x in newcls['thief'] for x in ['"survive", lin_from(lv, 1) * 100','"combat", sq_from(lv, 1) * 100','"thievery", sq_from(lv, 1) * 100','"negative fame", lin_from(lv, 31) * 100','grow_stats(ob, 2, 4, 8,'])
-     and all(x in newcls['alchemist'] for x in ['"survive", sq_from(lv, 1) * 100','"magic mastery", sq_from(lv, 16) * 100','"alchemy", sq_from(lv, 1) * 100','"magic", sq_from(lv, 6) * 100','grow_stats(ob, 4, 4, 4,'])
+     and all(x in newcls['thief'] for x in ['"survive", sq_from(lv, 1) * 100','"combat", sq_from(lv, 10) * 100','"thievery", sq_from(lv, 1) * 100','"negative fame", sq_from(lv, 10) * 100','grow_stats(ob, 2, 4, 8,'])
+     and all(x in newcls['alchemist'] for x in ['"survive", sq_from(lv, 1) * 100','"magic mastery", sq_from(lv, 16) * 100','"alchemy", sq_from(lv, 1) * 100','"magic", sq_from(lv, 6) * 150','grow_stats(ob, 4, 4, 4,'])
      and all(x in newcls['scholar'] for x in ['"survive", sq_from(lv, 1) * 100','"combat", sq_from(lv, 1) * 100','"literature", sq_from(lv, 1) * 50','"literature mastery", sq_from(lv, 10) * 50','"reputation", sq_from(lv, 10) * 50','grow_stats(ob, 5, 3, 3,'])
      and all(x in newcls['monk'] for x in ['"survive", sq_from(lv, 1) * 100','"buddhology", sq_from(lv, 1) * 100','"cultivation", sq_from(lv, 10) * 100','"literature", sq_from(lv, 10) * 100','"reputation", sq_from(lv, 30) * 100','grow_stats(ob, 6, 6, 6,']),
  'class_targets_refreshed_at_login': 'CLASS_D(ob->query_class())->initialize (ob);' in chard,

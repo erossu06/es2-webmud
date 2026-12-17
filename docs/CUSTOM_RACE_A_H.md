@@ -167,8 +167,8 @@ On level-up, gin / kee / sen maximums grow by dex / con / spi divided by the cla
 | Class | Thresholds (x 基數) | gin / kee / sen growth |
 |---|---|---|
 | 武者 fighter | 實戰經驗 combat (lv-1)^2x150, 武術造詣 martial art (lv-1)^2x150, 武學之道 martial mastery (lv-10)^2x100 | dex/4, con/2, spi/8 |
-| 盜賊 thief | 江湖歷練 survive (lv-1)x100, 實戰經驗 combat (lv-1)^2x100, 偷盜伎倆 thievery (lv-1)^2x100, 黑道聲望 negative fame (lv-10)^2x100 | dex/2, con/4, spi/8 |
-| 方士 alchemist | 江湖歷練 survive (lv-1)^2x100, 法術道行 magic mastery (lv-16)^2x100, 丹道修養 alchemy (lv-1)^2x100, 法術修為 magic (lv-6)^2x100 | dex/4, con/4, spi/4 |
+| 盜賊 thief | 江湖歷練 survive (lv-1)^2x100, 實戰經驗 combat (lv-10)^2x100, 偷盜伎倆 thievery (lv-1)^2x100, 黑道聲望 negative fame (lv-10)^2x100（偷窺能力 peek ability (lv-1)^2x50 已寫好但暫不列入） | dex/2, con/4, spi/8 |
+| 方士 alchemist | 江湖歷練 survive (lv-1)^2x100, 法術道行 magic mastery (lv-16)^2x100, 丹道修養 alchemy (lv-1)^2x100, 法術修為 magic (lv-6)^2x150 | dex/4, con/4, spi/4 |
 | 書生 scholar | 江湖歷練 survive (lv-1)^2x100, 實戰經驗 combat (lv-1)^2x100, 文書能力 literature (lv-1)^2x50, 文學造詣 literature mastery (lv-10)^2x50, 聲望 reputation (lv-10)^2x50 | dex/5, con/3, spi/3 |
 | 和尚 monk | 江湖歷練 survive (lv-1)^2x100, 佛學修為 buddhology (lv-1)^2x100, 禪定修養 cultivation (lv-10)^2x100, 文書能力 literature (lv-10)^2x100, 聲望 reputation (lv-30)^2x100 | dex/6, con/6, spi/6 |
 | 平民 commoner | 江湖歷練 survive (lv-1)^2x100 | none (user decision, 2026-10-20) |
