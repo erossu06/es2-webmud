@@ -61,14 +61,22 @@ void create()
 }
 
 // 跟玩家見面就催動瘋虎強盛勢。
+// 見到玩家就催動瘋虎功。延後一下再催，讓玩家先看到房間敘述：init() 在玩家移動途中就會被呼叫，
+// 那時房間敘述還沒顯示（使用者回報，2026-12-17）。
 void init()
 {
     object ob = this_player();
 
     ::init();
-    if( objectp(ob) && userp(ob) && living(this_object()) && visible(ob)
-    &&  !query_temp("tiger_force/powerup") )
-        exert_function("powerup");
+    if( objectp(ob) && userp(ob) )
+        call_out("powerup_on_sight", 1, ob);
+}
+
+void powerup_on_sight(object ob)
+{
+    if( !objectp(ob) || !living(this_object()) || environment(ob) != environment() ) return;
+    if( !ob->visible(this_object()) || query_temp("tiger_force/powerup") ) return;
+    exert_function("powerup");
 }
 
 // 被玩家打死：先留遺言，再橫刀自刎（取代一般的死亡訊息），屍體旁掉出張霸的人頭。

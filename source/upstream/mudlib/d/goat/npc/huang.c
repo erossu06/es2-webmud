@@ -39,15 +39,23 @@ void create()
 }
 
 // 看到玩家就下殺手，同門的隱教弟子例外。
+// 見面時（init）先不出手，等玩家看完房間再動手：init() 在玩家移動途中就會被呼叫，
+// 那時房間敘述還沒顯示（使用者回報，2026-12-17）。與系統主動攻擊一樣延後一下。
 void init()
 {
     object ob = this_player();
 
     ::init();
-    if( objectp(ob) && userp(ob) && ob->query_class() != "thief"
-    &&  living(this_object()) && !is_fighting(ob)
-    &&  environment() && !environment()->query("no_fight") && visible(ob) )
-        kill_ob(ob);
+    if( objectp(ob) && userp(ob) && ob->query_class() != "thief" )
+        call_out("attack_on_sight", 1, ob);
+}
+
+void attack_on_sight(object ob)
+{
+    if( !objectp(ob) || !living(this_object()) || is_fighting(ob) ) return;
+    if( environment(ob) != environment() || !environment() ) return;
+    if( environment()->query("no_fight") || !ob->visible(this_object()) ) return;
+    kill_ob(ob);
 }
 
 void wander()
