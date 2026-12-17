@@ -7,6 +7,7 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 尚未製作的裝備（先空著）：太陽巨神劍(Sun colosus sword)。
 */
 inherit "/custom/legacy_npc/legacy_npc";
+inherit "/feature/npc/soldier.c";   // 官兵：被殺時求援、同伴互助、官府記仇標記（2026-12-17）；legacy_npc 已帶進 npc.h，所以寫路徑
 
 void create()
 {
@@ -25,4 +26,16 @@ void create()
     setup();
     carry_object("/d/npc/obj/ring_of_mighty_lord")->wear();   // 霸王指環
     carry_object("/d/npc/obj/steel_armor")->wear();   // 精鋼戰甲
+}
+
+// 繼承官兵檔但不主動追殺有官府記號的人（使用者指示，2026-12-17）。
+void init()
+{
+    mixed mark = query("vendetta_mark");
+
+    // 不追殺殺過官兵的人（使用者指示，2026-12-17）：系統在見面時（init）依記仇標記出手，
+    // 這段期間暫時拿掉標記；標記本身保留，被殺時兇手照樣會被記仇。
+    delete("vendetta_mark");
+    ::init();
+    set("vendetta_mark", mark);
 }

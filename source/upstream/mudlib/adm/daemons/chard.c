@@ -293,6 +293,11 @@ varargs object make_corpse (object victim, object killer) {
             foreach(score, amount in bounty)
                 killer->gain_score(score, amount);
 
+        // 被殺的人物自己的處理（使用者同意，2026-12-17）：人物有 killed_by() 就交給它，
+        // 例如官兵檔（/feature/npc/soldier.c）讓盜賊得到黑道聲望。
+        if( function_exists("killed_by", victim) )
+            victim->killed_by(killer, corpse);
+
         // Finally, let class daemon check this kill.
         CLASS_D(killer->query_class())->kill_check(killer, victim, corpse);
     }        

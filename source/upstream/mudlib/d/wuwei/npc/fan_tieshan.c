@@ -6,6 +6,7 @@
 #include "/d/wuwei/wuwei.h"
 
 inherit F_VILLAGER;
+inherit F_SOLDIER;   // 官兵：被殺時求援、同伴互助、官府記仇標記（2026-12-17）
 
 #define TALLY_COUNT 10
 
@@ -135,4 +136,16 @@ int accept_object(object who, object ob)
 void destroy_item(object ob)
 {
     if( objectp(ob) ) destruct(ob);
+}
+
+// 繼承官兵檔但不主動追殺有官府記號的人（使用者指示，2026-12-17）。
+void init()
+{
+    mixed mark = query("vendetta_mark");
+
+    // 不追殺殺過官兵的人（使用者指示，2026-12-17）：系統在見面時（init）依記仇標記出手，
+    // 這段期間暫時拿掉標記；標記本身保留，被殺時兇手照樣會被記仇。
+    delete("vendetta_mark");
+    ::init();
+    set("vendetta_mark", mark);
 }
