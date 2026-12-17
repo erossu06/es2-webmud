@@ -25,6 +25,7 @@ inherit F_SAVE;
 #define SIGNAL_RANGE 11        // 再隨機加 0～10 tick
 #define SPARE_STEP   15        // 村裡每多一位玩家，村民被放過的機率增加多少 %
 #define SPARE_MAX    90
+#define STARTER_MERIT 1500     // 事件結束時，開啟者額外得到的戰場功勳（使用者指示，2026-12-17；只有軍人拿得到）
 
 #define BOSSES  ({ "/d/lee/npc/hsi_men_chih", "/d/lee/npc/ou_yang_chien", \
                    "/d/lee/npc/gong_sun_gui", "/d/lee/npc/si_ma_chiang" })
@@ -46,8 +47,10 @@ static object scout;                  // 正在等錢的探子
 static object *invaders = ({});
 static int signaled = 0;              // 這一場的煙火放了沒
 static int event_id = 0;              // 每一場不同，給村民記「這場我決定過了」用
+static string reward_who = "";        // 剛結束那一場的開啟者，收尾廣播完再發戰場功勳
 
 void finish();
+void reward_starter();
 
 void create()
 {
@@ -250,6 +253,7 @@ void finish()
 {
     if( state != ST_RAID ) return;
     state = ST_IDLE;
+    reward_who = cur_who;
     cur_who = "";
     invaders = ({});
     remove_call_out("watch");
@@ -273,4 +277,20 @@ void finish_2()
 void finish_3()
 {
     message("system", HIY "李家村漸漸地又恢復了平靜......\n" NOR, in_game_users());
+    reward_starter();
+}
+
+// 開啟者額外得到戰場功勳（使用者指示，2026-12-17）：事件結束時發給這一場的開啟者，
+// 不必待在李家村；不在線上就不發。只有軍人拿得到（feature/char/score.c 的 gain_score() 擋掉其他職業），
+// 所以也只對軍人說這句話。
+void reward_starter()
+{
+    object who;
+
+    if( !stringp(reward_who) || reward_who == "" ) return;
+    who = find_player(reward_who);
+    reward_who = "";
+    if( !objectp(who) || who->query_class() != "soldier" ) return;
+    who->gain_score("military service", STARTER_MERIT);
+    tell_object(who, HIY "李家村這一役總算平息，你在其中立下的戰功也記上了一筆。\n" NOR);
 }

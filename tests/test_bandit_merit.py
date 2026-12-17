@@ -79,3 +79,15 @@ def test_rogue_renamed():
 def test_huang_spares_thieves():
     s = read(MUD / 'd/goat/npc/huang.c')
     assert 'ob->query_class() != "thief"' in s and 'query("custom_faction") != "thief.yin"' not in s
+
+
+def test_lee_raid_starter_merit():
+    # 李家村事件結束時，開啟者額外得到 1500 戰場功勳（使用者指示，2026-12-17）。
+    s = read(MUD / 'daemon/misc/lee_raid_d.c')
+    assert '#define STARTER_MERIT 1500' in s
+    fin = s.split('void finish()', 1)[1].split('\n}', 1)[0]
+    assert 'reward_who = cur_who;' in fin and fin.index('reward_who = cur_who;') < fin.index('cur_who = "";')
+    assert 'reward_starter();' in s.split('void finish_3()', 1)[1].split('\n}', 1)[0]
+    r = s.split('void reward_starter()\n', 1)[1].split('\n}', 1)[0]
+    assert 'find_player(reward_who)' in r and 'gain_score("military service", STARTER_MERIT)' in r
+    assert 'query_class() != "soldier"' in r
