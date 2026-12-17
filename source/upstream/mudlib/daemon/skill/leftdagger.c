@@ -17,21 +17,21 @@ private void create()
     art_id    = "leftdagger";
     art_name  = "女兒村匕法【反咬】";
     art_usage = "secondhand dagger";
-    art_desc  = "女兒村的姑娘們左手反握匕首的功夫，看似撒嬌討饒﹐回身就是一口；"
+    art_desc  = "女兒村的姑娘們左手反握匕首的功夫，看似退讓﹐回身就是一口；"
                 + "反握的匕首貼著腕底，最擅長架住對手的兵刃。";
     art_bonus = 25;
     art_name_color = HIM;   // 招名粉紫色
 
     /* 四招一學就全會（使用者指示，2026-12-17）。 */
     moves = ({
-        ([ "name": "吐舌回身", "attack": 9, "defense": 3, "force": 1, "bonus": 0, "damage_type": "割傷",
-           "action": "$N朝$n俏皮地吐了吐舌頭﹐「吐舌回身」轉身之際﹐左手$w反咬$n的$l" ]),
-        ([ "name": "眨眼斜劃", "attack": 8, "defense": 4, "force": 1, "bonus": 5, "damage_type": "割傷",
-           "action": "$N眨了眨眼睛似要討饒﹐左手$w卻一招「眨眼斜劃」反削$n的$l" ]),
-        ([ "name": "跺腳嬌嗔", "attack": 10, "defense": 3, "force": 1, "bonus": 0, "damage_type": "割傷",
-           "action": "$N嬌嗔地一跺腳﹐「跺腳嬌嗔」身子順勢一扭﹐反握的$w咬向$n的$l" ]),
-        ([ "name": "後翻輕落", "attack": 9, "defense": 3, "force": 1, "bonus": 5, "damage_type": "刺傷",
-           "action": "$N腰肢一彎向後翻了個筋斗﹐輕巧落地時一招「後翻輕落」﹐左手$w倒刺$n的$l" ]),
+        ([ "name": "側身回刃", "attack": 9, "defense": 3, "force": 1, "bonus": 0, "damage_type": "割傷",
+           "action": "$N側身讓過鋒頭﹐一式「側身回刃」左手反握$w﹐貼著臂彎削向$n的$l" ]),
+        ([ "name": "轉袂反挑", "attack": 8, "defense": 4, "force": 1, "bonus": 5, "damage_type": "割傷",
+           "action": "$N衣袂翩然一轉﹐人已到了$n身側﹐左手$w以「轉袂反挑」撩向$n的$l" ]),
+        ([ "name": "垂腕斜咬", "attack": 10, "defense": 3, "force": 1, "bonus": 0, "damage_type": "割傷",
+           "action": "$N左腕輕垂似守似退﹐忽地一招「垂腕斜咬」﹐反握的$w斜劃$n的$l" ]),
+        ([ "name": "凌空倒刺", "attack": 9, "defense": 3, "force": 1, "bonus": 5, "damage_type": "刺傷",
+           "action": "$N足尖一點凌空翻起﹐衣帶飄飛間使出「凌空倒刺」﹐左手$w直扎$n的$l" ]),
     });
 
     art_entry_msg = "你終於練成了「女兒村匕法【反咬】」。\n";
@@ -95,8 +95,8 @@ string parry_message(object me, object attacker, int full)
     string wn = objectp(w) ? w->name() : "匕首";
 
     if( full )
-        return "$n腰肢一擰﹐" + wn + "的刃根卡住$N的來勢﹐這一擊整個被架在半空";
+        return "$n纖腰一擰﹐" + wn + "的刃根卡住$N的來勢﹐這一擊整個被架在半空";
     if( armed(attacker) )
-        return "$n「哎呀」一聲往後一縮﹐左手" + wn + "反扣﹐刃背恰恰架住$N的兵刃";
+        return "$n腳下輕旋﹐左手" + wn + "反扣﹐以刃背架住$N的兵刃";
     return "$n皓腕一沉﹐反握的" + wn + "斜斜壓住$N的手腕";
 }

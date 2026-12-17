@@ -19,21 +19,21 @@ private void create()
     art_id    = "rightdagger";
     art_name  = "女兒村匕法【正吞】";
     art_usage = "dagger";
-    art_desc  = "女兒村的姑娘們出門防身用的右手匕法，身段輕盈俏皮，"
-                + "一嗔一笑之間匕尖已經吞到眼前，還能順手點中要穴叫人動彈不得。";
+    art_desc  = "女兒村的姑娘們出門防身用的右手匕法，身段輕盈秀美，"
+                + "蓮步輕移之間匕尖已經吞到眼前，還能順手點中要穴叫人動彈不得。";
     art_bonus = 25;
     art_name_color = HIM;   // 招名粉紫色
 
     /* 四招一學就全會（使用者指示，2026-12-17）。 */
     moves = ({
-        ([ "name": "甩辮回眸", "attack": 9, "defense": 2, "force": 1, "bonus": 0, "damage_type": "刺傷",
-           "action": "$N俏皮地把髮辮往肩後一甩﹐回眸一招「甩辮回眸」﹐右手$w直吞$n的$l" ]),
-        ([ "name": "旋裙踮步", "attack": 8, "defense": 3, "force": 1, "bonus": 5, "damage_type": "刺傷",
-           "action": "$N踮起腳尖輕輕一轉﹐裙角飛揚間使出「旋裙踮步」﹐$w刺向$n的$l" ]),
-        ([ "name": "掩口輕笑", "attack": 10, "defense": 2, "force": 1, "bonus": 0, "damage_type": "刺傷",
-           "action": "$N掩著嘴咯咯輕笑﹐右手卻悄悄遞出「掩口輕笑」﹐$w直戳$n的$l" ]),
-        ([ "name": "雀躍前撲", "attack": 9, "defense": 2, "force": 2, "bonus": 5, "damage_type": "刺傷",
-           "action": "$N像隻小雀兒般往前一蹦﹐使出「雀躍前撲」﹐右手$w吞向$n的$l" ]),
+        ([ "name": "掠鬢遞鋒", "attack": 9, "defense": 2, "force": 1, "bonus": 0, "damage_type": "刺傷",
+           "action": "$N纖指輕掠鬢邊﹐一招「掠鬢遞鋒」右腕順勢遞出﹐$w直吞$n的$l" ]),
+        ([ "name": "旋裙進步", "attack": 8, "defense": 3, "force": 1, "bonus": 5, "damage_type": "刺傷",
+           "action": "$N蓮步輕移﹐裙裾旋開如一朵初綻的白蓮﹐$w隨「旋裙進步」刺到$n的$l" ]),
+        ([ "name": "折腰探刃", "attack": 10, "defense": 2, "force": 1, "bonus": 0, "damage_type": "刺傷",
+           "action": "$N纖腰向後一折﹐使出「折腰探刃」讓過來勢﹐右手$w自下斜撩$n的$l" ]),
+        ([ "name": "拂袖吞鋒", "attack": 9, "defense": 2, "force": 2, "bonus": 5, "damage_type": "刺傷",
+           "action": "$N右袖輕輕一拂﹐「拂袖吞鋒」袖底寒芒乍現﹐$w無聲無息吞向$n的$l" ]),
     });
 
     art_entry_msg = "你終於練成了「女兒村匕法【正吞】」。\n";
@@ -78,7 +78,7 @@ void after_strike(object me, object opponent, object weapon, mapping m, int dama
     if( !objectp(opponent) || damage <= 0 || opponent->is_busy() ) return;
     if( !living(opponent) ) return;
     if( random(100) >= hold_chance(me, opponent) ) return;
-    message_vision(HIM "$N嘻嘻一笑﹐刃尖在$n要穴上輕輕一點﹐$n半身一麻動彈不得。\n" NOR,
+    message_vision(HIM "$N欺近$n身前﹐刃尖在要穴上輕輕一點﹐$n半身一麻﹐一時動彈不得。\n" NOR,
         me, opponent, 1);
     opponent->start_busy(1);
 }

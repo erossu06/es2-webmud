@@ -13,8 +13,8 @@ def read(p):
 
 def test_four_moves_all_usable_and_named():
     for f, names in [
-        ('daemon/skill/rightdagger.c', ['甩辮回眸', '旋裙踮步', '掩口輕笑', '雀躍前撲']),
-        ('daemon/skill/leftdagger.c', ['吐舌回身', '眨眼斜劃', '跺腳嬌嗔', '後翻輕落']),
+        ('daemon/skill/rightdagger.c', ['掠鬢遞鋒', '旋裙進步', '折腰探刃', '拂袖吞鋒']),
+        ('daemon/skill/leftdagger.c', ['側身回刃', '轉袂反挑', '垂腕斜咬', '凌空倒刺']),
     ]:
         s = read(f)
         assert re.findall(r'"name": "([^"]+)"', s) == names
