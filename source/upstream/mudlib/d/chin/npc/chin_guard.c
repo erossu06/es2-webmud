@@ -1,5 +1,5 @@
 // /d/chin/npc/chin_guard.c — 青邪宮 NPC：青邪宮武士（Chin guard），N40 青邪宮。設計：docs/AREA_CHIN.md、docs/maps/八穴鬼徑與NPC.xlsx（使用者，2026-12-10）。
-inherit "/custom/legacy_npc/legacy_npc";
+inherit "/d/chin/npc/chin_base";   // 青邪衛士共用基底：殺了會被青邪尋仇
 
 void create()
 {

@@ -408,3 +408,5 @@
 /custom/legacy_npc/li_fong_hwa /d/goat/npc/li_fong_hwa
 # 2026-12-17：雪亭鎮官兵與通用官兵合併（山路盤查改寫在房間裡）。
 /d/snow/npc/garrison /d/npc/garrison
+# 2026-12-18：人力車伕小鼠兒搬到青邪（與老火一邊一隻，比照老駱、小黃）。
+/d/wutang/npc/young_man /d/chin/npc/young_man

@@ -29,7 +29,7 @@ def test_all_listed_npcs_exist():
     for stem, p in FILES.items():
         assert p.exists(), stem
     # 還沒放進地圖的留在 custom/legacy_npc/；放進地圖的在區域的 npc 資料夾。
-    files = sorted(p.name for p in DIR.glob('*.c') if p.name != 'legacy_npc.c')
+    files = sorted(p.name for p in DIR.glob('*.c') if p.name not in ('legacy_npc.c', 'legacy_soldier.c'))
     assert files == sorted(p.name for p in FILES.values() if p.parent == DIR)
     for p in FILES.values():
         assert p.parent == DIR or p.parent.name == 'npc', p
@@ -38,7 +38,10 @@ def test_all_listed_npcs_exist():
 def test_npc_settings_follow_list():
     for no, name, eid, f, cls, lv, tier, beh in ROWS:
         s = read(MUD / f)
-        assert 'inherit "/custom/legacy_npc/legacy_npc";' in s, f
+        # 掛官兵檔的舊站 NPC 改繼承 legacy_soldier（它再繼承 legacy_npc 與官兵檔，2026-12-17）。
+        assert 'inherit "/custom/legacy_npc/legacy_npc";' in s or 'inherit "/custom/legacy_npc/legacy_soldier";' in s, f
+        # 不可同時直接繼承 legacy_npc 與官兵檔，否則編譯時會有 accept_fight／accept_kill 重複繼承的警告。
+        assert not ('inherit "/custom/legacy_npc/legacy_npc";' in s and 'inherit "/feature/npc/soldier.c";' in s), f
         assert f'set_name("{name.strip()}", ({{ "{eid.strip().lower()}"' in s, f
         assert f'set_class("{CLASS[cls.strip()]}");' in s, f
         assert f'set_level({lv});' in s, f

@@ -16,11 +16,13 @@ def test_rickshaw_rules():
     assert 'int    *FARES  = ({ 500, 1000 });' in s           # 青邪出發五兩、五堂鎮出發十兩碎銀
     assert 'ob->value() < FARES[i]' in s and 'ob->value() > FARES[i]' in s   # 不足、多給都不收
     assert '#define SWAP_TICKS    5' in s and '#define TRAVEL_TICKS  5' in s
-    for npc, cart, partner in (('young_man', 'rickshaw_mouse', 'old_fire'), ('old_fire', 'rickshaw_fire', 'young_man')):
-        s = read('d/wutang/npc/%s.c' % npc)
+    # 小鼠兒放青邪、老火放五堂鎮，一邊一隻（比照老駱、小黃，使用者指示 2026-12-18）。
+    for npc, cart, partner in (('d/chin/npc/young_man', 'rickshaw_mouse', '/d/wutang/npc/old_fire'),
+                               ('d/wutang/npc/old_fire', 'rickshaw_fire', '/d/chin/npc/young_man')):
+        s = read('%s.c' % npc)
         assert 'inherit "/d/wutang/npc/rickshaw";' in s
         assert 'set("cart_room", "/d/wutang/%s");' % cart in s
-        assert 'set("rickshaw_partner", "/d/wutang/npc/%s");' % partner in s
+        assert 'set("rickshaw_partner", "%s");' % partner in s
         assert 'start_rickshaw();' in s and '(: pitch :)' in s
         for key in ('short', 'over'):
             assert '$DEST' in s and '$PRICE' in s
