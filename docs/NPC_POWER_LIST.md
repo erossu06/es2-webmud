@@ -71,7 +71,7 @@
 | 62 | 雪亭鎮 | 藥鋪掌櫃 | `d/snow/npc/herbalist.c` | 平民 | 3 | C |
 | 63 | 雪亭鎮 | （innkeeper） | `d/snow/npc/innkeeper.c` | 平民 | 4 | C |
 | 64 | 雪亭鎮 | 拾荒老頭 | `d/snow/npc/junkman.c` | 平民 | 2 | C |
-| 65 | 雪亭鎮 | 武官 | `d/npc/lieutenant.c` | 軍人 | 24 | B |
+| 65 | 雪亭鎮 | 武官 | `d/npc/lieutenant.c` | 軍人 | 25 | B |
 | 66 | 雪亭鎮 | 楊大嬸 | `d/snow/npc/miller.c` | 平民 | 2 | C |
 | 67 | 雪亭鎮 | 黑衣老人 | `d/snow/npc/oldman.c` | 平民 | 7 | B |
 | 68 | 雪亭鎮 | 巡邏官兵 | `d/snow/npc/patrol.c` | 軍人 | 15 | B |
