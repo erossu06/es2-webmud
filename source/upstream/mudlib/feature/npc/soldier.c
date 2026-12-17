@@ -5,6 +5,21 @@ varargs string name(int raw);
 int is_fighting(object);
 void kill_ob(object);
 
+// 官府記仇標記（使用者指示，2026-12-17）：繼承官兵檔的 NPC 一律帶 "authority" 標記。
+// 殺了帶這個標記的 NPC，系統會在兇手身上記一筆 vendetta/authority（adm/daemons/chard.c）；
+// 之後兇手遇到任何帶同一標記的 NPC，對方看得見就會下殺手追殺（feature/char/attack.c 的 init()）。
+// 用全域變數的初始值設定，物件一建立、create() 執行之前就生效；
+// 個別 NPC 想換成別的記仇對象，可在自己的 create() 裡 set("vendetta_mark", ...) 蓋掉。
+private int set_soldier_mark()
+{
+    // 官兵檔本身載入時（還不是 NPC）沒有 set()，跳過。
+    if( function_exists("set", this_object()) )
+        this_object()->set("vendetta_mark", "authority");
+    return 1;
+}
+
+static int soldier_mark_set = set_soldier_mark();
+
 int
 accept_fight(object ob)
 {
