@@ -31,7 +31,7 @@ def test_quick_backstab_rules():
     # 不給經驗、不算重大惡行、失敗對手不反擊
     assert 'improve_skill' not in body and 'mortal sin' not in body and 'victim->attack' not in body
     b = read('cmds/std/backstab.c')
-    assert 'if( me->is_fighting() && me->skill_mapped("unarmed") != "eagle claw" )' in b
+    assert 'if( me->is_fighting() && me->skill_mapped("unarmed") != "eagle claw"\n    &&  !can_quick_backstab(me) )' in b
     assert 'function_exists("combat_backstab", art)' in b
 
 

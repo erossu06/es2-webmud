@@ -25,3 +25,12 @@ def test_butterfly_hide():
     assert 'me->skill_mapped("force") != "longyeforce"' in s and 'me->skill_mapped("dodge") != "butterfly-steps"' in s
     assert '蝶影幻步需搭配瑯夷派內功才能施展蝶影迷蹤步。' in s
     assert 'perform butterfly-steps:hide' in read('docs/help/butterfly-steps.txt')
+
+
+def test_quick_backstab_needs_concentrate_and_works_in_combat():
+    s = read('cmds/std/backstab.c')
+    cond = s[s.index('int can_quick_backstab(object me)\n{'):]
+    assert 'mapp(me->query_condition("concentrate"))' in cond
+    assert '!can_quick_backstab(me) )\n        return notify_fail("你已經在戰鬥中了。\\n");' in s
+    assert 'me->is_fighting() && !me->query_temp("backstab_quick")' in s
+    assert 'fatigue' not in s[s.index('int quick_backstab(object me, object victim)\n{'):]

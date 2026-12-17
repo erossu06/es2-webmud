@@ -16,6 +16,7 @@ int do_backstab(object, object);
 int halt_backstab(object me);
 void caught_backstab(object me, object victim);
 int quick_backstab(object me, object victim);
+int can_quick_backstab(object me);
 
 private void create() { seteuid(getuid()); }
 
@@ -35,7 +36,9 @@ int main(object me, string arg)
     // 戰鬥中原則上不能偷襲；只有運起鷹爪功的人，在下面檢查完目標之後
     // 交給鷹爪功處理戰中快速背刺（隱教，使用者同意，2026-12-16，
     // docs/martial_arts/隱教_門派設計.md）。其他人照舊。
-    if( me->is_fighting() && me->skill_mapped("unarmed") != "eagle claw" )
+    // 瑯夷派快 b 的條件都成立時，戰鬥中也能出手（使用者定案，2026-12-17）。
+    if( me->is_fighting() && me->skill_mapped("unarmed") != "eagle claw"
+    &&  !can_quick_backstab(me) )
         return notify_fail("你已經在戰鬥中了。\n");
 
     if( !arg
@@ -83,7 +86,7 @@ int main(object me, string arg)
     }
 
     // 戰中快速背刺：不必慢慢靠近，判斷、傷害、敘述都在鷹爪功的技能檔裡。
-    if( me->is_fighting() ) {
+    if( me->is_fighting() && !can_quick_backstab(me) ) {
         object art = SKILL_D("eagle claw");
         if( !objectp(art) || !function_exists("combat_backstab", art) )
             return notify_fail("你已經在戰鬥中了。\n");
@@ -105,10 +108,10 @@ int main(object me, string arg)
     me->set_temp("pending/hidden", 0);
     write("你開始不動聲色地從" + victim->name() + "背後慢慢靠近 ... 。\n\n");
 
-    // 瑯夷派快 b：內功運瑯夷派內功、身在夜遊神之境時，不必慢慢靠近，
-    // 下指令就判斷、就出手（使用者定案，2026-12-16，docs/martial_arts/瑯夷派_快速背刺.md）。
-    if( me->skill_mapped("force") == "longyeforce"
-    &&  me->query_temp("longyeforce/darkpower") )
+    // 瑯夷派快 b：內功運瑯夷派內功、身在夜遊神之境、正凝神戒備時，不必慢慢靠近，
+    // 下指令就判斷、就出手；戰鬥中也能用（使用者定案，2026-12-16、2026-12-17，
+    // docs/martial_arts/瑯夷派_快速背刺.md）。
+    if( can_quick_backstab(me) )
         return quick_backstab(me, victim);
 
     me->set_temp("backstab_countdown", INITIAL_COUNTDOWN);
@@ -134,7 +137,8 @@ int do_backstab(object victim, object me)
     if( ! countdown ) countdown = 4;
 
 
-    if( me->is_fighting() ) {
+    // 瑯夷派戰中快 b 直接走出手段落，不受這條限制。
+    if( me->is_fighting() && !me->query_temp("backstab_quick") ) {
         tell_object(me, "\n可惡，還是先應付眼前的敵人吧。\n");
         return 0;
     }
@@ -316,7 +320,21 @@ int quick_backstab(object me, object victim)
 
     // 出手：直接走慢 b 的出手段落。
     me->set_temp("backstab_countdown", DOIT_COUNTDOWN);
+    me->set_temp("backstab_quick", 1);
     do_backstab(victim, me);
-    if( objectp(me) ) me->delete_temp("backstab_countdown");
+    if( objectp(me) ) {
+        me->delete_temp("backstab_countdown");
+        me->delete_temp("backstab_quick");
+    }
     return 1;
+}
+
+// 瑯夷派快 b 的條件（使用者定案，2026-12-17）：內功運瑯夷派內功、身在夜遊神之境、
+// 正凝神戒備（concentrate）。
+int can_quick_backstab(object me)
+{
+    return objectp(me)
+        && me->skill_mapped("force") == "longyeforce"
+        && me->query_temp("longyeforce/darkpower")
+        && mapp(me->query_condition("concentrate"));
 }
