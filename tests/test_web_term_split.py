@@ -21,3 +21,11 @@ def test_timer_page_and_save_keeps_window():
     # 確定只存檔、不關視窗；取消仍然關視窗。
     assert 'fillTriggerForm(saved);dialog.close()' not in auto and 'fillTimerForm(saved);dialog.close()' not in auto
     assert "fillTriggerForm(auto.state.triggers.find(x=>x.id===selectedTrigger)||null);dialog.close();" in auto
+
+
+def test_ctrl_z_jumps_to_latest():
+    # Ctrl+Z 回到最新訊息並取消分割（使用者指示，2026-12-17）；已在最新位置時不攔，保留復原。
+    assert "if(e.key!=='z'&&e.key!=='Z'&&e.code!=='KeyZ')return;" in app
+    assert "if(stickToBottom&&!termSplitOn)return;" in app
+    assert "e.preventDefault();followLatest();input?.focus();" in app
+    assert '捲到最新訊息（Ctrl+Z）' in html
