@@ -13,8 +13,8 @@ void create()
     set("unit", "本");
     set("value", 200);
     set("long",
-        "相傳是前朝兵家杞庸留下的行軍手札﹐記載列陣、紮營、進退與糧道調度的心\n"
-        "得﹐文字樸實無華﹐書頁邊上滿是歷代軍人的批註與汗漬。\n");
+        "相傳是杞庸留下的行軍手札﹐記載列陣、紮營、進退與糧道調度的心得﹐\n"
+        "文字樸實無華﹐書頁邊上滿是歷代軍人的批註與汗漬。\n");
     set("required/skill", ([ "literate": 60, "strategy": 60 ]));
     set("content", ([ "literate": 125, "strategy": 125 ]));
     setup();
