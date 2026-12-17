@@ -2,6 +2,7 @@
 // 待在原地不走動，看到玩家就主動出手（使用者定案，2026-12-16，docs/AREA_GOAT.md）。
 
 inherit "/custom/legacy_npc/legacy_npc";
+inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
 
 void create()
 {

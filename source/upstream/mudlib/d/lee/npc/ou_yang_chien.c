@@ -19,8 +19,6 @@ void create()
     set_skill("soonlight axe", 150);
     map_skill("axe", "soonlight axe");
     map_skill("secondhand axe", "soonlight axe");
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 800 ]));
     set_power("B");
     setup_raider();
     setup();

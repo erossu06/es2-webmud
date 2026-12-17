@@ -2,6 +2,7 @@
 
 #include <npc.h>
 inherit F_FIGHTER;
+inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -26,7 +27,6 @@ LONG
         "大頭目罵道：「這鳥地方，連罈像樣的酒都沒有！」\n",
         "大頭目跟著大統領吼道：「官兵來一個殺一個，來兩個殺一雙！」\n",
     }));
-    set("bounty", ([ "military service": 150 ]));
     set_power("A");
     setup();
     carry_object("/obj/area/obj/longsword")->wield();

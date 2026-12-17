@@ -2,6 +2,7 @@
 // 區域文件見 docs/AREA_BLACKWIND.md。
 
 inherit "/custom/legacy_npc/legacy_npc";
+inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -20,8 +21,6 @@ LONG
     set_skill("blade", 60);
     set_skill("dodge", 50);
     set_skill("parry", 50);
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 250 ]));
     set_power("B");
     setup();
     carry_object("/d/npc/obj/steelblade")->wield();

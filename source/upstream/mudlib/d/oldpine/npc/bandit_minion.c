@@ -3,6 +3,7 @@
 #include <npc.h>
 
 inherit F_FIGHTER;
+inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
 
 
 void create()
@@ -20,8 +21,6 @@ LONG
     set_skill("dodge", 10);
     set_skill("parry", 10);
     set_skill("unarmed", 10);
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 5 ]));
     set_power("C");
     setup();
     carry_object("/obj/area/obj/blade")->wield();

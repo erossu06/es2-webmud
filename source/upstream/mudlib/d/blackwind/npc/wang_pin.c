@@ -5,6 +5,7 @@
 #include <npc.h>
 inherit F_VILLAGER;
 inherit F_VENDOR;
+inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
 
 void init()
 {
@@ -34,8 +35,6 @@ LONG
         "/obj/food/manto" : 50,
         "/obj/food/dumpling" : 50,
     ]));
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 250 ]));
     set_power("B");
     setup();
     carry_object("/d/npc/obj/coarse_cloth")->wear();   // 粗布衣

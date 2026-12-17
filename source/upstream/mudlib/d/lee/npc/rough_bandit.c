@@ -19,8 +19,6 @@ void create()
     map_skill("blade", "rough-blade");
     map_skill("secondhand blade", "rough-blade");
     map_skill("parry", "rough-blade");
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 100 ]));
     set_power("A");
     setup_raider();
     setup();

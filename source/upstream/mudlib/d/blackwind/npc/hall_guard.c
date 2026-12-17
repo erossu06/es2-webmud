@@ -2,6 +2,7 @@
 // 區域文件見 docs/AREA_BLACKWIND.md。
 
 inherit "/custom/legacy_npc/legacy_npc";
+inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
 
 void create()
 {

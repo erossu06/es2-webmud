@@ -20,8 +20,6 @@ void create()
     map_skill("twohanded blade", "rough-blade");
     map_skill("blade", "rough-blade");
     map_skill("parry", "rough-blade");
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 500 ]));
     set_power("B");
     setup_raider();
     setup();

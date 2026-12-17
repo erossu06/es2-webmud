@@ -18,8 +18,6 @@ void create()
         "一個壯得像頭牛的漢子，一身蠻力使不完，拳腳功夫沒拜過師，全是自己瞎琢磨出來的野路子，一向以力服人。\n");
     set_skill("rough-fist", 150);
     map_skill("unarmed", "rough-fist");
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 600 ]));
     set_power("B");
     setup_raider();
     setup();

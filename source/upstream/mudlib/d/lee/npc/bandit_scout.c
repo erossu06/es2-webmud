@@ -9,6 +9,7 @@
 #include <ansi.h>
 
 inherit F_FIGHTER;
+inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
 
 #define RAID_D "/daemon/misc/lee_raid_d"
 #define TALK   "scout/talking"      // 暫存：正在對誰說開場白（避免重複觸發）
