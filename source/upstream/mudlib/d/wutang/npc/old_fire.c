@@ -21,7 +21,7 @@ LONG
     set_skill("dodge", 2);
     set_skill("parry", 2);
     set("cart_room", "/d/wutang/rickshaw_fire");
-    set("rickshaw_partner", "/d/wutang/npc/young_man");
+    set("rickshaw_partner", "/d/chin/npc/young_man");
     set("rickshaw", ([
         "pitch"        : "往$DEST去嘍！$PRICE一趟，老漢的車穩當，包您坐得舒舒服服！",
         "short"        : "客倌，這可不夠囉。打這兒到$DEST，車錢是$PRICE，老漢做的是老實生意。",

@@ -89,7 +89,6 @@
 | `npc/oldman.c` | 老人 | human | commoner | 1 | cloth |
 | `npc/yaesae.c` | 玉面好漢 葉翔 | human | thief | 30 |  |
 | `npc/lee_shan.c` | 李山 | human | commoner | 5 |  |
-| `npc/young_man.c` | 小鼠兒 | human | commoner | 1 |  |
 | `npc/old_fire.c` | 老火 | human | commoner | 1 |  |
 | `npc/lu_estimator.c` | 陸四爺 | human | commoner | 1 |  |
 | `npc/waiter.c` | 店小二 | human | commoner | 1 |  |

@@ -31,7 +31,7 @@ def test_rooms_and_npcs():
     carts = {'rickshaw_mouse', 'rickshaw_fire'}   # 2026-12-12 小鼠兒、老火的人力車（地圖區域「人力車」）
     rooms = sorted(p.stem for p in W.glob('*.c'))
     assert len(rooms) == 60
-    assert len(list((W / 'npc').glob('*.c'))) == 32   # 2026-12-12 加了人力車伕共用檔 npc/rickshaw.c   # 2026-11-23 NPC 歸位（docs/NPC_ITEM_PLACEMENT.md）：冷梅莊二代弟子、梅影風搬到冷梅莊，護院武師搬到 /d/npc，小黃搬到紫煙鎮
+    assert len(list((W / 'npc').glob('*.c'))) == 31   # 2026-12-18 小鼠兒搬到青邪 /d/chin/npc   # 2026-12-12 加了人力車伕共用檔 npc/rickshaw.c   # 2026-11-23 NPC 歸位（docs/NPC_ITEM_PLACEMENT.md）：冷梅莊二代弟子、梅影風搬到冷梅莊，護院武師搬到 /d/npc，小黃搬到紫煙鎮
     for r in rooms:
         s = read(W / (r + '.c'))
         area = '羿水' if r in boats else '人力車' if r in carts else '五堂鎮'
