@@ -31,7 +31,7 @@ def test_quick_backstab_rules():
     # 不給經驗、不算重大惡行、失敗對手不反擊
     assert 'improve_skill' not in body and 'mortal sin' not in body and 'victim->attack' not in body
     b = read('cmds/std/backstab.c')
-    assert 'if( me->is_fighting() && me->skill_mapped("unarmed") != "eagle claw" )' in b
+    assert 'if( me->is_fighting() && me->skill_mapped("unarmed") != "eagle claw"\n    &&  !can_quick_backstab(me) )' in b
     assert 'function_exists("combat_backstab", art)' in b
 
 
@@ -76,3 +76,10 @@ def test_goat_gate_and_links():
     assert '(enter)' in read('d/goat/hut2.c')
     smith = read('d/goat/npc/smith_chin.c')
     assert '老夫避世到這山上﹐只求一口安穩飯﹐你非要這樣逼我﹖' in smith and 'set_recovery(1);' in smith
+
+
+def test_combat_backstab_needs_concentrate():
+    s = read('daemon/skill/eagle_claw.c')
+    body = s[s.index('int combat_backstab(object me, object victim)'):]
+    assert 'mapp(me->query_condition("concentrate"))' in body
+    assert '你心神未凝﹐看不準閃身偷襲的時機。' in body

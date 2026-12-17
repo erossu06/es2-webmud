@@ -169,6 +169,9 @@ int combat_backstab(object me, object victim)
 
     if( !can_combat_backstab(me) )
         return notify_fail("你得同時運起鷹爪功與移形換影﹐才能在纏鬥中閃身偷襲。\n");
+    // 還得正在凝神戒備（使用者定案，2026-12-17，同瑯夷派快 b）。
+    if( !mapp(me->query_condition("concentrate")) )
+        return notify_fail("你心神未凝﹐看不準閃身偷襲的時機。\n");
     if( !objectp(victim) || !living(victim) || !me->is_fighting(victim) )
         return notify_fail("你並未與這個人交手。\n");
     if( me->query_stat("fatigue") > QB_MAX_FAT )
