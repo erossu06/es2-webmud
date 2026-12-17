@@ -33,7 +33,7 @@ void set_next_target(object ob, int cur_lv)
     lv = cur_lv + 1;
     coef = race_coef(ob);
 
-    ob->set_target_score("survive", sq_from(lv, 1) * 100 * coef / 100);
+    ob->set_target_score("survive", sq_from(lv, 1) * 50 * coef / 100);
     ob->set_target_score("combat", sq_from(lv, 10) * 100 * coef / 100);
     ob->set_target_score("thievery", sq_from(lv, 1) * 100 * coef / 100);
     ob->set_target_score("negative fame", sq_from(lv, 10) * 100 * coef / 100);
