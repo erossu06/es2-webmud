@@ -4,6 +4,7 @@ mixed do_chat(mixed chat);
 varargs string name(int raw);
 int is_fighting(object);
 void kill_ob(object);
+int query_level();
 
 // 官府記仇標記（使用者指示，2026-12-17）：繼承官兵檔的 NPC 一律帶 "authority" 標記。
 // 殺了帶這個標記的 NPC，系統會在兇手身上記一筆 vendetta/authority（adm/daemons/chard.c）；
@@ -57,3 +58,22 @@ soldier_assist(object alert, object ob)
     ob->fight_ob(this_object());
 }
 
+// 盜賊殺死官兵得黑道聲望（使用者指示，2026-12-17）：所有盜賊玩家都算，不限門派。
+// 聲望 = 官兵等級 × 倍數；倍數：25 以下 1、26～30 為 2、31～35 為 3……61～65 為 9、66 以上 10。
+// 由 adm/daemons/chard.c 在人物被殺時呼叫。
+void
+killed_by(object killer, object corpse)
+{
+    int lv, rate;
+
+    if( !objectp(killer) || !userp(killer) || killer == this_object() ) return;
+    if( killer->query_class() != "thief" ) return;
+
+    lv = query_level();
+    if( lv < 1 ) return;
+    if( lv <= 25 ) rate = 1;
+    else rate = (lv - 26) / 5 + 2;
+    if( rate > 10 ) rate = 10;
+
+    killer->gain_score("negative fame", lv * rate);
+}
