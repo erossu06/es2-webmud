@@ -5,6 +5,7 @@
 #include "/d/wuwei/wuwei.h"
 
 inherit F_VILLAGER;
+inherit F_SOLDIER;   // 官兵：被殺時求援、同伴互助、官府記仇標記（2026-12-17）
 
 void create()
 {
@@ -86,4 +87,16 @@ int acquire_skill(object me, string skill)
     me->improve_skill_exact(skill, me->skill_threshold(skill, 1) - me->query_learn(skill));
     tell_object(me, CYN + "姜長纓將「" + to_chinese(skill) + "」的入門要訣傳授給你。\n" NOR);
     return 1;
+}
+
+// 繼承官兵檔但不主動追殺有官府記號的人（使用者指示，2026-12-17）。
+void init()
+{
+    mixed mark = query("vendetta_mark");
+
+    // 不追殺殺過官兵的人（使用者指示，2026-12-17）：系統在見面時（init）依記仇標記出手，
+    // 這段期間暫時拿掉標記；標記本身保留，被殺時兇手照樣會被記仇。
+    delete("vendetta_mark");
+    ::init();
+    set("vendetta_mark", mark);
 }
