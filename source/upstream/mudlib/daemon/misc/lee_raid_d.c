@@ -25,7 +25,8 @@ inherit F_SAVE;
 #define SIGNAL_RANGE 11        // 再隨機加 0～10 tick
 #define SPARE_STEP   15        // 村裡每多一位玩家，村民被放過的機率增加多少 %
 #define SPARE_MAX    90
-#define STARTER_MERIT 1500     // 事件結束時，開啟者額外得到的戰場功勳（使用者指示，2026-12-17；只有軍人拿得到）
+#define STARTER_MERIT 1500     // 事件結束時，開啟者是軍人額外得到的戰場功勳（使用者指示，2026-12-17）
+#define STARTER_FAME  1500     // 開啟者不是軍人，改得聲望（reputation）
 
 #define BOSSES  ({ "/d/lee/npc/hsi_men_chih", "/d/lee/npc/ou_yang_chien", \
                    "/d/lee/npc/gong_sun_gui", "/d/lee/npc/si_ma_chiang" })
@@ -280,9 +281,8 @@ void finish_3()
     reward_starter();
 }
 
-// 開啟者額外得到戰場功勳（使用者指示，2026-12-17）：事件結束時發給這一場的開啟者，
-// 不必待在李家村；不在線上就不發。只有軍人拿得到（feature/char/score.c 的 gain_score() 擋掉其他職業），
-// 所以也只對軍人說這句話。
+// 開啟者的額外收穫（使用者指示，2026-12-17）：事件結束時發給這一場的開啟者，不必待在李家村；
+// 不在線上就不發。軍人得戰場功勳，其他職業得聲望（reputation）。
 void reward_starter()
 {
     object who;
@@ -290,7 +290,13 @@ void reward_starter()
     if( !stringp(reward_who) || reward_who == "" ) return;
     who = find_player(reward_who);
     reward_who = "";
-    if( !objectp(who) || who->query_class() != "soldier" ) return;
-    who->gain_score("military service", STARTER_MERIT);
-    tell_object(who, HIY "李家村這一役總算平息，你在其中立下的戰功也記上了一筆。\n" NOR);
+    if( !objectp(who) ) return;
+    if( who->query_class() == "soldier" ) {
+        who->gain_score("military service", STARTER_MERIT);
+        tell_object(who, HIY "李家村這一役總算平息，你在其中立下的戰功也記上了一筆。\n" NOR);
+    } else {
+        who->gain_score("reputation", STARTER_FAME);
+        tell_object(who, HIY "李家村這一役總算平息，你的名頭也跟著在江湖上傳開了。\n" NOR);
+    }
 }
+

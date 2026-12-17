@@ -82,7 +82,7 @@ def test_huang_spares_thieves():
 
 
 def test_lee_raid_starter_merit():
-    # 李家村事件結束時，開啟者額外得到 1500 戰場功勳（使用者指示，2026-12-17）。
+    # 李家村事件結束時，開啟者是軍人額外得到 1500 戰場功勳，不是軍人得 1500 聲望（使用者指示，2026-12-17）。
     s = read(MUD / 'daemon/misc/lee_raid_d.c')
     assert '#define STARTER_MERIT 1500' in s
     fin = s.split('void finish()\n', 1)[1].split('\n}', 1)[0]
@@ -90,4 +90,6 @@ def test_lee_raid_starter_merit():
     assert 'reward_starter();' in s.split('void finish_3()', 1)[1].split('\n}', 1)[0]
     r = s.split('void reward_starter()\n', 1)[1].split('\n}', 1)[0]
     assert 'find_player(reward_who)' in r and 'gain_score("military service", STARTER_MERIT)' in r
-    assert 'query_class() != "soldier"' in r
+    # 不是軍人改得聲望。
+    assert '#define STARTER_FAME  1500' in s
+    assert 'query_class() == "soldier"' in r and 'gain_score("reputation", STARTER_FAME)' in r
