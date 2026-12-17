@@ -10,7 +10,7 @@ accept_fight(object ob)
 {
     switch(random(5)) {
         case 0: do_chat((: command, "shake" :));    break;
-        case 1: do_chat(name() + "說道﹕走開走開﹗\n");        break;
+        case 1: do_chat((: command, "say 走開走開﹗" :));        break;
         case 2: do_chat((: command, "hehe" :));    break;
     }
     return 0;
@@ -20,7 +20,7 @@ void
 accept_kill(object ob)
 {
     if( is_fighting(ob) ) return;
-    do_chat( name() + "說道﹕咦﹖造反啦﹖去死吧 ...\n");
+    do_chat((: command, "say 咦﹖造反啦﹖去死吧 ..." :));
     all_inventory(environment())->soldier_assist(this_object(), ob);
 }
 
@@ -33,8 +33,8 @@ soldier_assist(object alert, object ob)
         return;
 
     switch(random(5)) {
-    case 0: do_chat(name() + "說道﹕大膽刁民﹗竟敢公然逞兇﹗\n"); break;
-    case 1: do_chat(name() + "喝道﹕反了反了﹗兄弟們﹐拿下這個匪徒﹗\n"); break;
+    case 0: do_chat((: command, "say 大膽刁民﹗竟敢公然逞兇﹗" :)); break;
+    case 1: do_chat((: command, "say 反了反了﹗兄弟們﹐拿下這個匪徒﹗" :)); break;
     case 2: command("say 喂﹗你想幹什麼﹖"); break;
     case 3: command("say 來人哪﹗拿下那個可疑的傢伙﹗"); break;
     }
