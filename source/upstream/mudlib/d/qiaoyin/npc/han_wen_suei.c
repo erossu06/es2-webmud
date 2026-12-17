@@ -7,11 +7,10 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 
 互保（使用者指示，2026-11-01；2026-12-17 改為直接繼承官兵檔）：
 韓文緒繼承官兵檔（/feature/npc/soldier.c），被 kill 時向同房間求援、收到求援就出手、
-切磋一律拒絕，並帶官府記仇標記。官兵檔寫在 legacy_npc 之後，它的 accept_fight、
-accept_kill 會蓋過武人母體的版本。用路徑而不是 F_SOLDIER，因為 legacy_npc 已經帶進 npc.h。
+切磋一律拒絕，並帶官府記仇標記。透過舊站官兵基底 legacy_soldier 繼承，官兵的 accept_fight、
+accept_kill 會蓋過武人母體的版本。
 */
-inherit "/custom/legacy_npc/legacy_npc";
-inherit "/feature/npc/soldier.c";
+inherit "/custom/legacy_npc/legacy_soldier";   // 舊站 NPC＋官兵檔：被殺時求援、同伴互助、官府記仇標記（2026-12-17）
 
 void create()
 {
