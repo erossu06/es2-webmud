@@ -2,7 +2,8 @@
 
 #include <npc.h>
 
-inherit F_BANDIT;
+inherit F_ROGUE;
+inherit F_BANDIT;   // 土匪檔：殺死的軍人得到戰場功勳（使用者指示，2026-12-17）
 
 void create()
 {
@@ -23,6 +24,7 @@ void create()
 		"無賴漢用很噁心的方式摳了摳鼻屎，然後往你這邊一彈 ... 快躲！\n",
 	}));
 
+	set("attitude", "peaceful");   // 不主動攻擊（土匪檔預設主動攻擊）
 	setup();
 	carry_object("/obj/area/obj/knife")->wield();
 	carry_object("/obj/area/obj/dice");

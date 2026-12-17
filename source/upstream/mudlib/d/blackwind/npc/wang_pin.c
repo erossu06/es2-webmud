@@ -5,7 +5,7 @@
 #include <npc.h>
 inherit F_VILLAGER;
 inherit F_VENDOR;
-inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
+inherit F_BANDIT;   // 土匪檔：預設主動攻擊，殺死的軍人得到戰場功勳
 
 void init()
 {
@@ -36,6 +36,7 @@ LONG
         "/obj/food/dumpling" : 50,
     ]));
     set_power("B");
+    set("attitude", "peaceful");   // 不主動攻擊（土匪檔預設主動攻擊，使用者指示 2026-12-17）
     setup();
     carry_object("/d/npc/obj/coarse_cloth")->wear();   // 粗布衣
 }

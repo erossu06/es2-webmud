@@ -3,7 +3,7 @@
 
 #include <npc.h>
 inherit F_FIGHTER;
-inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
+inherit F_BANDIT;   // 土匪檔：預設主動攻擊，殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -23,6 +23,7 @@ LONG
     set_skill("dodge", 60);
     set_skill("parry", 60);
     set_power("B");
+    set("attitude", "peaceful");   // 不主動攻擊（土匪檔預設主動攻擊，使用者指示 2026-12-17）
     setup();
     carry_object("/d/npc/obj/steelblade")->wield();
     carry_object("/d/npc/obj/leather_armor")->wear();

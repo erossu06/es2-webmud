@@ -9,7 +9,7 @@
 #include <ansi.h>
 
 inherit F_FIGHTER;
-inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
+inherit F_BANDIT;   // 土匪檔：預設主動攻擊，殺死的軍人得到戰場功勳
 
 #define RAID_D "/daemon/misc/lee_raid_d"
 
@@ -22,6 +22,8 @@ int is_raider() { return 1; }
 void setup_raider()
 {
     set("raider", 1);
+    // 入侵者由 raid_act() 自己找人動手（玩家、村民都打），不用土匪檔的主動攻擊。
+    set("attitude", "peaceful");
     set("chat_chance", 12);
     set("chat_msg", ({ (: raid_act :) }));
 }

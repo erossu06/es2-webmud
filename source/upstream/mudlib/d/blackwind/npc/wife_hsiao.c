@@ -5,7 +5,7 @@
 
 #include <npc.h>
 inherit F_FIGHTER;
-inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
+inherit F_BANDIT;   // 土匪檔：預設主動攻擊，殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -21,6 +21,7 @@ void create()
 LONG
     );
     set_power("B");
+    set("attitude", "peaceful");   // 不主動攻擊（土匪檔預設主動攻擊，使用者指示 2026-12-17）
     setup();
     carry_object("/custom/armor/head/jade_hairpin")->wear();   // 翠玉髮簪
     carry_object("/d/wutang/npc/obj/pink_dress")->wear();   // 淡紅女衫

@@ -21,7 +21,7 @@ void create()
         "李瘋塵看起來相當強壯，一身黑色裝扮，腰上繫著一把長約三尺，形\n"
         "狀類似蟬翼的刀刃。也許他就是十年前江湖中那位殺人不眨眼的蟬翼\n"
         "刀客。\n");
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set_power("B");
     setup();
     carry_object("/custom/weapon/blade/wing_blade")->wield();   // 蟬翼刀

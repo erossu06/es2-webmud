@@ -4,7 +4,8 @@ author: Annihilator <taedlar@gmail.com>
 ---*/
 #include <npc.h>
 
-inherit F_BANDIT;
+inherit F_ROGUE;
+inherit F_BANDIT;   // 土匪檔：殺死的軍人得到戰場功勳（使用者指示，2026-12-17）
 
 private void
 create()
@@ -27,6 +28,7 @@ create()
   set("pursuer", 1);
 
   set_power("B");
+  set("attitude", "peaceful");   // 不主動攻擊（土匪檔預設主動攻擊）
   setup();
   carry_object("/obj/area/obj/cloth")->wear();
   carry_object("/obj/area/obj/shortsword")->wield();

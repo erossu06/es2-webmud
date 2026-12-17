@@ -4,7 +4,7 @@
 
 ## 規則
 
-- 土匪、山賊、盜賊這類匪徒 NPC 一律繼承土匪檔 `/feature/npc/outlaw.c`。
+- 土匪、山賊、盜賊這類匪徒 NPC 一律繼承土匪檔 `/feature/npc/bandit.c`（F_BANDIT）。
 - 殺死土匪的玩家得到戰場功勳 = **土匪等級 × 倍數**。
   倍數與官兵檔給盜賊黑道聲望的公式相同：25 級以下 ×1，26～30 ×2，之後每 5 級加 1，61～65 ×9，66 級以上 ×10。
 - 只有軍人拿得到戰場功勳（`feature/char/score.c` 的系統規則），土匪檔不另外判斷職業。
@@ -13,15 +13,22 @@
 
 ## 寫法
 
-土匪檔只管戰場功勳，不管反應（切磋、被殺時說什麼），所以放在 F_FIGHTER 或舊站 legacy_npc 後面一起繼承：
+土匪檔不管反應（切磋、被殺時說什麼），所以放在 F_FIGHTER 或舊站 legacy_npc 後面一起繼承：
 
 ```c
-inherit F_FIGHTER;                  // 或 inherit "/custom/legacy_npc/legacy_npc";
-inherit "/feature/npc/outlaw.c";    // 土匪檔：殺死的軍人得到戰場功勳
+inherit F_FIGHTER;
+inherit F_BANDIT;                   // 土匪檔：預設主動攻擊，殺死的軍人得到戰場功勳
 ```
 
+舊站 NPC（`inherit "/custom/legacy_npc/legacy_npc";`，沒有 include `<npc.h>`）寫路徑 `inherit "/feature/npc/bandit.c";`。
+
+土匪檔**預設主動攻擊**（`attitude "aggressive"`，見 `docs/AGGRESSIVE_NPC.md`）。不主動攻擊的土匪在自己的 `create()` 裡
+`set("attitude", "peaceful");`：關裴、蕭秋山、蕭夫人、王品、野羊山探子（野羊山、李家村兩隻）、大統領、賊帥
+（使用者指示，2026-12-17）。李家村入侵者（`raider.c`）由突襲事件自己找人動手，也設 peaceful。
+喬陰的市井無賴（`/d/qiaoyin/npc/vagabond`）、雪亭鎮的黑衣老人（`/d/snow/npc/oldman`）也繼承土匪檔、不主動攻擊，反應照舊用 F_ROGUE（使用者指示，2026-12-17）。
+
 戰場功勳由 `adm/daemons/chard.c` 在人物被殺時呼叫土匪的 `killed_by()` 發放（PR 635 加的掛鉤）。
-`/feature/npc/bandit.c`（F_BANDIT）是另一個舊的反應模組（市井無賴、黑衣老人在用），與土匪檔無關。
+原本叫 `/feature/npc/bandit.c` 的舊反應模組（市井無賴、黑衣老人在用）已改名 `/feature/npc/rogue.c`（F_ROGUE）。
 
 李家村突襲的山賊由共用檔 `/d/lee/npc/raider.c` 繼承土匪檔，七種山賊與頭領都跟著生效。
 
@@ -63,4 +70,4 @@ inherit "/feature/npc/outlaw.c";    // 土匪檔：殺死的軍人得到戰場�
 | 司馬強 | `/d/lee/npc/si_ma_chiang` | 70 | 500 | 700 |
 | 西門智 | `/d/lee/npc/hsi_men_chih` | 70 | 1000 | 700 |
 
-主動攻擊的寫法不在這次修改範圍，維持原樣（舊站 NPC 用 `legacy_aggressive`，其餘在各自的 `init()` 裡下殺手）。
+主動攻擊另見 `docs/AGGRESSIVE_NPC.md`（統一改用 `set("attitude", "aggressive")`）。

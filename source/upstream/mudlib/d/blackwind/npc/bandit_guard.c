@@ -2,7 +2,7 @@
 // 區域文件見 docs/AREA_BLACKWIND.md。
 
 inherit "/custom/legacy_npc/legacy_npc";
-inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
+inherit "/feature/npc/bandit.c";   // 土匪檔（F_BANDIT）：預設主動攻擊，殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -17,7 +17,6 @@ void create()
 一個守在寨中要道的黑風寨守衛，身穿皮甲，手按刀柄，目光在來人身上掃來掃去，神情十分警覺。
 LONG
     );
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
     set_skill("blade", 60);
     set_skill("dodge", 50);
     set_skill("parry", 50);

@@ -19,7 +19,7 @@ void create()
     set("long",
         "守護神之遺跡的護衛﹐經受了神明對其心智體力的考驗和鍛煉﹐永生\n"
         "守衛神之遺跡的密寶不受凡人的侵犯。\n");
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set_power("A");
     setup();
     carry_object("/d/baobao/npc/obj/steel_bracers")->wear();   // 精鋼護腕

@@ -2,7 +2,7 @@
 // 待在原地不走動，看到玩家就主動出手（使用者定案，2026-12-16，docs/AREA_GOAT.md）。
 
 inherit "/custom/legacy_npc/legacy_npc";
-inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
+inherit "/feature/npc/bandit.c";   // 土匪檔（F_BANDIT）：預設主動攻擊，殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -18,7 +18,6 @@ void create()
     set_skill("rough-blade", 50);
     map_skill("blade", "rough-blade");
     map_skill("parry", "rough-blade");
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手（不設 legacy_patrol，所以不走動）
     set_power("B");
     setup();
     carry_object("/d/npc/obj/goat_blade")->wield("blade");

@@ -20,7 +20,7 @@ void create()
         "一生都在追求完美的鑄刀技巧，為了能鑄出一把寶刀，不惜千里跋涉到奐族境\n"
         "內偷學手藝。\n");
     set("custom_faction", "fighter.tiger");   // 虎刀門（docs/martial_arts/門派武功對照表.md）
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set_power("A");
     setup();
     carry_object("/d/npc/obj/iron_girth")->wear();   // 精鐵環扣

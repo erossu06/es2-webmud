@@ -9,7 +9,7 @@
 #include <ansi.h>
 
 inherit F_FIGHTER;
-inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
+inherit F_BANDIT;   // 土匪檔：預設主動攻擊，殺死的軍人得到戰場功勳
 
 #define RAID_D "/daemon/misc/lee_raid_d"
 #define TALK   "scout/talking"      // 暫存：正在對誰說開場白（避免重複觸發）
@@ -27,6 +27,7 @@ void create()
     set("age", 24);
     set("long", "一個鬼鬼祟祟的漢子，縮著脖子躲在樹叢的暗處，賊眉鼠眼地四下張望，腰間掛著一把磨得發亮的短刀。\n");
     set_power("C");
+    set("attitude", "peaceful");   // 不主動攻擊（土匪檔預設主動攻擊，使用者指示 2026-12-17）
     setup();
     carry_object("/d/npc/obj/goat_blade")->wield("blade");
 }

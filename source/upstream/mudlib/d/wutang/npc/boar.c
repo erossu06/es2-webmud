@@ -3,16 +3,6 @@
 #include <npc.h>
 
 // 野豬會主動攻擊玩家；被打中受傷後有 20% 機會逃往相鄰的格子。
-void init()
-{
-    object ob = this_player();
-
-    ::init();
-    if( objectp(ob) && userp(ob) && living(this_object()) && !is_fighting(ob)
-    &&  !environment()->query("no_fight") && visible(ob) )
-        kill_ob(ob);
-}
-
 varargs int receive_damage(int damage, object from, object attacker)
 {
     int r = ::receive_damage(damage, from, attacker);
@@ -42,5 +32,6 @@ LONG
     );
     // 野獸強度（1～10），數值見 daemon/race/beast.c。
     set_beast(4);
+    set("attitude", "aggressive");   // 看到玩家就下殺手（戰鬥程式處理，見 combatd.c 的 start_aggressive）
     setup();
 }

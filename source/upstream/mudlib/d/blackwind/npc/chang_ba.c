@@ -11,7 +11,7 @@ LEGACY NPC. 名稱、英文 ID、敘述、年紀、性別、種族、裝備取�
 #include "/daemon/misc/heat_b.h"
 
 inherit "/custom/legacy_npc/legacy_npc";
-inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
+inherit "/feature/npc/bandit.c";   // 土匪檔（F_BANDIT）：預設主動攻擊，殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -33,7 +33,6 @@ void create()
         "刀在手更如虎添翼, 近年來不少高手魂飛虎紋刀下, 在武林中已\n"
         "是惡名昭彰, 他正滿臉邪氣惡狠狠地盯著你。\n");
     set("custom_faction", "fighter.tiger");   // 虎刀門（docs/martial_arts/門派武功對照表.md）
-    set("legacy_aggressive", 1);   // 2026-12-13 使用者指示：張霸是土匪，見到房間裡的玩家都會出手
     set_attr("cor", 45);
     set_attr("str", 40);
     set_attr("con", 60);   // 根骨 60

@@ -20,7 +20,7 @@ void create()
         "馬鍾聖在大漠八魔中是老五，為人沈默寡言，很少說話，但是殺起人來卻也是\n"
         "異常殘忍。馬鍾聖在拳法上的造詣極深，由於和他動過手的人都被他殺了，所\n"
         "以他的武功套路幾乎沒人知道。\n");
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set_skill("fonxiaoken", 200);   // 風嘯拳法（八寶樓設計表）
     map_skill("unarmed", "fonxiaoken");
     set_power("B");

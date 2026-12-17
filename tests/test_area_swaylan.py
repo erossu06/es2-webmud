@@ -201,11 +201,15 @@ def test_forest():
     # 戰場功勳（改由土匪檔依等級計算，使用者指示，2026-12-17）與隨機 5～30 兩。
     for npc in ('bandit', 'bandit_leader', 'bandit_chief', 'bandit_captain', 'bandit_general'):
         s = read(FOREST / 'npc' / (npc + '.c'))
-        assert 'inherit "/feature/npc/outlaw.c";' in s and '"military service"' not in s, npc
+        assert 'inherit F_BANDIT;' in s and '"military service"' not in s, npc
         assert 'carry_money("silver", 5 + random(26));' in s, npc
         for f in re.findall(r'carry_object\("(/[a-z_/]+)"\)', s):
             assert (MUD / (f.lstrip('/') + '.c')).exists(), (npc, f)
-    assert 'kill_ob(ob);' in read(FOREST / 'npc/bandit.c')
+    # 土匪檔預設主動攻擊；大統領、賊帥不主動攻擊（使用者指示，2026-12-17）。
+    for npc in ('bandit', 'bandit_leader', 'bandit_chief'):
+        assert 'set("attitude", "peaceful");' not in read(FOREST / 'npc' / (npc + '.c')), npc
+    for npc in ('bandit_captain', 'bandit_general'):
+        assert 'set("attitude", "peaceful");' in read(FOREST / 'npc' / (npc + '.c')), npc
     assert '右眼卻罩著一只黑皮眼罩' in read(FOREST / 'npc/bandit_general.c')
     assert 'bi_jade_armor' in read(FOREST / 'npc/bandit_chief.c')
     assert 'wolf_armor' not in read(FOREST / 'npc/bandit_captain.c')
