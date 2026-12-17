@@ -282,7 +282,7 @@
   Ｖ闊劍 (Broadsword)
   ```
 
-- **武官(Lieutenant)** `/d/snow/npc/lieutenant`
+- **武官(Lieutenant)** `/d/npc/lieutenant`
 
   ```text
   這是一名指揮官兵的武官﹐他們通常是軍人中出類拔萃的佼佼者。
@@ -3498,7 +3498,7 @@ look bed 查看床；rest bed 或 上床開始休息；backhall 返回家園大�
 | 青衣漢子(Guard) | `/d/snowkeep/npc/guard` | 木橋（雪亭鎮） |
 | 掌櫃(Innkeeper) | `/d/snow/npc/innkeeper` | 客棧大堂（雪亭鎮） |
 | 拾荒老頭(Junkman) | `/d/snow/npc/junkman` | 廣場中央（雪亭鎮） |
-| 武官(Lieutenant) | `/d/snow/npc/lieutenant` | 山路（雪亭鎮） |
+| 武官(Lieutenant) | `/d/npc/lieutenant` | 山路（雪亭鎮） |
 | 楊大嬸(Miller) | `/d/snow/npc/miller` | 磨坊（雪亭鎮） |
 | 黑衣老人(Oldman) | `/d/snow/npc/oldman` | 鄉校（雪亭鎮） |
 | 鐵匠(Smith) | `/d/snow/npc/smith` | 打鐵鋪子（雪亭鎮） |

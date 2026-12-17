@@ -190,7 +190,7 @@ B40-----D40-----F40-----H40-----J40             N40
 | N36 青石拱門 | 青邪宮黑衣衛(Black guard) x4 | `d/chin/npc/black_guard.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | N40 青邪宮 | 青邪宮紅衣衛(Red guard) x2 | `d/chin/npc/red_guard.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | N40 青邪宮 | 青邪宮武士(Thin guard) x4 | `d/chin/npc/chin_guard.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
-| P42 上山小路 | 武官(Lieutenant) x2 | `d/chin/npc/lieutenant.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
+| P42 上山小路 | 武官(Lieutenant) x2 | `d/npc/lieutenant.c` | 2026-12-17 改用通用武官（使用者指示）；舊站版 `d/chin/npc/lieutenant.c` 不再放進地圖 |
 | P42 上山小路 | 振武軍營校尉 任常恩(Jen commando) | `d/chin/npc/jen_commando.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | L44 舊貨商 | 老婆婆(Old woman) | `d/chin/npc/old_woman.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | L44 舊貨商 | 城隍爺(Town god) | `d/chin/npc/town_god.c` | 設計表沒有，另外加放：鬼魂可向他報到（register）還陽。複製自五堂鎮 `d/wutang/npc/town_god.c`（2026-12-17） |

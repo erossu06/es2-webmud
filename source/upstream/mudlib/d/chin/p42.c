@@ -16,7 +16,7 @@ LONG
         "southdown" : __DIR__"p44",
     ]));
     set("objects", ([
-        "/d/chin/npc/lieutenant" : 2,
+        "/d/npc/lieutenant" : 2,
         "/d/chin/npc/jen_commando" : 1,
     ]));
     set("outdoors", "chin");

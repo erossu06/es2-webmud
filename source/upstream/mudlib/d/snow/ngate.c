@@ -7,7 +7,7 @@ inherit ROOM;
 // 往北（野羊山）的盤查寫在房間裡（使用者指示，2026-12-17）：
 // 房裡只要有清醒的官兵或武官，根基尚淺的人往北就會被攔下；
 // 官兵、武官都打倒或引開後才放行。
-#define GUARDS ({ "/d/npc/garrison", "/d/snow/npc/lieutenant" })
+#define GUARDS ({ "/d/npc/garrison", "/d/npc/lieutenant" })
 
 int valid_leave(object me, string dir)
 {
@@ -46,7 +46,7 @@ LONG
   ]));
   set("objects", ([
 	"/d/npc/garrison": 4,
-	__DIR__"npc/lieutenant": 1,
+	"/d/npc/lieutenant": 1,
 	"/d/npc/ghost/tiger_thrall": 1,
   ]) );
 

@@ -125,7 +125,7 @@ def test_special_rooms():
 def test_npc_placement():
     placed = {
         'J24': {'yen_hong', 'senkun_tez'}, 'L28': {'yu_wen'}, 'T26': {'taoist_master', 'sonchin_taoist'}, 'T28': {'island_master', 'huge_monkey'},
-        'P42': {'lieutenant', 'jen_commando'}, 'P46': {'jia_qiu_yu', 'hsu_xiao_er'}, 'V46': {'liu_shang_min'}, 'V48': {'chin_chao_tian'},
+        'P42': {'jen_commando'}, 'P46': {'jia_qiu_yu', 'hsu_xiao_er'}, 'V46': {'liu_shang_min'}, 'V48': {'chin_chao_tian'},
     }
     for room, names in placed.items():
         found = set(re.findall(r'"/d/chin/npc/([a-z_]+)" : \d+', room_src(room)))
@@ -133,6 +133,9 @@ def test_npc_placement():
         for n in names:
             assert (C / 'npc' / (n + '.c')).exists(), n
     assert '"/d/npc/swordman" : 4' in room_src('N34')
+    # 上山小路的武官改用通用武官（使用者指示，2026-12-17）
+    assert '"/d/npc/lieutenant" : 2' in room_src('P42')
+    assert (MUD / 'd' / 'npc' / 'lieutenant.c').exists()
     assert (MUD / 'd' / 'npc' / 'swordman.c').exists()
     assert '"/d/chin/npc/liuye_the_master_of_grimace" : 1' in room_src('N22')
     assert '"/d/chin/npc/taoist_leader" : 1' in room_src('F24')
