@@ -1,4 +1,4 @@
-// 會攔人前往野羊山的官兵，專屬於雪亭鎮山路（/d/snow/ngate）。
+// 雪亭鎮山路（/d/snow/ngate）的官兵；往北的盤查寫在山路房間裡，有它在場就會攔人。
 // 其他地方要放官兵，請用不會攔人的 /d/npc/garrison。
 
 
@@ -24,22 +24,6 @@ void create()
     setup();
     carry_object( STOCK_ARMOR("cloth") )->wear();
     carry_object( STOCK_WEAPON("broadsword") )->wield();
-}
-
-void init()
-{
-    ::init();
-    add_action("intercept", "go");
-}
-
-int intercept(string arg)
-{
-    if( (arg!= "north") || !this_player()->visible(this_object()) ) return 0;
-
-    if( this_player()->query_level() >= 10 ) return 0;
-    write( name() + "將你攔了下來。\n");
-    do_chat((: command, "say 野羊山最近有盜匪出沒﹐你們走別條路吧。":) );
-    return 1;
 }
 
 int accept_fight(object ob)
