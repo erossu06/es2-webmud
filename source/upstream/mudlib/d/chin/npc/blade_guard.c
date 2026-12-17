@@ -1,5 +1,5 @@
 // /d/chin/npc/blade_guard.c — 青邪宮 NPC：青邪帶刀衛（Blade guard），在青邪宮地面巡邏。設計：docs/AREA_CHIN.md、docs/maps/八穴鬼徑與NPC.xlsx（使用者，2026-12-10）。
-inherit "/custom/legacy_npc/legacy_npc";
+inherit "/d/chin/npc/chin_base";   // 青邪衛士共用基底：殺了會被青邪尋仇
 
 /* 巡邏：只走青邪宮地面的房間（不下地底、不進草原），見 docs/AREA_CHIN.md。 */
 void patrol()
