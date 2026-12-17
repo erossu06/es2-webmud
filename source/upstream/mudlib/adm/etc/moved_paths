@@ -406,3 +406,5 @@
 # 2026-12-16：隱教兩位舊站 NPC 放進野羊山。
 /custom/legacy_npc/huang /d/goat/npc/huang
 /custom/legacy_npc/li_fong_hwa /d/goat/npc/li_fong_hwa
+# 2026-12-17：雪亭鎮官兵與通用官兵合併（山路盤查改寫在房間裡）。
+/d/snow/npc/garrison /d/npc/garrison

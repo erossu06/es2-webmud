@@ -272,7 +272,7 @@
 
 **NPC 敘述：**
 
-- **官兵(Garrison)** `/d/snow/npc/garrison` ×4
+- **官兵(Garrison)** `/d/npc/garrison` ×4
 
   ```text
   一位負責維護地方治安的官兵﹐他們受過相當的訓練﹐有時候
@@ -3493,7 +3493,7 @@ look bed 查看床；rest bed 或 上床開始休息；backhall 返回家園大�
 | 小孩(Child) | `/d/snow/npc/child3` | 私塾（雪亭鎮） |
 | 工頭(Foreman) | `/d/snow/npc/foreman` | 貨棧（雪亭鎮） |
 | 瞎眼老太婆(Blind gammer) | `/d/snow/npc/gammer` | 廣場中央（雪亭鎮） |
-| 官兵(Garrison) | `/d/snow/npc/garrison` | 山路（雪亭鎮） |
+| 官兵(Garrison) | `/d/npc/garrison` | 山路（雪亭鎮） |
 | 白衣女子(Girl) | `/d/snow/npc/girl` | 破舊大宅正廳（雪亭鎮） |
 | 青衣漢子(Guard) | `/d/snowkeep/npc/guard` | 木橋（雪亭鎮） |
 | 掌櫃(Innkeeper) | `/d/snow/npc/innkeeper` | 客棧大堂（雪亭鎮） |

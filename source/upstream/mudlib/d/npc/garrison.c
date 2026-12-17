@@ -1,6 +1,5 @@
 // /d/npc/garrison.c — 各區域通用的官兵。
-// 與 /d/snow/npc/garrison 相同，但不會攔人前往野羊山；
-// 會攔人的那組專屬於雪亭鎮山路（/d/snow/ngate）。
+// 雪亭鎮山路（/d/snow/ngate）也放這組；往北的盤查寫在山路房間裡，不在官兵身上。
 
 #include <npc.h>
 
