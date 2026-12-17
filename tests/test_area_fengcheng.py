@@ -76,10 +76,13 @@ def test_inn_and_no_fight():
 
 def test_gate_guard_blocks_until_riddle_solved():
     g = read(S / 'general_gate.c')
-    assert 'dir == "north" && !me->query("quest/fengcheng_riddle")' in g
+    assert 'dir == "north" && !me->query_temp("fengcheng_pass")' in g
     assert 'guard->warn(me);' in g and 'return ::valid_leave(me, dir);' in g
     c = read(S / 'npc' / 'child.c')
-    assert 'who->set("quest/fengcheng_riddle", 1);' in c
+    # 標記是暫時的（下線消失、跳窗出樓也消失），不再寫成永久的 quest 記錄。
+    assert 'who->set_temp("fengcheng_pass", 1);' in c and 'set("quest/fengcheng_riddle"' not in c + g
+    # 舊的永久記錄：走過將軍府或見到小孩時清掉。
+    assert 'me->delete("quest/fengcheng_riddle");' in g and 'who->delete("quest/fengcheng_riddle");' in c
     # 小孩：玩家進來就問要不要猜；用 say 或正面表情同意；答案也用 say（不用 ask）。
     assert 'void relay_say(object who, string msg)' in c and 'void relay_emote(object who, string verb)' in c
     assert 'accept_inquiry' not in c and '要不要來猜個謎語啊' in c and '將軍府裡藏了八個鬼喔' in c

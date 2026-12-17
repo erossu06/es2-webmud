@@ -4,7 +4,8 @@
 //   1. 玩家走進小巷，小孩問他要不要猜謎語。
 //   2. 玩家用 say 說「好」「是」「沒問題」之類的話，或對小孩做正面的表情（點頭、微笑、鼓掌…）算同意。
 //   3. 小孩隨機出一題「你說說看…是甚麼字？」，玩家用 say 說出答案。
-//   4. 答對：小孩說出將軍府的秘密，並記下 quest/fengcheng_riddle，將軍府門衛從此不再攔人。
+//   4. 答對：小孩說出將軍府的秘密，並記下暫時標記 fengcheng_pass，將軍府門衛就不再攔人。
+//      標記下線就消失，從八寶樓頂樓跳窗出來也會消失（使用者決定，2026-12-17）。
 //   答錯可以重答；離開小巷再回來，小孩會重新問起。
 
 #include <npc.h>
@@ -49,13 +50,16 @@ void create()
     setup();
 }
 
-// 玩家走進來：還沒猜對過的，小孩過一會兒問他要不要猜謎語。
+// 玩家走進來：這次上線還沒猜對過（或跳窗出樓後）的，小孩過一會兒問他要不要猜謎語。
 void init()
 {
     object who = this_player();
 
     ::init();
-    if( !objectp(who) || !userp(who) || who->query("quest/fengcheng_riddle") ) return;
+    // 舊版的永久字謎記錄已經不用，見到小孩時順手清掉（使用者決定，2026-12-17）。
+    if( objectp(who) && userp(who) && who->query("quest/fengcheng_riddle") )
+        who->delete("quest/fengcheng_riddle");
+    if( !objectp(who) || !userp(who) || who->query_temp("fengcheng_pass") ) return;
     who->delete_temp("fengcheng_riddle");
     who->set_temp("fengcheng_riddle/stage", "offer");
     call_out("offer", TICK, who);
@@ -121,7 +125,7 @@ void relay_say(object who, string msg)
     if( stage != "answer" ) return;
     if( strsrch(msg, who->query_temp("fengcheng_riddle/answer")) >= 0 ) {
         who->delete_temp("fengcheng_riddle");
-        who->set("quest/fengcheng_riddle", 1);
+        who->set_temp("fengcheng_pass", 1);
         command("emote 瞪大了眼睛，拍著手笑了起來");
         command("say 答對了！" + who->name() + "真聰明！");
         call_out("tell_secret", TICK, who);

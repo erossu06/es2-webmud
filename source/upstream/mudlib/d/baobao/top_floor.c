@@ -22,6 +22,7 @@ int do_jump(string arg)
         return notify_fail("你現在沒有辦法這麼做。\n");
 
     message_vision("$N往窗戶一躍，縱身而下！\n", me);
+    me->delete_temp("fengcheng_pass");   // 跳窗出樓，要再猜一次字謎才能進將軍府（使用者決定，2026-12-17）
     if( !me->move("/d/fengcheng/general_gate") ) return 0;
     message("vision", me->name() + "從高處躍了下來。\n", environment(me), ({ me }));
 

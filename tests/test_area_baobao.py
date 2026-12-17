@@ -67,6 +67,7 @@ def test_top_floor_jump():
     assert 'damage_stat("kee", max / 10)' in s and 'me->unconcious();' in s
     assert '/d/fengcheng/general_gate' in s
     assert '縱身一躍 (jump) 就可以回到將軍府前廣場' in s
+    assert 'me->delete_temp("fengcheng_pass");' in s     # 跳窗出樓，進將軍府的標記消失
 
 
 def test_npcs():

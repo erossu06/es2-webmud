@@ -1,5 +1,5 @@
 // /d/fengcheng/npc/gate_guard.c — 風城 NPC：將軍府門衛（H14）。
-// 沒猜對小巷小孩的字謎（quest/fengcheng_riddle）的人，不讓往北進內院廣場；攔人的判斷在 general_gate.c。
+// 沒猜對小巷小孩的字謎（暫時標記 fengcheng_pass）的人，不讓往北進內院廣場；攔人的判斷在 general_gate.c。
 
 #include <npc.h>
 
