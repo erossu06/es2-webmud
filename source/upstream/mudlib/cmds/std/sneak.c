@@ -76,7 +76,8 @@ int main(object me, string arg)
         obsp += obsr->query_skill("force");
     }
 
-    skill = skill * 3 + me->query_stat("gin") / 10 + me->query_skill("move");
+    // move 用完整行動力（屬性算出的基本行動力加上裝備與狀態的加成；使用者指示，2026-12-17）。
+    skill = skill * 3 + me->query_stat("gin") / 10 + me->query_ability("move");
 
 //    printf("潛行技巧 %d，觀察者 %d。\n", skill, obsp);
 
