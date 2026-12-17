@@ -6,8 +6,7 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 舊站區域：風城；房間：—。
 尚未製作的裝備（先空著）：太陽巨神劍(Sun colosus sword)。
 */
-inherit "/custom/legacy_npc/legacy_npc";
-inherit "/feature/npc/soldier.c";   // 官兵：被殺時求援、同伴互助、官府記仇標記（2026-12-17）；legacy_npc 已帶進 npc.h，所以寫路徑
+inherit "/custom/legacy_npc/legacy_soldier";   // 舊站 NPC＋官兵檔：被殺時求援、同伴互助、官府記仇標記（2026-12-17）
 
 void create()
 {

@@ -5,8 +5,7 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 「舊有 NPC 待製作清單」（2026-10-15）。尚未放入地圖。
 舊站區域：未能判定；房間：—。
 */
-inherit "/custom/legacy_npc/legacy_npc";
-inherit "/feature/npc/soldier.c";   // 官兵：被殺時求援、同伴互助、官府記仇標記（2026-12-17）；legacy_npc 已帶進 npc.h，所以寫路徑
+inherit "/custom/legacy_npc/legacy_soldier";   // 舊站 NPC＋官兵檔：被殺時求援、同伴互助、官府記仇標記（2026-12-17）
 
 void create()
 {
