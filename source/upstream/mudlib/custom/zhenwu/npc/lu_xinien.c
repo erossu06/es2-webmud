@@ -1,6 +1,6 @@
 #include <npc.h>
 #include <ansi.h>
-inherit F_VILLAGER;
+inherit F_SOLDIER;
 
 // The ten weapon skills 魯熙年 can pass on via "acquire <skill> from lu" --
 // the base five hand-to-hand weapon types, each in its single- and
