@@ -193,6 +193,7 @@ B40-----D40-----F40-----H40-----J40             N40
 | P42 上山小路 | 武官(Lieutenant) x2 | `d/chin/npc/lieutenant.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | P42 上山小路 | 振武軍營校尉 任常恩(Jen commando) | `d/chin/npc/jen_commando.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | L44 舊貨商 | 老婆婆(Old woman) | `d/chin/npc/old_woman.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
+| L44 舊貨商 | 城隍爺(Town god) | `d/chin/npc/town_god.c` | 設計表沒有，另外加放：鬼魂可向他報到（register）還陽。複製自五堂鎮 `d/wutang/npc/town_god.c`（2026-12-17） |
 | P44 上山小路 | 引水竹(Water bamboo) | `d/chin/obj/bamboo.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，引水竹（Bamboo）容量 200 升 |
 | V44 驛馬車內 | 劉愾之(Liu kai-zhi) | `d/chin/npc/liu_kai_zhi.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | P46 山洞前廣場 | 賈秋雨(Gia chiu-wu) | `d/chin/npc/jia_qiu_yu.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |

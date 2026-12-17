@@ -17,6 +17,7 @@ LONG
     ]));
     set("objects", ([
         "/d/chin/npc/old_woman" : 1,
+        "/d/chin/npc/town_god" : 1,   // 城隍爺：鬼魂可向他報到還陽（使用者指示，2026-12-17）
     ]));
     set("no_fight", 1);   // 當鋪是非戰區（使用者指示，2026-12-08）
     set("map/area", "青邪宮");
