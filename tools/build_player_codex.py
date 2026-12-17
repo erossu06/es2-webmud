@@ -7,7 +7,7 @@
 - 不寫公式、檔案路徑與英文代碼；NPC 不顯示等級與戰力；技能只寫會增長哪些屬性。
 - 要特殊動作才進得去的房間照常顯示，但不說明怎麼進去。
 - 解謎才學得到的武功（docs/martial_arts/門派武功對照表.md 學習條件為「解謎」）不列。
-- 門派文字讀 docs/catalog/玩家圖鑑_門派.md。
+- 門派文字讀 docs/catalog/玩家圖鑑_門派.md；故事分頁（神話、編年史）讀 docs/catalog/玩家圖鑑_故事.md。
 
 用法：
     python3 tools/build_player_codex.py                 # 輸出 web/codex.html
@@ -29,6 +29,7 @@ OUT = ROOT / 'web' / 'codex.html'
 FACTION_DOC = ROOT / 'docs' / 'catalog' / '玩家圖鑑_門派.md'
 SKILL_DOC = ROOT / 'docs' / 'catalog' / '玩家圖鑑_技能.md'
 SPELL_DOC = ROOT / 'docs' / 'catalog' / '玩家圖鑑_法術.md'
+STORY_DOC = ROOT / 'docs' / 'catalog' / '玩家圖鑑_故事.md'
 HELP_DIR = MUD / 'docs' / 'help'
 SKILL_TABLE = ROOT / 'docs' / 'martial_arts' / '門派武功對照表.md'
 START = '/d/snow/inn_hall'
@@ -403,6 +404,35 @@ ANSI_MACRO = {'BLK': '30', 'RED': '31', 'GRN': '32', 'YEL': '33', 'BLU': '34', '
               'HIW': '1;37'}
 
 
+# ---------------------------------------------------------------- 故事分頁
+# 三朝年號（舊官網年表：一百二十四年前武貞、四十八年前智賢、三十年前祐聖登基）。
+# 各年只寫年號，不另算距今年數：舊資料的「幾年前」有算頭不算頭的差異，換算會差一年。
+ERAS = [('武貞', '於蘭鼎元', '一百二十四年前登基，在位七十六年'),
+        ('智賢', '於蘭煜晨', '四十八年前登基，在位十八年'),
+        ('祐聖', '於蘭韜', '三十年前登基，當今在位')]
+
+
+def load_story():
+    """讀 docs/catalog/玩家圖鑑_故事.md：## 神話（段落）、## 編年史（- 年份｜月份｜天朝或江湖｜敘述）。
+    編年史依時代分組（上古、武貞、智賢、祐聖），同一年的事件放在同一格。"""
+    sections = dict(bc.load_md_sections(STORY_DOC))
+    myth = [p.strip() for p in sections.get('神話', '').split('\n\n') if p.strip()]
+    eras, cur = [], None
+    for line in sections.get('編年史', '').splitlines():
+        if not line.startswith('- '):
+            continue
+        year, month, side, text = [x.strip() for x in line[2:].split('｜', 3)]
+        era = next((e for e in ERAS if year.startswith(e[0])), None)
+        name, ruler, note = era if era else ('上古', '', '')
+        if not cur or cur['name'] != name:
+            cur = {'name': name, 'ruler': ruler, 'note': note, 'years': []}
+            eras.append(cur)
+        if not cur['years'] or cur['years'][-1]['label'] != year:
+            cur['years'].append({'label': year, 'events': []})
+        cur['years'][-1]['events'].append({'month': month, 'side': side, 'text': text})
+    return {'myth': myth, 'eras': eras}
+
+
 def load_affixes():
     """武器詞綴（adm/daemons/enhanced.c 的 AFFIX_PREFIX／AFFIX_SUFFIX／AFFIX_COLOR_CODE 與 roll_affix 的機率）。"""
     if not ENHANCE_D.exists():
@@ -761,7 +791,7 @@ def main(out):
     pdata = {
         'areas': areas, 'rooms': out_rooms, 'npcs': out_npcs, 'factions': out_factions, 'skills': out_skills,
         'weapons': out_items['weapons'], 'armors': out_items['armors'], 'items': out_items['items'],
-        'attrCalc': attr_calc_data(skill_by_code), 'levelCalc': level_calc_data(), 'weaponKinds': bc.WEAPON_KIND, 'slots': bc.SLOT, 'affixes': load_affixes(),
+        'attrCalc': attr_calc_data(skill_by_code), 'levelCalc': level_calc_data(), 'weaponKinds': bc.WEAPON_KIND, 'slots': bc.SLOT, 'affixes': load_affixes(), 'story': load_story(),
         'counts': {'rooms': len(out_rooms), 'areas': len(areas), 'npcs': len(out_npcs), 'factions': len(out_factions),
                    'skills': len(out_skills), 'weapons': len(out_items['weapons']), 'armors': len(out_items['armors']),
                    'items': len(out_items['items'])},

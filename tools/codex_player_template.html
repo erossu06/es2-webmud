@@ -189,6 +189,45 @@ svg.map .nm-long { font-size: 10px; }
 .attr-bar.top i { background: var(--seal); }
 .attr-bar span:last-child { text-align: right; }
 .calc-note { margin: 0; padding: 10px 14px; border-radius: 6px; background: var(--seal-soft); color: var(--fg); font-size: 0.9rem; }
+/* 故事分頁：神話與編年史。編年史仿企業沿革的時間軸：中間一條朱砂線，年份在線上，
+   左欄天朝（朝廷）大事、右欄江湖大事；窄螢幕改成單欄，線移到左邊。 */
+.story { padding-top: 16px; max-width: 920px; }
+.myth { display: grid; gap: 14px; max-width: 46em; }
+.myth p { margin: 0; line-height: 2; text-indent: 2em; }
+.myth .spirits { text-indent: 0; padding: 10px 14px; border-radius: 6px; background: var(--accent-soft); font-size: 0.92rem; line-height: 1.8; }
+.tl { --yw: 9em; position: relative; }
+.tl::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--seal); opacity: 0.55; }
+.tl-cols, .tl-year { display: grid; grid-template-columns: minmax(0, 1fr) var(--yw) minmax(0, 1fr); }
+.tl-cols { position: relative; z-index: 2; background: var(--bg); padding: 10px 0 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.tl-cols h3 { margin: 0; text-align: center; font: 700 1.1rem var(--serif); color: var(--seal); }
+.tl-cols h3:last-child { grid-column: 3; }
+.tl-era { position: relative; z-index: 1; text-align: center; margin: 26px 0 10px; }
+.tl-era span { display: inline-block; background: var(--panel); border: 1px solid var(--seal); color: var(--seal); border-radius: 999px; padding: 4px 18px; font: 700 1.05rem var(--serif); }
+.tl-era small { display: table; margin: 4px auto 0; padding: 0 8px; background: var(--bg); color: var(--muted); font-size: 0.82rem; }
+.tl-year { position: relative; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.tl-y { grid-column: 2; grid-row: 1; align-self: start; text-align: center; position: relative; z-index: 1; }
+.tl-y span { display: inline-block; background: var(--bg); padding: 2px 4px; font: 700 1rem var(--serif); color: var(--seal); font-variant-numeric: tabular-nums; }
+.tl-side { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.tl-side.l { grid-column: 1; grid-row: 1; }
+.tl-side.r { grid-column: 3; grid-row: 1; }
+.tl-ev { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 0.92rem; line-height: 1.75; }
+.tl-side.l .tl-ev::after, .tl-side.r .tl-ev::before { content: ""; position: absolute; top: 14px; width: 7px; height: 7px; background: var(--seal); }
+.tl-side.l .tl-ev::after { right: -12px; }
+.tl-side.r .tl-ev::before { left: -12px; }
+.tl-ev .m { display: block; color: var(--seal); font-weight: 700; font-size: 0.82rem; }
+@media (max-width: 680px) {
+  .tl { --yw: 0px; padding-left: 18px; }
+  .tl::before { left: 6px; }
+  .tl-cols { display: none; }
+  .tl-year { grid-template-columns: minmax(0, 1fr); }
+  .tl-y { grid-column: 1; grid-row: auto; text-align: left; margin-left: -18px; }
+  .tl-side.l, .tl-side.r { grid-column: 1; grid-row: auto; }
+  .tl-side.l .tl-ev::after { display: none; }
+  .tl-side.r .tl-ev::before, .tl-side.l .tl-ev::before { content: ""; position: absolute; top: 14px; left: -16px; width: 7px; height: 7px; background: var(--seal); }
+  .tl-ev .who { display: inline-block; margin-right: 6px; color: var(--muted); font-size: 0.8rem; }
+}
+.tl-ev .who { display: none; }
+@media (max-width: 680px) { .tl-ev .who { display: inline-block; } }
 /* 遊戲裡的 ANSI 顏色 */
 .a1 { font-weight: 700; }
 .a30 { color: var(--c-black); } .a31 { color: var(--c-red); } .a32 { color: var(--c-green); } .a33 { color: var(--c-yellow); }
@@ -269,6 +308,7 @@ html.embed .tools { padding-top: 10px; }
     { key: 'weapons', label: '武器' },
     { key: 'armors', label: '防具' },
     { key: 'items', label: '物品' },
+    { key: 'story', label: '故事' },
     { key: 'calc', label: '計算機' },
   ];
   const state = { tab: 'areas', q: '', sub: {}, open: null, area: D.areas[0] && D.areas[0].key, room: null };
@@ -904,9 +944,36 @@ html.embed .tools { padding-top: 10px; }
   document.addEventListener('input', onCalc);
   document.addEventListener('change', onCalc);
 
+
+  // ---------------------------------------------------------------- 故事
+  // 故事分頁讀 docs/catalog/玩家圖鑑_故事.md：神話、編年史兩個分支。
+  const STORY = [{ key: 'chronicle', label: '編年史' }, { key: 'myth', label: '神話' }];
+  function renderStory() {
+    const S = D.story || { myth: [], eras: [] };
+    const cur = state.sub.story || STORY[0].key;
+    const chips = `<div class="chips" role="group" aria-label="故事">` + STORY.map(c =>
+      `<button class="chip" data-sub="${esc(c.key)}" aria-pressed="${cur === c.key}">${esc(c.label)}</button>`).join('') + '</div>';
+    if (cur === 'myth') {
+      const paras = S.myth.map(p => p.startsWith('十三靈：') ? `<p class="spirits">${esc(p)}</p>` : `<p>${esc(p)}</p>`).join('');
+      return `<div class="tools">${chips}</div><div class="story"><div class="myth">${paras}</div></div>`;
+    }
+    const ev = (e, who) => `<div class="tl-ev"><span class="who">${esc(who)}</span>${e.month ? `<span class="m">${esc(e.month)}</span>` : ''}${esc(e.text)}</div>`;
+    const body = S.eras.map(era => {
+      const head = `<div class="tl-era"><span>${esc(era.name)}${era.ruler ? `・${esc(era.ruler)}` : ''}</span>${era.note ? `<small>${esc(era.note)}</small>` : ''}</div>`;
+      const years = era.years.map(y => {
+        const l = y.events.filter(e => e.side === '天朝'), r = y.events.filter(e => e.side !== '天朝');
+        return `<div class="tl-year"><div class="tl-y"><span>${esc(y.label)}</span></div>` +
+          `<div class="tl-side l">${l.map(e => ev(e, '天朝')).join('')}</div>` +
+          `<div class="tl-side r">${r.map(e => ev(e, '江湖')).join('')}</div></div>`;
+      }).join('');
+      return head + years;
+    }).join('');
+    return `<div class="tools">${chips}</div><div class="story"><div class="tl"><div class="tl-cols"><h3>天朝大事</h3><h3>江湖大事</h3></div>${body}</div></div>`;
+  }
+
   // ---------------------------------------------------------------- 事件
   function render() {
-    const f = { skills: renderSkills, weapons: renderWeapons, armors: renderArmors, items: renderItems, npcs: renderNpcs, factions: renderFactions, areas: renderAreas, calc: renderCalc }[state.tab];
+    const f = { skills: renderSkills, weapons: renderWeapons, armors: renderArmors, items: renderItems, npcs: renderNpcs, factions: renderFactions, areas: renderAreas, story: renderStory, calc: renderCalc }[state.tab];
     const hadFocus = document.activeElement && document.activeElement.id === 'q';
     const pos = hadFocus ? document.activeElement.selectionStart : 0;
     // 點房間會重畫地圖區：同一個區域時保留地圖捲動的位置
