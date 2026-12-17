@@ -1,5 +1,6 @@
-// /d/wutang/npc/young_man.c — 五堂鎮 NPC：小鼠兒（依五堂鎮設計表）。
-// 拉人力車往返青邪廣場與五堂鎮口（使用者指示，2026-12-12），共用檔見 npc/rickshaw.c。
+// /d/chin/npc/young_man.c — 青邪廣場 NPC：小鼠兒（依五堂鎮設計表）。
+// 拉人力車往返青邪廣場與五堂鎮口（使用者指示，2026-12-12），共用檔見 /d/wutang/npc/rickshaw.c。
+// 與老火一邊一隻：小鼠兒由青邪廣場 T44 產生、老火由五堂鎮口產生，比照老駱與小黃（使用者指示，2026-12-18）。
 
 #include <npc.h>
 inherit F_VILLAGER;

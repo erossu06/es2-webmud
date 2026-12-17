@@ -223,8 +223,9 @@ B40-----D40-----F40-----H40-----J40             N40
 | J14 後院 | saffron x2 | `d/chin/obj/saffron.c` |
 | L30 青邪宮哭笑門通道 | blade_man x1 | `d/chin/npc/blade_man.c` |
 | F42 草原入口 | yu_shao_me x1 | `d/chin/npc/yu_shao_me.c` |
-| T44 廣場 | young_man x1 | `d/wutang/npc/young_man.c` |
+| T44 廣場 | 小鼠兒 (Young man) x1 | `d/chin/npc/young_man.c` |
 
+- 人力車伕小鼠兒（`d/chin/npc/young_man.c`）放青邪、老火放五堂鎮口，一邊一隻，重開時各產生一隻（比照老駱、小黃，2026-12-18）。
 - 狻猊、小金鼠只在草原（25 格）裡走動；青邪帶刀衛在青邪宮地面巡邏（不下地底、不進草原）。
 - 雪白巨猿會保護邯逸山：主人被攻擊時一起出手。
 - 踏天神牛（`old_ox.c`）在爛泥塘吹口哨（whistle）時出現，擊殺後留下老牛筋（目前沒有用途）；

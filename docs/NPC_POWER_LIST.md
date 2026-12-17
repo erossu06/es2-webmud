@@ -108,7 +108,7 @@
 | 99 | 五堂鎮 | 葉翔 | `d/wutang/npc/yaesae.c` | 盜賊 | 30 | A |
 | 100 | 五堂鎮 | 楊子陵 | `d/wutang/npc/yang_zlin.c` | 武者 | 45 | A |
 | 101 | 五堂鎮 | 青年公子 | `d/wutang/npc/young_gentleman.c` | 平民 | 10 | C |
-| 102 | 五堂鎮 | 小鼠兒 | `d/wutang/npc/young_man.c` | 平民 | 1 | C |
+| 102 | 青邪 | 小鼠兒 | `d/chin/npc/young_man.c` | 平民 | 1 | C |
 | 103 | 五堂鎮 | 青年書生 | `d/wutang/npc/young_scholar.c` | 平民 | 10 | C |
 | 104 | 五堂鎮 | 雍泰 | `d/wutang/npc/yung_tai.c` | 武者 | 20 | B |
 | 105 | 五堂鎮 | 梅影風 | `d/swaylan/lunmay/npc/may_yin_fong.c` | 武者 | 60 | S |
