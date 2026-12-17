@@ -2,6 +2,7 @@
 
 #include <npc.h>
 inherit F_FIGHTER;
+inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -22,7 +23,6 @@ LONG
     set_skill("dodge", 100);
     set_skill("parry", 100);
     set_skill("unarmed", 100);
-    set("bounty", ([ "military service": 1000 ]));
     set_power("A");
     setup();
     carry_object("/d/swaylan/forest/npc/obj/needle_sword")->wield();      // 雙鬢鋏

@@ -198,11 +198,10 @@ def test_forest():
     assert exits('/d/swaylan/forest/tunnel')['north'] == '/d/swaylan/forest/clearing'
     s = read(FOREST / 'hideout.c')
     assert 'arg != "石頭"' in s and 'move("/d/swaylan/forest/chamber")' in s
-    # 戰場功勳與隨機 5～30 兩。
-    for npc, merit in (('bandit', 45), ('bandit_leader', 100), ('bandit_chief', 150),
-                       ('bandit_captain', 750), ('bandit_general', 1000)):
+    # 戰場功勳（改由土匪檔依等級計算，使用者指示，2026-12-17）與隨機 5～30 兩。
+    for npc in ('bandit', 'bandit_leader', 'bandit_chief', 'bandit_captain', 'bandit_general'):
         s = read(FOREST / 'npc' / (npc + '.c'))
-        assert f'"military service": {merit} ]' in s, npc
+        assert 'inherit "/feature/npc/outlaw.c";' in s and '"military service"' not in s, npc
         assert 'carry_money("silver", 5 + random(26));' in s, npc
         for f in re.findall(r'carry_object\("(/[a-z_/]+)"\)', s):
             assert (MUD / (f.lstrip('/') + '.c')).exists(), (npc, f)

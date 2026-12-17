@@ -6,6 +6,7 @@
 #include <npc.h>
 #include <ansi.h>
 inherit F_FIGHTER;
+inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
 
 #define BLADE  "/d/npc/obj/steelblade"
 #define ASKING "soonlight/asking"     // 大統領暫存：正在等誰回答
@@ -35,7 +36,6 @@ LONG
         "大統領罵道：「官兵算什麼東西，有種就進林子裡來！」\n",
         "大統領恨恨地說：「老子堂堂好漢，竟要龜縮在這鳥地方！」\n",
     }));
-    set("bounty", ([ "military service": 750 ]));
     set_power("A");
     setup();
     carry_object("/d/swaylan/forest/npc/obj/large_axe")->wield();

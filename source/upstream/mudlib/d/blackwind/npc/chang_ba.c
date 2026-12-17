@@ -11,6 +11,7 @@ LEGACY NPC. 名稱、英文 ID、敘述、年紀、性別、種族、裝備取�
 #include "/daemon/misc/heat_b.h"
 
 inherit "/custom/legacy_npc/legacy_npc";
+inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -42,8 +43,6 @@ void create()
     map_skill("force", "tiger force");
     set_stat_maximum("gin", 1500);
     set_stat_maximum("kee", 2000);
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 1000 ]));
     set_power("S");
     setup();
     set_recovery(3);   // 吃三次藥（共用機制，見 std/char/npc.c）

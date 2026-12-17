@@ -17,8 +17,6 @@ void create()
     set("long",
         "一個膀闊腰圓的大漢，渾身筋肉虯結，肩上扛著一柄比人頭還大的黑鐵槌。看起來粗枝大葉，真動起手來卻狂野凶悍，全然不在乎傷到旁人。\n");
     set_skill("powerblow", 120);
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 1000 ]));
     set_power("A");
     setup_raider();
     setup();

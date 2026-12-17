@@ -5,6 +5,7 @@
 
 #include <npc.h>
 inherit F_FIGHTER;
+inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -19,8 +20,6 @@ void create()
 一個眉目冷豔的婦人，鬢邊斜插一支翠玉髮簪，腰間交叉掛著兩柄短刺。她嘴角總噙著一絲似笑非笑的神情，眼神卻冷得像刀鋒，寨裡的漢子背地裡都說，教頭夫人下手比教頭還狠。
 LONG
     );
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 50 ]));
     set_power("B");
     setup();
     carry_object("/custom/armor/head/jade_hairpin")->wear();   // 翠玉髮簪

@@ -8,6 +8,7 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 舊站區域：黑風寨；房間：黑風寨大廳。
 */
 inherit "/custom/legacy_npc/legacy_npc";
+inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -28,8 +29,6 @@ void create()
         "自行修練, 已經到了爐火純青的地步。\n");
     set("custom_faction", "fighter.fonxan");   // 封山派（docs/martial_arts/門派武功對照表.md）
     set("legacy_aggressive", 1);   // 看到玩家就下殺手
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 500 ]));
     set_power("A");
     setup();
     foreach( string st in ({ "gin", "kee" }) ) {

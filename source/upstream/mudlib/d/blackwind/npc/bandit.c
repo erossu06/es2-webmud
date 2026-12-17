@@ -3,6 +3,7 @@
 
 #include <npc.h>
 inherit F_FIGHTER;
+inherit "/feature/npc/outlaw.c";   // 土匪檔：殺死的軍人得到戰場功勳
 
 // 張霸動手時一起上（山谷中的兩個土匪；寨門口的沒有張霸，不受影響）。
 static void heart_beat()
@@ -37,8 +38,6 @@ LONG
     set_skill("blade", 30);
     set_skill("dodge", 30);
     set_skill("parry", 30);
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 250 ]));
     set_power("C");
     setup();
     carry_object("/obj/area/obj/blade")->wield();
