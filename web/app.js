@@ -867,7 +867,7 @@ function appendTerminalHtml(html,endsLine){
 }
 // ---- 往上翻看先前訊息時，訊息欄分成上下兩區（使用者指示，2026-12-06）----
 // 上方（#terminal）停在玩家翻到的位置；下方（#terminalLive）持續顯示最新訊息、永遠貼底。
-// 中間的分隔線可上下拖曳，高度記在瀏覽器；回到最新訊息（捲到底、按 ▼、連按兩下 End）就合回一區。
+// 中間的分隔線可上下拖曳，高度記在瀏覽器；回到最新訊息（捲到底、按 ▼、連按兩下 End、按 Ctrl+Z）就合回一區。
 const consolePanel=document.querySelector('.console-panel');
 const termSplitBar=document.querySelector('#termSplit');
 const termLive=document.querySelector('#terminalLive');
@@ -1727,3 +1727,13 @@ term?.addEventListener('scroll',()=>{
   updateScrollLatest();
 });
 scrollLatest?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();followLatest();input?.focus();});
+// 快捷鍵 Ctrl+Z：訊息欄往上翻（分成上下兩區）時，直接回到最新訊息、合回一區並繼續跟著捲動。
+// 已經在最新位置時不攔，輸入列照常復原（undo）；其他視窗（留言、觸發設定等）的文字框也不攔。
+window.addEventListener('keydown',e=>{
+  if(!(e.ctrlKey||e.metaKey)||e.shiftKey||e.altKey||e.isComposing||e.repeat)return;
+  if(e.key!=='z'&&e.key!=='Z'&&e.code!=='KeyZ')return;
+  if(stickToBottom&&!termSplitOn)return;
+  const t=e.target;
+  if(t&&t!==input&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+  e.preventDefault();followLatest();input?.focus();
+},true);
