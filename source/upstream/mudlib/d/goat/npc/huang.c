@@ -33,7 +33,9 @@ void create()
     carry_object("/custom/armor/feet/soft_leather_boots")->wear();   // 軟皮靴
     carry_object("/custom/armor/armor/shapeless_heartguard")->wear();   // 無形心鏡
     carry_object("/custom/armor/cloth/black_robe")->wear();   // 黑袍
-    carry_object("/custom/weapon/dagger/dire_spike")->wield();   // 椎心刺
+    // 兩把椎心刺，主手與副手各一（使用者指示，2026-12-17）。
+    carry_object("/custom/weapon/dagger/dire_spike")->wield("dagger");              // 椎心刺（主手）
+    carry_object("/custom/weapon/dagger/dire_spike")->wield("secondhand dagger");   // 椎心刺（副手）
     carry_object("/custom/armor/neck/dark_necklace")->wear();   // 闇之項鏈
     if( clonep() ) call_out("wander", WANDER_INTERVAL);
 }
