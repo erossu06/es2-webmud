@@ -25,6 +25,7 @@ inherit F_BANDIT;                   // 土匪檔：預設主動攻擊，殺死�
 土匪檔**預設主動攻擊**（`attitude "aggressive"`，見 `docs/AGGRESSIVE_NPC.md`）。不主動攻擊的土匪在自己的 `create()` 裡
 `set("attitude", "peaceful");`：關裴、蕭秋山、蕭夫人、王品、野羊山探子（野羊山、李家村兩隻）、大統領、賊帥
 （使用者指示，2026-12-17）。李家村入侵者（`raider.c`）由突襲事件自己找人動手，也設 peaceful。
+喬陰的市井無賴（`/d/qiaoyin/npc/vagabond`）也繼承土匪檔、不主動攻擊，反應照舊用 F_ROGUE（使用者指示，2026-12-17）。
 
 戰場功勳由 `adm/daemons/chard.c` 在人物被殺時呼叫土匪的 `killed_by()` 發放（PR 635 加的掛鉤）。
 原本叫 `/feature/npc/bandit.c` 的舊反應模組（市井無賴、黑衣老人在用）已改名 `/feature/npc/rogue.c`（F_ROGUE）。

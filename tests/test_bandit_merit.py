@@ -73,6 +73,9 @@ def test_rogue_renamed():
     assert 'accept_fight' in read(MUD / 'feature/npc/rogue.c')
     for f in ('d/snow/npc/oldman.c', 'd/qiaoyin/npc/vagabond.c'):
         assert 'inherit F_ROGUE;' in read(MUD / f), f
+    # 市井無賴也是土匪，但不主動攻擊（使用者指示，2026-12-17）。
+    s = read(MUD / 'd/qiaoyin/npc/vagabond.c')
+    assert 'inherit F_BANDIT;' in s and 'set("attitude", "peaceful");' in s
     assert not (MUD / 'feature/npc/outlaw.c').exists()
 
 
