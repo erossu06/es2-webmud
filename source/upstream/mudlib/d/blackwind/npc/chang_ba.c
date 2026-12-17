@@ -33,7 +33,7 @@ void create()
         "刀在手更如虎添翼, 近年來不少高手魂飛虎紋刀下, 在武林中已\n"
         "是惡名昭彰, 他正滿臉邪氣惡狠狠地盯著你。\n");
     set("custom_faction", "fighter.tiger");   // 虎刀門（docs/martial_arts/門派武功對照表.md）
-    set("legacy_aggressive", 1);   // 2026-12-13 使用者指示：張霸是土匪，見到房間裡的玩家都會出手
+    set("attitude", "aggressive");   // 2026-12-13 使用者指示：張霸是土匪，見到房間裡的玩家都會出手
     set_attr("cor", 45);
     set_attr("str", 40);
     set_attr("con", 60);   // 根骨 60

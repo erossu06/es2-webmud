@@ -28,7 +28,7 @@ void create()
         "逐出師門, 但因為其天資聰穎早已習得封山武功精髓, 加上長年\n"
         "自行修練, 已經到了爐火純青的地步。\n");
     set("custom_faction", "fighter.fonxan");   // 封山派（docs/martial_arts/門派武功對照表.md）
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set_power("A");
     setup();
     foreach( string st in ({ "gin", "kee" }) ) {
@@ -42,13 +42,13 @@ void create()
     carry_object("/custom/armor/cloth/sky_earth_cloth")->wear();   // 天地雲衫
 }
 
-// 看到玩家就下殺手（legacy_aggressive），動手時照舊站紀錄喊一句。
-void init()
+// 看到玩家就下殺手（attitude "aggressive"，由戰鬥程式出手），動手時照舊站紀錄喊一句。
+// 戰鬥程式出手時會呼叫 kill_ob()，所以在這裡判斷「剛開始跟這位玩家動手」。
+void kill_ob(object ob)
 {
-    object ob = this_player();
     int fighting = objectp(ob) && is_fighting(ob);
 
-    ::init();
+    ::kill_ob(ob);
     if( !fighting && objectp(ob) && userp(ob) && is_fighting(ob) )
         command("say 臭小子﹗讓你見識俺爐火純青的劍法吧﹗哈哈哈...");
 }

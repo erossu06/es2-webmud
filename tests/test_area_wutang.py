@@ -71,7 +71,7 @@ def test_beast_and_town_god():
     assert 'int valid_wield(object me, object ob, string skill) { return 0; }' in s
     assert '"beast"' not in read(MUD / 'adm/daemons/logind.c')
     s = read(W / 'npc/boar.c')
-    assert 'random(100) < 20' in s and 'kill_ob(ob)' in s
+    assert 'random(100) < 20' in s and 'set("attitude", "aggressive");' in s
     s = read(W / 'npc/town_god.c')
     assert 'inherit "/d/npc/ghost/std_ghost";' in s and 'CHAR_D->make_living(me);' in s
 

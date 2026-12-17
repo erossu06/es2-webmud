@@ -18,7 +18,7 @@ void create()
     set_skill("rough-blade", 70);
     map_skill("blade", "rough-blade");
     map_skill("parry", "rough-blade");
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手（不設 legacy_patrol，所以不走動）
+    set("attitude", "aggressive");   // 看到玩家就下殺手（不設 legacy_patrol，所以不走動）
     set_power("B");
     setup();
     carry_object("/d/npc/obj/goat_blade")->wield("blade");

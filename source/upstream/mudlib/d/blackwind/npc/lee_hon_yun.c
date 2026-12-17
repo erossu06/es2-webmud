@@ -24,7 +24,7 @@ void create()
         "眉清目秀, 讓人覺得毫無防備之心, 但是他性情卻相當兇殘, 每次掠奪\n"
         "時絕對不留活口 。\n");
     set("custom_faction", "fighter.fonxan");   // 封山派（docs/martial_arts/門派武功對照表.md）
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set_power("B");
     setup();
     carry_object("/custom/weapon/sword/snake_sword")->wield();   // 金蛇劍

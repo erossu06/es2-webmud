@@ -17,7 +17,7 @@ void create()
 一個身材魁梧的悍匪，敞著胸膛露出一身刀疤，手裏的大刀磨得雪亮，見了生人便兩眼冒火。
 LONG
     );
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set("legacy_patrol", 1);   // 在同一區域內巡邏
     set_skill("blade", 50);
     set_skill("dodge", 40);

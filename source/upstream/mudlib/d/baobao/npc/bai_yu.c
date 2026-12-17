@@ -19,7 +19,7 @@ void create()
     set("age", 280);
     set("long",
         "白魚是大漠八魔的老大，但為人優柔寡斷，所以凡事都由老二來主持。\n");
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set("custom_faction", "taoist.storm");   // 玄衣派
     set_power("A");
     setup();

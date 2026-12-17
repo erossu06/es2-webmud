@@ -205,7 +205,7 @@ def test_forest():
         assert 'carry_money("silver", 5 + random(26));' in s, npc
         for f in re.findall(r'carry_object\("(/[a-z_/]+)"\)', s):
             assert (MUD / (f.lstrip('/') + '.c')).exists(), (npc, f)
-    assert 'kill_ob(ob);' in read(FOREST / 'npc/bandit.c')
+    assert 'set("attitude", "aggressive");' in read(FOREST / 'npc/bandit.c')
     assert '右眼卻罩著一只黑皮眼罩' in read(FOREST / 'npc/bandit_general.c')
     assert 'bi_jade_armor' in read(FOREST / 'npc/bandit_chief.c')
     assert 'wolf_armor' not in read(FOREST / 'npc/bandit_captain.c')

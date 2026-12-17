@@ -6,7 +6,8 @@
  * 清單見 docs/LEGACY_NPC_LIST.md。
  *
  * 在 create() 裡設定：
- *   set("legacy_aggressive", 1);   看到玩家就下殺手（土匪型）。
+ *   set("attitude", "aggressive"); 看到玩家就下殺手（土匪型）。由系統的主動攻擊處理
+ *                                  （adm/daemons/combatd.c 的 start_aggressive()，2026-12-17）。
  *   set("legacy_patrol", 1);       巡邏：只在同一區域（房間的 map/area 相同）內走動，
  *                                  每 2 tick（4 秒）擲一次，10% 機率移動。
  */
@@ -17,17 +18,6 @@ inherit F_FIGHTER;
 
 #define PATROL_INTERVAL 4
 #define PATROL_CHANCE   10
-
-void init()
-{
-    object ob = this_player();
-
-    ::init();
-    if( query("legacy_aggressive") && objectp(ob) && userp(ob)
-    &&  living(this_object()) && !is_fighting(ob)
-    &&  environment() && !environment()->query("no_fight") && visible(ob) )
-        kill_ob(ob);
-}
 
 void setup()
 {

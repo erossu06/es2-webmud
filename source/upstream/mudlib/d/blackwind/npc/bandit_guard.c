@@ -17,7 +17,7 @@ void create()
 一個守在寨中要道的黑風寨守衛，身穿皮甲，手按刀柄，目光在來人身上掃來掃去，神情十分警覺。
 LONG
     );
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set_skill("blade", 60);
     set_skill("dodge", 50);
     set_skill("parry", 50);

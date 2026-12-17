@@ -17,7 +17,7 @@ void create()
 一個貼身守衛大廳的黑風護衛，虎背熊腰，一身黑衣勁裝，鋼刀寒光閃閃，寸步不離地守在虎皮座位旁。
 LONG
     );
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set_skill("blade", 70);
     set_skill("dodge", 60);
     set_skill("parry", 60);

@@ -20,7 +20,7 @@ void create()
     set("long",
         "曾經擁有榮譽的戰士﹐死後的屍體仍留有活著時的戰意。正是這股戰鬥\n"
         "意念維持著他腐爛的身軀。\n");
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set("legacy_patrol", 1);       // 在同一區域內巡邏
     set_power("B");
     setup();

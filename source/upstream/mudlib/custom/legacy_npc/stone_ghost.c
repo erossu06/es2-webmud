@@ -19,7 +19,7 @@ void create()
     set("long",
         "這！這是一個甚麼東西？怎麼看都是一座巨大的八臂無頭石像！\n"
         "他胸口的一塊石牌上刻著「雷神禁地」四個字。\n");
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set_power("A");
     setup();
     carry_object("/d/npc/obj/forgod_boots")->wear();   // 封神靴

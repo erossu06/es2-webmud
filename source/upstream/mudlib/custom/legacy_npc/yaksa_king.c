@@ -20,7 +20,7 @@ void create()
     set("long",
         "羅剎王雙目如烈火般散發著讓人窒息的紅光﹐週身上下結實的肌肉更\n"
         "釋放出無窮的殺氣。\n");
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set("legacy_patrol", 1);       // 在同一區域內巡邏
     set_power("A");
     setup();

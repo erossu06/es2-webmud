@@ -83,7 +83,8 @@ def test_bandit_bounty_and_aggression():
     for f, aggro in [('bandit', True), ('bandit_minion', False), ('xue_biao', True)]:
         s = read(O / 'npc' / (f + '.c'))
         assert 'inherit "/feature/npc/outlaw.c";' in s and '"military service"' not in s, f
-        assert ('kill_ob(ob);' in s) == aggro, f
+        assert ('set("attitude", "aggressive");' in s) == aggro, f
+        assert 'kill_ob(ob);' not in s, f
     # 懸賞只由 CHAR_D->make_corpse() 發一次。
     die = read(MUD / 'std/char/npc.c').split('void\ndie()', 1)[1].split('\n}', 1)[0]
     assert 'bounty' not in die and 'gain_score' not in die

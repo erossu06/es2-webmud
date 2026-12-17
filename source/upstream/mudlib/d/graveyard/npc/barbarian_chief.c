@@ -19,7 +19,7 @@ void create()
     set("age", 45);
     set("long",
         "一個赤身露體的野人﹐正張大了嘴對著你疵牙裂嘴。\n");
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set_power("A");
     setup();
     carry_object("/d/graveyard/npc/obj/bone_staff")->wield();   // 白骨杖

@@ -10,7 +10,7 @@
 ## 製作規則
 
 - 共用基底 `custom/legacy_npc/legacy_npc.c`：
-  - 土匪型（`legacy_aggressive`）：看到玩家就下殺手。
+  - 土匪型（`set("attitude", "aggressive")`，2026-12-17 起改用系統的主動攻擊，見 `docs/AGGRESSIVE_NPC.md`）：看到玩家就下殺手。
   - 巡邏（`legacy_patrol`）：只在同一區域（房間的 map/area 相同）內走動，每 2 tick 擲一次，10% 機率移動。
 - 道士且屬朱衣、素衣、玄衣派的，戰鬥中會施法（比照天師道各派弟子）。
 - 門派名稱「武陀堂」「五陀灸堂」依使用者更正，統一為「武陀灸堂」。

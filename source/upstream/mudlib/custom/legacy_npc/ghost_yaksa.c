@@ -18,7 +18,7 @@ void create()
     set("age", 205);
     set("long",
         "最低級的惡魔戰士﹐主要的任務是保衛夜神殿的安全。\n");
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set("legacy_patrol", 1);       // 在同一區域內巡邏
     set_power("B");
     setup();

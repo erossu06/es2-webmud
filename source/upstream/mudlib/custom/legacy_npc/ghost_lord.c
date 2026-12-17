@@ -22,7 +22,7 @@ void create()
         "悍。但當鬼王「顝蛪」被封，噬魂異心即起！自立為鬼王，四處吞噬靈\n"
         "魂已增其法力。在一次跟地府鬼將的戰鬥中，戰敗被擒，給困在地獄十\n"
         "八層盡受苦刑。\n");
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set_power("B");
     setup();
     carry_object("/custom/weapon/axe/eight_ghost_axe")->wield();   // 八鬼牙斧

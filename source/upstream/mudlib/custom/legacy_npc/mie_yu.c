@@ -21,7 +21,7 @@ void create()
         "守衛神之遺跡的密寶不受凡人的侵犯。你似乎覺得這個守護寶藏的衛\n"
         "士看起來有點眼熟﹐好像曾經是江湖中某位劍客﹐但是你一時間想不\n"
         "起他的名字來。\n");
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set_power("A");
     setup();
     carry_object("/custom/armor/hand/black_gauntlets")->wear();   // 黑鐵護手

@@ -3,17 +3,6 @@
 #include <npc.h>
 
 // 看到玩家就下殺手（kill），玩家昏倒後也會繼續攻擊直到死亡。
-void init()
-{
-    object ob = this_player();
-
-    ::init();
-    if( objectp(ob) && userp(ob) && living(this_object()) && !is_fighting(ob)
-    &&  !environment()->query("no_fight") && visible(ob) ) {
-        kill_ob(ob);
-    }
-}
-
 // 被打中受傷後有 20% 機會逃往相鄰的格子。
 varargs int receive_damage(int damage, object from, object attacker)
 {
@@ -49,5 +38,6 @@ LONG
     }));
     // 野獸強度（1～10），數值見 daemon/race/beast.c。
     set_beast(4);
+    set("attitude", "aggressive");   // 看到玩家就下殺手（戰鬥程式處理，見 combatd.c 的 start_aggressive）
     setup();
 }

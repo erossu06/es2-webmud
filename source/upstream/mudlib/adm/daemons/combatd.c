@@ -13,6 +13,14 @@ author: Annihilator <taedlar@gmail.com>
 inherit F_CLEAN_UP;
 inherit F_DBASE;
 
+// 主動攻擊（attitude "aggressive"）出手時的敘述：初次見面，不用「仇人相見」這類記仇的說法；
+// 野獸也會用到，所以不寫說話。
+string *aggressive_msg = ({
+    HIW "$N一眼瞥見$n﹐猛地衝了過來！\n" NOR,
+    HIW "$N低吼一聲﹐朝$n撲了過來！\n" NOR,
+    HIW "$N盯著$n﹐突然直撲過來！\n" NOR,
+});
+
 string *catch_hunt_msg = ({
     HIW "$N和$n仇人相見分外眼紅﹐立刻打了起來！\n" NOR,
     HIW "$N對著$n大喝﹕「可惡﹐又是你！」\n" NOR,
@@ -645,27 +653,21 @@ start_vendetta (object me, object obj)
     me->attack(obj);
 }
 
+// 主動攻擊（attitude "aggressive"）：看得見玩家就一定下殺手（使用者指示，2026-12-17）。
+// 原本還要「自己的氣不比對方少」與膽識、定力擲骰才出手，已拿掉；
+// 正在跟別人打也照樣把新來的人列為對手。
 void
 start_aggressive (object me, object obj)
 {
-    int def;
-
     if( !me || !obj ) return;   // Are we still exist( not becoming a corpse )?
 
-    if( me->is_fighting()       // Are we busy fighting?
+    if( me->is_fighting(obj)    // Already fighting this one?
     ||  !living(me)             // Are we capable for a fight?
     ||  (userp(obj) && !interactive(obj))       // Is player net dead?
     ||  environment(me)!=environment(obj)       // Are we still in the same room?
     ||  environment(me)->query("no_fight")      // Are we in a peace room?
     ||  obj->query("life_form") == "ghost"	// Only kill living -Dragoon
-    ||  me->query_stat("kee") < obj->query_stat("kee")
     )   return;
-
-    // let cor, cps, and command: agg work -dragoon
-    def = (int)me->query_attr("cps");
-    if( me->query_temp("ashura/aggressive") < 1 )
-	def += (int)me->query_attr("cps");
-    if( random(me->query_attr("cor")) < def ) return;
 
     /* 讓阿修羅族遇到其他玩家時﹐只打攻勢比自己強的 */
 //  好像設反了?? 先取消 -dragoon
@@ -674,7 +676,7 @@ start_aggressive (object me, object obj)
 //        return;
 
     // We got a nice victim! Kill him/her/it!!!
-    message_vision( catch_hunt_msg[random(sizeof(catch_hunt_msg))], me, obj);
+    message_vision( aggressive_msg[random(sizeof(aggressive_msg))], me, obj);
     me->kill_ob(obj);
     if( userp(obj) ) obj->fight_ob(me);
     else obj->kill_ob(me);

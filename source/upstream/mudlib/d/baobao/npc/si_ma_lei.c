@@ -20,7 +20,7 @@ void create()
     set("long",
         "大漠八魔中的老七，據說原本是天朝的一名參將，不知為何放著好好的官不做，\n"
         "卻到北方大漠去幹打家劫舍的事。\n");
-    set("legacy_aggressive", 1);   // 看到玩家就下殺手
+    set("attitude", "aggressive");   // 看到玩家就下殺手
     set_power("A");
     setup();
     carry_object("/d/baobao/npc/obj/royal_pike")->wield();   // 霸王槍

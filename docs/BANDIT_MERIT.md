@@ -63,4 +63,4 @@ inherit "/feature/npc/outlaw.c";    // 土匪檔：殺死的軍人得到戰場�
 | 司馬強 | `/d/lee/npc/si_ma_chiang` | 70 | 500 | 700 |
 | 西門智 | `/d/lee/npc/hsi_men_chih` | 70 | 1000 | 700 |
 
-主動攻擊的寫法不在這次修改範圍，維持原樣（舊站 NPC 用 `legacy_aggressive`，其餘在各自的 `init()` 裡下殺手）。
+主動攻擊另見 `docs/AGGRESSIVE_NPC.md`（統一改用 `set("attitude", "aggressive")`）。
