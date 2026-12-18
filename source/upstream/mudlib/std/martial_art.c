@@ -176,7 +176,7 @@ void show_status(object ob, int ratio)
 {
     // 練武假人是死物，不顯示體力狀態。
     if( objectp(ob) && ratio >= 0 && !ob->query("training_dummy") )
-        message_vision(COMBAT_D->status_msg(ratio), ob);
+        message_vision(COMBAT_D->status_msg(ratio), ob, 0, 1);   // 整行送出，不讓「 )」被換到下一行
 }
 
 /* 依技能等級成長的機率：200 級時達到 max（%）。 */

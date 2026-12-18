@@ -148,16 +148,18 @@ status_msg (int ratio)
     return HIR "( $N已經陷入半昏迷狀態﹐隨時都可能摔倒暈去。 )\n" NOR;
 }
 
+/* 狀態行「( ... )」一律整行送出（nowrap）：名字較長或帶顏色時，
+ * 70 格自動換行會把結尾的「 )」單獨擠到下一行。 */
 varargs void
 report_status (object ob, int effective)
 {
     if( !ob->query_stat_maximum("kee") ) return;
     if( effective ) 
         message_vision( eff_status_msg(
-            (int)ob->query_stat_effective("kee") * 100 / (int)ob->query_stat_maximum("kee") ), ob);
+            (int)ob->query_stat_effective("kee") * 100 / (int)ob->query_stat_maximum("kee") ), ob, 0, 1);
     else
         message_vision( status_msg(
-            (int)ob->query_stat("kee") * 100 / (int)ob->query_stat_maximum("kee") ) , ob);
+            (int)ob->query_stat("kee") * 100 / (int)ob->query_stat_maximum("kee") ) , ob, 0, 1);
 }
 
 
