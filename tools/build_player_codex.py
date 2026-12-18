@@ -522,6 +522,16 @@ def apply_static_map(areas, rooms, ids):
             seen.add((x, y, z))
 
 
+def replica_of(iid, items_by_id):
+    """唯一物品的 replica_ob（被取走後的替代品）路徑；沒有或解析不了就回傳 None。"""
+    it = items_by_id.get(iid)
+    if not it:
+        return None
+    code = bc.strip_comments(bc.read(ROOT / it['file']))
+    m = re.search(r'set\(\s*"replica_ob"\s*,\s*(.+?)\s*\)\s*;', code)
+    return bc.resolve(m.group(1), iid) if m else None
+
+
 def main(out):
     data = bc.collect()
     rooms, npcs = data['rooms'], data['npcs']
@@ -566,6 +576,10 @@ def main(out):
     for nid in npc_rooms:
         for e in npcs[nid]['equip']:
             add_src(e['path'], 'npc', nid)
+            # 唯一物品被玩家拿走後，NPC 重生時改拿的替代品（replica_ob，例如風泉之劍 -> 逐風刃）也算 NPC 身上的東西。
+            rep = replica_of(e['path'], items_by_id)
+            if rep:
+                add_src(rep, 'npc', nid)
         for p in extra[nid]['sells']:
             add_src(p, 'shop', nid)
         for p, _n in extra[nid]['draws']:
