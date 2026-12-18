@@ -58,9 +58,9 @@ static mapping title_apply = ([
 ]);
 
 static mapping path_apply = ([
-    "hero":     ([ "defense": 20 ]),
-    "mad":      ([ "attack": 20 ]),
-    "martial":  ([ "intimidate": 50 ]),
+    "hero":     ([ "defense": 15 ]),
+    "mad":      ([ "damage": 15 ]),
+    "martial":  ([ "intimidate": 30 ]),
 ]);
 
 // 學會的進階武功裡，哪一類兵器等級最高；平手時維持原本的線。
@@ -152,14 +152,14 @@ mixed *judge_rank(object ob)
     if( art < RANK_STAGE2 || ob->query_level() < RANK_STAGE2_LEVEL )
         return ({ line_titles[line][0], ([]) });
     if( art >= RANK_STAGE3 && ob->query_level() >= RANK_STAGE3_LEVEL ) {
-        // 殺業 3000 起走狂道；未滿 3000 再依序看俠道、武道。
+        // 殺業 3000 起走狂道；未滿 3000 再依序看武道、俠道（使用者指示，2026-12-18）。
         // 不看重大惡行：練背刺太容易累積（使用者指示，2026-12-18）。
         if( ob->query_score("kills") >= 3000 )
             return ({ line_titles[line][3], path_apply["mad"] });
+        if( ob->query_score("martial mastery") >= 300000 )
+            return ({ line_titles[line][4], path_apply["martial"] });
         if( ob->query_score("martial fame") >= 10000 )
             return ({ line_titles[line][2], path_apply["hero"] });
-        if( ob->query_score("martial mastery") >= 300000 && ob->query_score("kills") < 3000 )
-            return ({ line_titles[line][4], path_apply["martial"] });
     }
     return ({ line_titles[line][1], ([]) });
 }
