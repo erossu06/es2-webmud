@@ -1,5 +1,6 @@
 #include <ansi.h>
 #include <class_level.h>
+#include <class_rank.h>
 
 inherit F_DBASE;
 
@@ -15,7 +16,8 @@ static void create() { seteuid(getuid()); }
 #define RANK_STAGE1         10000       // 武術造詣：第一段
 #define RANK_STAGE2         300000      // 武術造詣：第二段
 #define RANK_STAGE3         500000      // 武術造詣：第三段
-#define RANK_REFRESH        30          // 重新判定的間隔（秒）
+#define RANK_STAGE2_LEVEL   30          // 第二段要的人物等級（使用者指示，2026-12-18）
+#define RANK_STAGE3_LEVEL   50          // 第三段要的人物等級
 #define TALENT_CAP          180         // 天賦值門檻
 #define TALENT_COUNT        8           // 天賦值達門檻的技能數
 
@@ -124,6 +126,7 @@ mixed *judge_rank(object ob)
 
     art = ob->query_score("martial art");
     line = art >= RANK_STAGE1 ? query_rank_line(ob) : 0;
+    if( line ) ob->set("rank/line", line);
 
     // 頂級稱號（照舊站條件）：先看邪路，再看正路。
     evil_top = ob->query_level() >= 50
@@ -146,8 +149,9 @@ mixed *judge_rank(object ob)
     }
 
     if( !line ) return ({ "武者", ([]) });
-    if( art < RANK_STAGE2 ) return ({ line_titles[line][0], ([]) });
-    if( art >= RANK_STAGE3 ) {
+    if( art < RANK_STAGE2 || ob->query_level() < RANK_STAGE2_LEVEL )
+        return ({ line_titles[line][0], ([]) });
+    if( art >= RANK_STAGE3 && ob->query_level() >= RANK_STAGE3_LEVEL ) {
         // 殺業 3000 起走狂道；未滿 3000 再依序看俠道、武道。
         // 不看重大惡行：練背刺太容易累積（使用者指示，2026-12-18）。
         if( ob->query_score("kills") >= 3000 )
@@ -160,55 +164,11 @@ mixed *judge_rank(object ob)
     return ({ line_titles[line][1], ([]) });
 }
 
-// 換上新的加成：先扣掉之前掛上的，再加新的。
-private void swap_rank_apply(object ob, mapping bonus)
-{
-    mapping old;
-    string k;
-
-    old = ob->query_temp("rank_apply");
-    if( mapp(old) )
-        foreach( k in keys(old) ) ob->add_temp("apply/" + k, -old[k]);
-    if( !mapp(bonus) || !sizeof(bonus) ) {
-        ob->delete_temp("rank_apply");
-        return;
-    }
-    foreach( k in keys(bonus) ) ob->add_temp("apply/" + k, bonus[k]);
-    ob->set_temp("rank_apply", copy(bonus));
-}
-
-// 重新判定稱號。force 為 0 時，間隔未到就沿用上次的結果。
-varargs string refresh_rank(object ob, int force)
-{
-    mixed *r;
-    string old, line;
-
-    if( !objectp(ob) || !userp(ob) ) return "武者";
-    if( !force && ob->query_temp("rank_checked") + RANK_REFRESH > time()
-    &&  stringp(ob->query("rank/title")) )
-        return ob->query("rank/title");
-    ob->set_temp("rank_checked", time());
-
-    r = judge_rank(ob);
-    swap_rank_apply(ob, r[1]);
-
-    line = ob->query_score("martial art") >= RANK_STAGE1 ? query_rank_line(ob) : 0;
-    if( line ) ob->set("rank/line", line);
-
-    old = ob->query("rank/title");
-    if( old != r[0] ) {
-        ob->set("rank/title", r[0]);
-        if( stringp(old) && r[0] != "武者" )
-            tell_object(ob, HIY "江湖上開始有人稱你為「" + r[0] + "」了。\n" NOR);
-    }
-    return r[0];
-}
-
 string
 query_rank (object obj, string politness)
 {
 	if (!politness)
-		return refresh_rank(obj);
+		return refresh_rank(obj, "武者");
 
 	switch (politness) {
 		case "self":
@@ -224,7 +184,7 @@ query_rank (object obj, string politness)
 // 登入時重新判定，把加成掛回去（暫存值登出就沒了）。
 void setup(object ob)
 {
-    refresh_rank(ob, 1);
+    refresh_rank(ob, "武者", 1);
 }
 
 // 升級門檻（x 種族基數）：實戰經驗 (lv-1)^2x150、武術造詣 (lv-1)^2x150、

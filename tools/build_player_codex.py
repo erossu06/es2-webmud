@@ -326,7 +326,9 @@ def level_calc_data():
     classes = []
     for f in sorted(cdir.glob('*.c')):
         src = bc.read(f)
-        name_m = re.search(r'query_rank.*?return\s*"([^"]+)"', src, re.S)
+        # 職業的基本稱號：有 rank 稱號系統的職業寫成 refresh_rank(ob, "武者")（docs/RANK_TITLES.md）
+        name_m = (re.search(r'refresh_rank\(\s*\w+\s*,\s*"([^"]+)"', src)
+                  or re.search(r'query_rank.*?return\s*"([^"]+)"', src, re.S))
         body_m = re.search(r'void\s+set_next_target\s*\([^)]*\)\s*\{(.*?)\n\}', src, re.S)
         if not (name_m and body_m):
             raise SystemExit(f'升級經驗計算機：{f.name} 的格式變了，請更新 level_calc_data()')
