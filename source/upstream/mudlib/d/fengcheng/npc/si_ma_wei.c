@@ -2,9 +2,8 @@
 /*
 LEGACY NPC. 名稱、英文 ID、敘述、年紀、性別、種族、裝備取自舊站畫面紀錄（DOCUMENTED，
 docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行為依使用者提供的
-「舊有 NPC 待製作清單」（2026-10-15）。尚未放入地圖。
-舊站區域：風城；房間：—。
-尚未製作的裝備（先空著）：太陽巨神劍(Sun colosus sword)。
+「舊有 NPC 待製作清單」（2026-10-15）。舊站區域：風城；房間：/d/fengcheng/tower。
+兵器：碎腦鎚（使用者指示，2026-12-18；舊站的太陽巨神劍尚未製作）。
 */
 inherit "/custom/legacy_npc/legacy_soldier";   // 舊站 NPC＋官兵檔：被殺時求援、同伴互助、官府記仇標記（2026-12-17）
 
@@ -25,6 +24,7 @@ void create()
     setup();
     carry_object("/d/npc/obj/ring_of_mighty_lord")->wear();   // 霸王指環
     carry_object("/d/npc/obj/steel_armor")->wear();   // 精鋼戰甲
+    carry_object("/custom/weapon/blunt/crasher_maul")->wield("twohanded blunt");   // 碎腦鎚（使用者指示，2026-12-18）
 }
 
 // 繼承官兵檔但不主動追殺有官府記號的人（使用者指示，2026-12-17）。
