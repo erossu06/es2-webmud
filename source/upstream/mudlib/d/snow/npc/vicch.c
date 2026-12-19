@@ -6,6 +6,8 @@
 // - 每 1 tick 往隨機出口走一步；禁止打鬥的房間直接走過。
 // - 走到有玩家的房間：hmm、smirk、pk 各隔 1 tick，再隨機挑一位玩家下殺手；
 //   打死了接著挑下一位，房間清空才繼續走。
+// - 額外攻勢 +200、守勢 +100；帶一次丹藥（共用恢復機制）。丹藥吃過之後再次傷重到要吃藥的地步，
+//   只要還沒昏倒就像玩家下線一樣消失，10 tick 後原地重新出現，精氣神恢復到上限的三分之二（只有一次）。
 // - 世上只有一個；死後滿三十分鐘，輪流在雪亭鎮廣場西邊、五堂鎮客棧重生，由客棧大堂（/d/snow/inn_hall）負責。
 #include <npc.h>
 
@@ -16,6 +18,13 @@ inherit F_FIGHTER;
 #define T_STEP   "vicch/step"     // 暫存：0 hmm、1 smirk、2 pk、3 之後直接下殺手
 #define T_PREY   "vicch/prey"     // 暫存：pk 時對著的那位玩家
 #define TICK     2                // 1 tick = 2 秒
+#define T_AWAY   "vicch/away"     // 暫存：消失中（記著消失前的房間）
+#define AWAY_TIME  (10 * TICK)    // 消失 10 tick 後重現
+#define LOW_RATIO  10             // 跟共用恢復機制一樣：低於上限的 10% 算傷重
+
+static int escaped = 0;           // 消失過一次了
+
+void vanish();
 
 private string *weapons = ({
     "/custom/weapon/sword/charm_sword",            // 追月流星劍
@@ -54,7 +63,7 @@ void create()
     set_attr("cps", 50);
     set_attr("dex", 44);
     set_attr("con", 48);
-    set_attr("wis", 20);
+    set_attr("wis", 50);   // 慧根 50（使用者指定，2026-12-19）
 
     set_skill("unarmed", 190);
     set_skill("buddha_zarn", 180);
@@ -80,8 +89,13 @@ void create()
         set_stat_effective(st, v);
         set_stat_current(st, v);
     }
+    add_temp("apply/intimidate", 200);   // 額外攻勢 +200（使用者指定，2026-12-19）
+    add_temp("apply/wittiness", 100);    // 額外守勢 +100
+    set_recovery(1);                     // 吃一次藥（共用機制，見 std/char/npc.c）
 
     carry_amount("/obj/money/gold", 40 + random(61));          // 40～100 兩金子
+    carry_amount("/obj/money/silver", 1000 + random(1001));    // 1000～2000 兩銀子
+    carry_amount("/obj/money/coin", 500 + random(4501));       // 500～5000 文錢
     carry_object("/custom/item/super_skin");                    // 混元一氣袋
     carry_amount("/obj/food/manto", 20 + random(21));           // 饅頭 20～40 個
     carry_amount("/obj/alchemist/minor_heal_pill", 30 + random(21));   // 小還丹 30～50 粒
@@ -124,6 +138,7 @@ void prowl()
     remove_call_out("prowl");
     call_out("prowl", TICK);
 
+    if( query_temp(T_AWAY) ) return;   // 消失中
     if( !living(this_object()) || !objectp(room = environment()) ) return;
     if( is_fighting() || is_busy() ) return;   // 一次只打一個，打完再說
 
@@ -167,6 +182,64 @@ void prowl()
         break;
     }
     if( step < 3 ) set_temp(T_STEP, step + 1);
+}
+
+// 跟共用恢復機制（std/char/npc.c 的 recovery_needed）相同的「要吃藥」條件：
+// 精、氣、神、HP 任一項低於上限的 10%，或已被打到 0。
+private int badly_hurt()
+{
+    mapping ex = query_exhausted(), de = query_destroyed();
+    int max;
+
+    foreach( string st in ({ "gin", "kee", "sen", "HP" }) ) {
+        if( (mapp(ex) && ex[st]) || (mapp(de) && de[st]) ) return 1;
+        max = query_stat_maximum(st);
+        if( max > 0 && query_stat(st) * 100 < max * LOW_RATIO ) return 1;
+    }
+    return 0;
+}
+
+// 丹藥已經吃過、又傷重到要吃藥時，還沒昏倒就消失。要趕在系統處理昏倒、死亡（::heart_beat）之前。
+static void heart_beat()
+{
+    if( !escaped && !query_temp(T_AWAY) && query_recovery() <= 0
+    &&  living(this_object()) && environment() && badly_hurt() ) {
+        vanish();
+        return;
+    }
+    ::heart_beat();
+}
+
+// 像玩家下線一樣消失。
+void vanish()
+{
+    object room = environment();
+
+    escaped = 1;
+    set_temp(T_AWAY, room);
+    message("system", name() + "(" + query("id") + ") 離開遊戲。\n", room, this_object());
+    remove_all_killer();
+    // 暫時放到最後樂園（/obj/void）。它不收一般物品（沒有 receive_object），所以直接搬過去。
+    room->add_encumbrance(-weight());
+    move_object(VOID_OB);
+    call_out("reappear", AWAY_TIME, room);
+}
+
+// 10 tick 後在原地重新出現，精氣神恢復到上限的三分之二。
+void reappear(object room)
+{
+    int v;
+
+    if( !objectp(room) ) room = load_object("/d/snow/square_w");
+    foreach( string st in ({ "gin", "kee", "sen" }) ) {
+        v = query_stat_maximum(st) * 2 / 3;
+        set_stat_effective(st, v);
+        set_stat_current(st, v);
+    }
+    clear_statistic_flags();
+    delete_temp(T_AWAY);
+    move(room);
+    message("vision", name() + "連線進入這個世界。\n", room, this_object());
 }
 
 // 被殺時由人物系統呼叫：通知客棧大堂三十分鐘後再讓他出現。

@@ -37,6 +37,7 @@ set("recovery_msg", HIG "$N…\n" NOR);             // 選填：專屬敘述，�
 | 余蘭兼毅 | `d/snowkeep/npc/yu_lan_jian_yi.c` | 2 | 專屬（催谷天邪神功） |
 | 駱易 | `d/swaylan/buxuan/npc/ro_yi.c` | 4 | 通用 |
 | 東方孤冥 | `d/fengcheng/npc/dong_fang_gu_ming.c` | 4 | 通用 |
+| 恨無敵 | `d/snow/npc/vicch.c` | 1 | 通用（第二次傷重時消失，見 `docs/NPC_VICCH.md`） |
 
 ## 備註
 
