@@ -4988,6 +4988,139 @@
       "x": -3,
       "y": -11,
       "layer": "峭壁上"
+    },
+    {
+      "id": "/d/arena/path",
+      "label": "林間小路",
+      "area": "喬陰東郊",
+      "x": 8,
+      "y": 1
+    },
+    {
+      "id": "/d/arena/slope",
+      "label": "看台坡下",
+      "area": "喬陰東郊",
+      "x": 9,
+      "y": 1
+    },
+    {
+      "id": "/d/arena/stand",
+      "label": "小看台",
+      "area": "武威擂台",
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "/d/arena/ring11",
+      "label": "擂台西北角",
+      "area": "武威擂台",
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": "/d/arena/ring12",
+      "label": "擂台北緣",
+      "area": "武威擂台",
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": "/d/arena/ring13",
+      "label": "擂台北緣",
+      "area": "武威擂台",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "/d/arena/ring14",
+      "label": "擂台東北角",
+      "area": "武威擂台",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "id": "/d/arena/ring21",
+      "label": "擂台西緣",
+      "area": "武威擂台",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "/d/arena/ring22",
+      "label": "擂台中央",
+      "area": "武威擂台",
+      "x": 1,
+      "y": 2
+    },
+    {
+      "id": "/d/arena/ring23",
+      "label": "擂台中央",
+      "area": "武威擂台",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "/d/arena/ring24",
+      "label": "擂台東緣",
+      "area": "武威擂台",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "id": "/d/arena/ring31",
+      "label": "擂台西緣",
+      "area": "武威擂台",
+      "x": 0,
+      "y": 3
+    },
+    {
+      "id": "/d/arena/ring32",
+      "label": "擂台中央",
+      "area": "武威擂台",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": "/d/arena/ring33",
+      "label": "擂台中央",
+      "area": "武威擂台",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "id": "/d/arena/ring34",
+      "label": "擂台東緣",
+      "area": "武威擂台",
+      "x": 3,
+      "y": 3
+    },
+    {
+      "id": "/d/arena/ring41",
+      "label": "擂台西南角",
+      "area": "武威擂台",
+      "x": 0,
+      "y": 4
+    },
+    {
+      "id": "/d/arena/ring42",
+      "label": "擂台南緣",
+      "area": "武威擂台",
+      "x": 1,
+      "y": 4
+    },
+    {
+      "id": "/d/arena/ring43",
+      "label": "擂台南緣",
+      "area": "武威擂台",
+      "x": 2,
+      "y": 4
+    },
+    {
+      "id": "/d/arena/ring44",
+      "label": "擂台東南角",
+      "area": "武威擂台",
+      "x": 3,
+      "y": 4
     }
   ],
   "edges": [
@@ -13989,6 +14122,330 @@
       "from": "/d/snow/ngate",
       "to": "/d/goat/sroad1",
       "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/path",
+      "to": "/d/qiaoyin_east/fork",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/path",
+      "to": "/d/arena/slope",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/slope",
+      "to": "/d/arena/path",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/slope",
+      "to": "/d/arena/stand",
+      "direction": "southup",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/stand",
+      "to": "/d/arena/slope",
+      "direction": "northdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring11",
+      "to": "/d/arena/ring21",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring11",
+      "to": "/d/arena/ring12",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring12",
+      "to": "/d/arena/ring22",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring12",
+      "to": "/d/arena/ring13",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring12",
+      "to": "/d/arena/ring11",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring13",
+      "to": "/d/arena/ring23",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring13",
+      "to": "/d/arena/ring14",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring13",
+      "to": "/d/arena/ring12",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring14",
+      "to": "/d/arena/ring24",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring14",
+      "to": "/d/arena/ring13",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring21",
+      "to": "/d/arena/ring11",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring21",
+      "to": "/d/arena/ring31",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring21",
+      "to": "/d/arena/ring22",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring22",
+      "to": "/d/arena/ring12",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring22",
+      "to": "/d/arena/ring32",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring22",
+      "to": "/d/arena/ring23",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring22",
+      "to": "/d/arena/ring21",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring23",
+      "to": "/d/arena/ring13",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring23",
+      "to": "/d/arena/ring33",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring23",
+      "to": "/d/arena/ring24",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring23",
+      "to": "/d/arena/ring22",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring24",
+      "to": "/d/arena/ring14",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring24",
+      "to": "/d/arena/ring34",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring24",
+      "to": "/d/arena/ring23",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring31",
+      "to": "/d/arena/ring21",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring31",
+      "to": "/d/arena/ring41",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring31",
+      "to": "/d/arena/ring32",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring32",
+      "to": "/d/arena/ring22",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring32",
+      "to": "/d/arena/ring42",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring32",
+      "to": "/d/arena/ring33",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring32",
+      "to": "/d/arena/ring31",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring33",
+      "to": "/d/arena/ring23",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring33",
+      "to": "/d/arena/ring43",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring33",
+      "to": "/d/arena/ring34",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring33",
+      "to": "/d/arena/ring32",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring34",
+      "to": "/d/arena/ring24",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring34",
+      "to": "/d/arena/ring44",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring34",
+      "to": "/d/arena/ring33",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring41",
+      "to": "/d/arena/ring31",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring41",
+      "to": "/d/arena/ring42",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring42",
+      "to": "/d/arena/ring32",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring42",
+      "to": "/d/arena/ring43",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring42",
+      "to": "/d/arena/ring41",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring43",
+      "to": "/d/arena/ring33",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring43",
+      "to": "/d/arena/ring44",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring43",
+      "to": "/d/arena/ring42",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring44",
+      "to": "/d/arena/ring34",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring44",
+      "to": "/d/arena/ring43",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/qiaoyin_east/fork",
+      "to": "/d/arena/path",
+      "direction": "east",
       "resolved": true
     }
   ],

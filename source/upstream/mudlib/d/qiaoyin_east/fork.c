@@ -1,5 +1,6 @@
 // /d/qiaoyin_east/fork.c — 喬陰東郊（J12）。依使用者設計表（2026-11-16）。
 // 2026-12-13 使用者指示：這格就是舊站的林間道，房名、敘述改用舊站；northeast 接黑風山寨的小徑（d/blackwind/）。
+// 2026-12-19 使用者指示：east 接往武威營擂台的林間小路（d/arena/，見 docs/AREA_ARENA.md）。
 
 #include <room.h>
 
@@ -32,6 +33,7 @@ LONG
         "westup" : __DIR__"mountain_road",
         "south" : __DIR__"hut",
         "northeast" : "/d/blackwind/trail",
+        "east" : "/d/arena/path",
     ]));
     set("objects", ([
         __DIR__"npc/traveler" : 2,

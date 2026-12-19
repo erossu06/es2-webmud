@@ -299,6 +299,12 @@ statistic_exhausted(object ob, mapping flag)
     // and die at the same heart beat.
     if( flag["HP"] )
     {
+	// 比武擂台（/d/arena/）上被打倒不會死：房間有 arena_defeat() 就交給房間處理，
+	// 傳回小看台、精氣神形體回滿（使用者同意，2026-12-19；docs/AREA_ARENA.md）。
+	if( userp(ob) && environment(ob)
+	&&  function_exists("arena_defeat", environment(ob))
+	&&  environment(ob)->arena_defeat(ob, killer) )
+	    return 1;
 	ob->die();
 	// 有些 NPC 的 die() 會直接把自己銷毀（例如茅山狗化作青煙），
 	// 這時 ob 已經是 0，不必再處理（2026-12-05）。
