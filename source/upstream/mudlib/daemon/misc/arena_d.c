@@ -245,11 +245,11 @@ string rate_bar(int bouts, int wins)
 }
 
 // 排行表的文字（司馬牙將和榜單共用）。每行：名次、名字(Id)、勝率、勝率長條；
-// 前三名依序整行 HIY、HIW、HIG，之後不上色（使用者指示，2026-12-19）。
+// 前三名整行比照 score 的精、氣、神配色：HIY、HIR、HIB，之後不上色（使用者指示，2026-12-19）。
 string top_text(string title, mixed *top)
 {
     string msg = HIY + title + NOR "（打滿" + chinese_number(RANK_MIN) + "場才上榜）\n";
-    string *colors = ({ HIY, HIW, HIG });
+    string *colors = ({ HIY, HIR, HIB });
 
     if( !sizeof(top) ) return msg + "  榜上還沒有人打滿場數。\n";
     for( int i = 0; i < sizeof(top); i++ ) {
