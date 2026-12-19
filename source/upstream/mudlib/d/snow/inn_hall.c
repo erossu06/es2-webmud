@@ -74,6 +74,7 @@ void spawn_vicch()
     object ob;
     int i;
 
+    if( !"/daemon/misc/pker_d"->query_enabled("vicch") ) return;   // 巫師用 pker 指令關閉了
     if( time() < query_temp("vicch/next") ) return;
     foreach( ob in children(VICCH) )
         if( clonep(ob) && environment(ob) ) return;   // 還在世上
@@ -83,4 +84,6 @@ void spawn_vicch()
     i = query_temp("vicch/spawn");
     ob->move(VICCH_SPAWNS[i % sizeof(VICCH_SPAWNS)]);
     set_temp("vicch/spawn", i + 1);
+    // 登場時像玩家連線進入一樣。
+    tell_room(environment(ob), ob->name() + "連線進入這個世界。\n", ({ ob }));
 }

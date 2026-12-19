@@ -32,3 +32,12 @@ def test_inn_respawns_one_vicch_after_half_an_hour():
     assert '#define VICCH_RESPAWN  1800' in s and 'children(VICCH)' in s
     assert "/d/snow/square_w" in s and "/d/wutang/inn" in s
     assert 'replace_program' not in s   # 有自己的函式就不能 replace_program
+
+
+def test_pker_switch():
+    cmd = (MUD / 'cmds/wiz/pker.c').read_text(encoding='utf-8')
+    d = (MUD / 'daemon/misc/pker_d.c').read_text(encoding='utf-8')
+    inn = (MUD / 'd/snow/inn_hall.c').read_text(encoding='utf-8')
+    assert 'PKER_D->set_enabled(id, flag == "on")' in cmd and 'int help(object me)' in cmd
+    assert '"vicch": ([' in d and 'DATA_DIR + "daemon/pker"' in d and '瞬間由這個世界消失' in d
+    assert '"/daemon/misc/pker_d"->query_enabled("vicch")' in inn and '連線進入這個世界' in inn
