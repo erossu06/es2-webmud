@@ -18,7 +18,10 @@ def test_vicch_looks_like_player_and_hunts():
     # 額外攻勢、守勢；一次丹藥；第二次傷重未昏倒就消失 10 tick，回來精氣神三分之二。
     assert 'add_temp("apply/intimidate", 200);' in s and 'add_temp("apply/wittiness", 100);' in s
     assert 'set_recovery(1);' in s and '#define AWAY_TIME  (10 * TICK)' in s
-    assert 'query_stat_maximum(st) * 2 / 3' in s and '離開遊戲' in s and '連線進入這個世界' in s
+    assert 'query_stat_maximum(st) * 2 / 3' in s and '瞬間由這個世界消失' in s and '重新連線回到這個世界' in s
+    assert 'set("buddha_zarn/leaf_chance", 33);' in s and 'set("buddha_zarn/smash_chance", 33);' in s
+    z = (MUD / 'daemon/skill/buddha_zarn.c').read_text(encoding='utf-8')
+    assert 'me->query("buddha_zarn/leaf_chance")' in z and 'if( smash && !leaf )' in z
     for money in ('"/obj/money/gold", 40 + random(61)', '"/obj/money/silver", 1000 + random(1001)',
                   '"/obj/money/coin", 500 + random(4501)'):
         assert money in s, money

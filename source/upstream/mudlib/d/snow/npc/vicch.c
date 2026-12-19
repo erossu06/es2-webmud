@@ -7,7 +7,7 @@
 // - 走到有玩家的房間：hmm、smirk、pk 各隔 1 tick，再隨機挑一位玩家下殺手；
 //   打死了接著挑下一位，房間清空才繼續走。
 // - 額外攻勢 +200、守勢 +100；帶一次丹藥（共用恢復機制）。丹藥吃過之後再次傷重到要吃藥的地步，
-//   只要還沒昏倒就像玩家下線一樣消失，10 tick 後原地重新出現，精氣神恢復到上限的三分之二（只有一次）。
+//   只要還沒昏倒就像玩家斷線一樣消失，10 tick 後原地重新出現，精氣神恢復到上限的三分之二（只有一次）。
 // - 世上只有一個；死後滿三十分鐘，輪流在雪亭鎮廣場西邊、五堂鎮客棧重生，由客棧大堂（/d/snow/inn_hall）負責。
 #include <npc.h>
 
@@ -63,7 +63,7 @@ void create()
     set_attr("cps", 50);
     set_attr("dex", 44);
     set_attr("con", 48);
-    set_attr("wis", 50);   // 慧根 50（使用者指定，2026-12-19）
+    set_attr("wis", 30);   // 慧根 30（使用者指定，2026-12-19）
 
     set_skill("unarmed", 190);
     set_skill("buddha_zarn", 180);
@@ -91,7 +91,11 @@ void create()
     }
     add_temp("apply/intimidate", 200);   // 額外攻勢 +200（使用者指定，2026-12-19）
     add_temp("apply/wittiness", 100);    // 額外守勢 +100
-    set_recovery(1);                     // 吃一次藥（共用機制，見 std/char/npc.c）
+    set_recovery(1);
+    // 慈顏除障手的特攻機率只給他調整（使用者指定，2026-12-19；規則見 daemon/skill/buddha_zarn.c）：
+    // 多羅葉掌 33%、碎骨痛心打 33%，各自獨立擲骰，同一招兩個都中時多羅葉掌優先。
+    set("buddha_zarn/leaf_chance", 33);
+    set("buddha_zarn/smash_chance", 33);                     // 吃一次藥（共用機制，見 std/char/npc.c）
 
     carry_amount("/obj/money/gold", 40 + random(61));          // 40～100 兩金子
     carry_amount("/obj/money/silver", 1000 + random(1001));    // 1000～2000 兩銀子
@@ -210,14 +214,14 @@ static void heart_beat()
     ::heart_beat();
 }
 
-// 像玩家下線一樣消失。
+// 像玩家斷線一樣消失（敘述照 obj/user.c 的 net_dead()，使用者指定，2026-12-19）。
 void vanish()
 {
     object room = environment();
 
     escaped = 1;
     set_temp(T_AWAY, room);
-    message("system", name() + "(" + query("id") + ") 離開遊戲。\n", room, this_object());
+    tell_room(room, "時空一陣波動, " + name() + "瞬間由這個世界消失...\n", ({ this_object() }));
     remove_all_killer();
     // 暫時放到最後樂園（/obj/void）。它不收一般物品（沒有 receive_object），所以直接搬過去。
     room->add_encumbrance(-weight());
@@ -225,7 +229,7 @@ void vanish()
     call_out("reappear", AWAY_TIME, room);
 }
 
-// 10 tick 後在原地重新出現，精氣神恢復到上限的三分之二。
+// 10 tick 後在原地重新連線出現，精氣神恢復到上限的三分之二。
 void reappear(object room)
 {
     int v;
@@ -239,7 +243,7 @@ void reappear(object room)
     clear_statistic_flags();
     delete_temp(T_AWAY);
     move(room);
-    message("vision", name() + "連線進入這個世界。\n", room, this_object());
+    message("vision", name() + "重新連線回到這個世界。\n", room, this_object());   // 照 logind.c 斷線重連
 }
 
 // 被殺時由人物系統呼叫：通知客棧大堂三十分鐘後再讓他出現。
