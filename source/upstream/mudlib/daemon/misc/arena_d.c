@@ -145,6 +145,7 @@ private void start_ticking()
     "武陀榜", "龍圖榜", "振武榜", "武威榜" })
 
 #define MATCH_SHOW  3
+#define BAR_CELLS   20
 
 // 門派代碼 -> 門派榜名；沒有門派回 0。
 string faction_board(string code)
@@ -233,16 +234,31 @@ varargs mixed *query_top(int field, mixed value)
 int query_rank_min() { return RANK_MIN; }
 
 // 排行表的文字（司馬牙將和榜單共用）。
+// 勝率長條：20 格，依勝率顯示實心格，其餘空心格（使用者指示，2026-12-19）。
+string rate_bar(int bouts, int wins)
+{
+    int r = query_rate(bouts, wins), n;
+
+    if( r < 0 ) r = 0;
+    n = (r * BAR_CELLS + 500) / 1000;
+    return repeat_string("■", n) + repeat_string("□", BAR_CELLS - n);
+}
+
+// 排行表的文字（司馬牙將和榜單共用）。每行：名次、名字(Id)、勝率、勝率長條；
+// 前三名依序整行 HIY、HIW、HIG，之後不上色（使用者指示，2026-12-19）。
 string top_text(string title, mixed *top)
 {
     string msg = HIY + title + NOR "（打滿" + chinese_number(RANK_MIN) + "場才上榜）\n";
+    string *colors = ({ HIY, HIW, HIG });
 
     if( !sizeof(top) ) return msg + "  榜上還沒有人打滿場數。\n";
-    msg += "  名次  " + cjk_align("名字", 6, 16) + "    場次    勝場    勝率\n";
-    for( int i = 0; i < sizeof(top); i++ )
-        msg += sprintf("  %4d  %s  %6d  %6d  %6s\n", i + 1,
-            cjk_align(top[i][1] + "(" + capitalize(top[i][0]) + ")", 6, 16),
-            top[i][2], top[i][3], rate_str(top[i][2], top[i][3]));
+    for( int i = 0; i < sizeof(top); i++ ) {
+        // 一行 78 格：名字欄全形 5 格＋半形 14 格，長條 20 格佔 40。
+        string line = sprintf(" %2d  %s %6s  %s", i + 1,
+            cjk_align(top[i][1] + "(" + capitalize(top[i][0]) + ")", 5, 14),
+            rate_str(top[i][2], top[i][3]), rate_bar(top[i][2], top[i][3]));
+        msg += (i < sizeof(colors) ? colors[i] + line + NOR : line) + "\n";
+    }
     return msg;
 }
 
@@ -272,8 +288,9 @@ private string versus_lines(mixed *list)
     string msg = "";
 
     foreach(mixed *v in list)
-        msg += sprintf("    對%s  %s  %6s\n", cjk_align(fb[v[0]][0], 4, 0),
-            cjk_align("共" + chinese_number(v[1]) + "場、勝" + chinese_number(v[2]) + "場", 12, 0),
+        // 門派名後面接全形空白：網頁版把「房間名＋半形空白」開頭的行當成房名（例如武陀灸堂），會誤判位置。
+        msg += sprintf("    %s　%s  %6s\n", cjk_align(fb[v[0]][0], 4, 0),
+            cjk_align("共 " + v[1] + " 場、勝 " + v[2] + " 場", 5, 10),
             rate_str(v[1], v[2]));
     return msg;
 }
@@ -313,7 +330,7 @@ string board_text(string name)
     if( sizeof(list) > MATCH_SHOW ) {
         list = list[MATCH_SHOW..];
         if( sizeof(list) > MATCH_SHOW ) list = list[<MATCH_SHOW..];
-        msg += fb[name][0] + "對上其他門派勝率最低：\n" + versus_lines(list);
+        msg += "\n" + fb[name][0] + "對上其他門派勝率最低：\n" + versus_lines(list);
     }
     return msg;
 }

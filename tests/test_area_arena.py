@@ -149,3 +149,13 @@ def test_boards():
     assert '(look 演武榜)' in s
     st = read(A / 'stand.c')
     assert 'ARENA_D->board_text(arg)' in st and 'replace_program' not in st
+
+
+def test_board_layout():
+    # 排行一行：名次、名字(Id)、勝率、20 格長條；前三名 HIY、HIW、HIG（使用者指示，2026-12-19）
+    s = read(MUD / 'daemon/misc/arena_d.c')
+    assert '#define BAR_CELLS   20' in s
+    assert 'repeat_string("■", n) + repeat_string("□", BAR_CELLS - n)' in s
+    assert 'string *colors = ({ HIY, HIW, HIG });' in s
+    # 門派對戰：不寫「對」、阿拉伯數字、門派名後接全形空白（網頁版不會誤認成房名）
+    assert '"    %s　%s  %6s\\n"' in s and '"共 " + v[1] + " 場、勝 " + v[2] + " 場"' in s
