@@ -132,6 +132,44 @@ int is_clan(string name) { return stringp(name) && member_array(name, clans) >= 
 
 int is_dissolved(string name) { return stringp(name) && member_array(name, dissolved) >= 0; }
 
+// ---------- 幫中暱稱（ccmd nick 設定，clans 列表顯示） ----------
+// 網頁版的字型裡，中文、全形符號佔兩格，但希臘字母、框線、°、×、‧、波浪號∼這些符號只佔一格左右，
+// 跟 zMUD 的兩格不同，夾在暱稱裡 clans 列表就會對不齊（使用者回報，2026-12-19）。
+// 所以暱稱只收：半形英數符號、中文與全形符號（U+2E80 以後），以及下面這些在網頁版也是兩格的符號。
+#define NICK_WIDE_SYMBOLS "—‥…※←↑→↓↖↗↘↙∕√∞∟∠∥∩∪∫∮∴∵≠≡⊕⊙⊥⊿①②③④⑤⑥⑦⑧⑨⑩⑴⑵⑶⑷⑸⑹⑺⑻⑼⑽■□▲△▼▽◆◇○◎●◢◣◤◥★☆☉"
+
+// 一個字在畫面上佔幾格：半形 1 格，中文與全形符號 2 格，網頁版只佔一格的符號回傳 0（不收）。
+int nick_char_width(string ch)
+{
+    if( strlen(ch) == 1 ) return 1;
+    if( ch >= "\xe2\xba\x80" || strsrch(NICK_WIDE_SYMBOLS, ch) != -1 ) return 2;
+    return 0;
+}
+
+// 整理暱稱：各種窄的波浪號一律換成全形「～」；還有網頁版寬度不一的符號就回傳 0。
+string clean_nick(string nick)
+{
+    string out = "";
+
+    if( !stringp(nick) ) return 0;
+    foreach( string ch in explode(nick, "") ) {
+        // 數學的波浪號（U+223C）、附加波浪號（U+02DC）、波紋破折號（U+301C），用位元組寫，原始碼才不會出現 Big5 沒有的字。
+        if( ch == "\xe2\x88\xbc" || ch == "\xcb\x9c" || ch == "\xe3\x80\x9c" ) ch = "～";
+        if( !nick_char_width(ch) ) return 0;
+        out += ch;
+    }
+    return out;
+}
+
+// 暱稱的寬度（格數）；先用 clean_nick 整理過再算。
+int nick_width(string nick)
+{
+    int w = 0;
+
+    foreach( string ch in explode(nick, "") ) w += nick_char_width(ch);
+    return w;
+}
+
 // ---------- 巫師發放（只接受 clanset 指令呼叫） ----------
 
 private int from_clanset()
