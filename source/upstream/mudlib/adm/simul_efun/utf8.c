@@ -7,17 +7,39 @@ author: Annihilator <taedlar@gmail.com>
 #define NO_LINE_START ({ "﹗", "！", "？", "﹖", "，", "﹐", "。", "﹒", "、", "；", "﹔", "：", "﹕", \
     "」", "』", "）", "】", "〉", "》", "…" })
 
+// 寬度只算看得見的字：ANSI 顏色碼（例如 HIY、NOR）不佔寬度，免得彩色訊息提早斷行。
 varargs string cjk_wrap (string str, int width, int indent, int first_line_indent) {
     string* mbch;
     string result = "";
     int line_length = first_line_indent;
     int prev_char_width = 0;
+    int in_escape = 0; // 0: 一般文字；1: 剛讀到 ESC；2: 在 ESC [ ... 色碼之中
 
     if (!width || width < 1)
         return str;
     mbch = explode (str, ""); // [NEOLITH-EXTENSION] explode to array of utf-8 characters
     foreach (string ch in mbch) {
-        int char_width = (strlen (ch) > 1) ? 2 : 1; // CJK multi-byte chars are double width
+        int char_width;
+
+        // 顏色等 ANSI 控制碼（ESC [ ... m）畫面上看不見，原樣保留、不算寬度。
+        if (in_escape == 1) {
+            result += ch;
+            in_escape = (ch == "[") ? 2 : 0;
+            continue;
+        }
+        if (in_escape == 2) {
+            result += ch;
+            if (strlen (ch) == 1 && ch[0] >= 0x40 && ch[0] <= 0x7e)
+                in_escape = 0; // 色碼以 @ 到 ~ 之間的字元結尾（例如 m）
+            continue;
+        }
+        if (ch == "\x1b") {
+            result += ch;
+            in_escape = 1;
+            continue;
+        }
+
+        char_width = (strlen (ch) > 1) ? 2 : 1; // CJK multi-byte chars are double width
         if (ch == "\n" || ch == "\r") {
             if (indent < 0) {
                 result += ch;
