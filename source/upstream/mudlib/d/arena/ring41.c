@@ -20,6 +20,5 @@ LONG
         "east" : __DIR__"ring42",
     ]));
     set("map/area", "武威擂台");
-    ring_setup();
     setup();
 }

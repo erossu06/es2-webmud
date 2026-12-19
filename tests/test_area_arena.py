@@ -72,7 +72,7 @@ def test_ring_is_closed_4x4():
         for d, t in ex.items():
             assert exits(A / (t + '.c'))[OPP[d]] == name
         s = read(A / (name + '.c'))
-        assert '#include "ring.h"' in s and 'ring_setup();' in s
+        assert '#include "ring.h"' in s and 'no_fight' not in s
     for name in ('ring11', 'ring14', 'ring41', 'ring44'):
         assert read(A / (name + '.c')).count('角")') == 1
     assert 'set("short", "擂台東北角");' in read(A / 'ring14.c')
@@ -111,7 +111,7 @@ def test_arena_rules():
     for want in ['#define FEE         50000', '#define WAIT_TICKS  60', '#define END_TICKS   3',
                  '#define COOL_TICKS  3', '#define RANK_MIN    10',
                  'string query_save_file() { return DATA_DIR + "daemon/arena"; }',
-                 'message("channel:event"', '雕像被從武威營擂台上扛了下來', '打飛出場', '力壓群雄',
+                 'message("channel:event"', '雕像被從武威營擂台上扛了下來', 'KO_MSG', '打飛出場', '力壓群雄',
                  'ob->set_stat_current(st, max / 10);', 'ob->set_temp("last_location", STAND);']:
         assert want in s, want
     # 打飛一人：對手勝場 +1、場次 +1；被打飛只記場次
@@ -159,3 +159,11 @@ def test_board_layout():
     assert 'string *colors = ({ HIY, HIR, HIB });' in s
     # 門派對戰：不寫「對」、阿拉伯數字、門派名後接全形空白（網頁版不會誤認成房名）
     assert '"    %s　%s  %6s\\n"' in s and '"共 " + v[1] + " 場、勝 " + v[2] + " 場"' in s
+
+
+def test_wait_on_stand():
+    # 繳錢在小看台候場，開打才傳上擂台；擂台從不設非戰區（使用者指示，2026-12-19）
+    d = read(MUD / 'daemon/misc/arena_d.c')
+    assert 'no_fight' not in d and 'no_fight' not in read(A / 'ring.h')
+    assert 'foreach(object f in fighters) {' in d and 'send_to_ring(f, RING_DIR + cells[k]);' in d
+    assert 'void rescue_ring()' in d and 'catch(tick_work())' in d

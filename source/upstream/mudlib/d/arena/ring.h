@@ -1,13 +1,8 @@
-// /d/arena/ring.h — 擂台 16 格共用：候戰時不准動手、台上不能離開遊戲、被打倒不會死。
+// /d/arena/ring.h — 擂台 16 格共用：台上不能離開遊戲、被打倒不會死。
+// 擂台從不設非戰區：繳錢的人在小看台候場，開打才傳上來（使用者指示，2026-12-19）。
 // 比武流程見 /daemon/misc/arena_d.c；免死掛鉤在 std/race/humanoid.c（使用者同意，2026-12-19）。
 
 #define ARENA_D "/daemon/misc/arena_d"
-
-void ring_setup()
-{
-    // 候戰中（第一位報名後的 60 tick）台上不准動手；開打後由 arena_d 拿掉。
-    if( ARENA_D->query_no_fight() ) set("no_fight", 1);
-}
 
 void init()
 {
