@@ -4,9 +4,9 @@
 //   ● 系統做莊，每位下注的玩家都是閒家，各自擲骰、分別跟莊家比大小；一把最多 10 人。
 //   ● 第一個人下注開局，30 秒內其他人可以加入；下注時只看錢夠不夠，開擲時才收錢。
 //     開擲時斷線、下線或錢不夠的人跳過，不收錢，也不補骰。
-//   ● 四顆骰子兩顆成對，另兩顆點數相加；兩對算大的一對；四顆一樣是一色。
+//   ● 四顆骰子兩顆成對，另兩顆點數相加；兩對（雙對）算大的一對；四顆一樣是一色。
 //     沒有成對或三顆一樣是「不成局」，重擲；最多擲三次，三次都不成局就判輸（莊家也一樣）。
-//   ● 一色（之間比點數）> 十八（12 點）> … > 逼機（3 點）；同點莊家贏。
+//   ● 一色（之間比點數）> 十八（12 點）> … > 逼機（3 點）；平點時雙對 > 單對；同點莊家贏。
 //   ● 贏了一賠一；莊閒都是一色而閒家贏時一賠二。
 //   ● gamble 廣播頻道：停業中有人下注就廣播開業，閒置太久就廣播停業，每把結束報贏家。
 
@@ -100,7 +100,9 @@ private string dice_string(int *d)
     return implode(map_array(sort_array(d, 1), (: face :)), "、");
 }
 
-// 傳回 ({ 等級, 點數 })：等級 2 = 一色（點數是骰面），1 = 成局（點數 3～12），0 = 不成局。
+// 傳回 ({ 等級, 點數, 雙對 })：
+//   等級 3 = 一色（點數是骰面）；1 = 成局（點數 3～12）；0 = 不成局。
+//   兩對算大的那一對；平點時雙對 > 單對（使用者指示，2026-12-19），所以第三格記是不是雙對。
 private int *score(int *d)
 {
     mapping c = ([]);
@@ -108,31 +110,36 @@ private int *score(int *d)
 
     foreach(i in d) c[i]++;
     v = values(c);
-    if( sizeof(c) == 1 ) return ({ 2, d[0] });
-    if( member_array(3, v) != -1 || member_array(2, v) == -1 ) return ({ 0, 0 });
+    if( sizeof(c) == 1 ) return ({ 3, d[0], 0 });
+    if( member_array(3, v) != -1 || member_array(2, v) == -1 ) return ({ 0, 0, 0 });
     foreach(i in keys(c)) if( c[i] == 2 ) pairs += ({ i });
     if( sizeof(pairs) == 2 ) {
         i = pairs[0] > pairs[1] ? pairs[0] : pairs[1];
-        return ({ 1, i * 2 });       // 兩對：算大的一對
+        return ({ 1, i * 2, 1 });
     }
     foreach(i in d) if( i != pairs[0] ) rest += i;
-    return ({ 1, rest });
+    return ({ 1, rest, 0 });
 }
 
 private string score_name(int *s)
 {
-    if( s[0] == 2 ) return "一色（四個" + face(s[1]) + "）";
-    if( s[1] == 12 ) return "十八";
+    if( s[0] == 3 ) return "一色（四個" + face(s[1]) + "）";
+    if( s[1] == 12 ) return s[2] ? "十八（雙對）" : "十八";
     if( s[1] == 3 ) return "逼機";
-    return chinese_number(s[1]) + "點";
+    return chinese_number(s[1]) + "點" + (s[2] ? "（雙對）" : "");
 }
 
-// 閒家 a 是否贏莊家 b（同點莊家贏）。
+// 閒家 a 是否贏莊家 b：先比等級，再比點數，平點時雙對贏單對；全部一樣是同點，莊家贏。
 private int beats(int *a, int *b)
 {
-    if( a[0] != b[0] ) return a[0] > b[0];
-    return a[1] > b[1];
+    int i;
+
+    for(i = 0; i < 3; i++)
+        if( a[i] != b[i] ) return a[i] > b[i];
+    return 0;
 }
+
+private int same(int *a, int *b) { return a[0] == b[0] && a[1] == b[1] && a[2] == b[2]; }
 
 // 擲骰的畫面：who 是 0 代表莊家。
 // 閒家的骰子敘述上是閒家自己擲，點數一樣由系統決定（使用者指示，2026-12-19）。
@@ -301,17 +308,17 @@ void player_throw(object who, int amount, int n, int *bank, string *winners)
         command("say " + who->name(1) + "三把都不成局，這把算莊家的。");
     } else if( !bank[0] ) {
         win = 1;
-        command("say " + who->name(1) + score_name(s) + "，莊家沒成局，閒家贏！");
+        command("say " + who->name(1) + score_name(s) + "，莊家沒成局，" + who->name(1) + "贏！");
     } else if( beats(s, bank) ) {
         win = 1;
-        command("say " + who->name(1) + score_name(s) + "，閒家贏！");
+        command("say " + who->name(1) + score_name(s) + "，" + who->name(1) + "贏！");
     } else {
         win = 0;
         command("say " + who->name(1) + score_name(s)
-            + (s[0] == bank[0] && s[1] == bank[1] ? "，同點莊家贏。" : "，莊家贏。"));
+            + (same(s, bank) ? "，同點莊家贏。" : "，莊家贏。"));
     }
     if( win ) {
-        mult = (s[0] == 2 && bank[0] == 2) ? 2 : 1;
+        mult = (s[0] == 3 && bank[0] == 3) ? 2 : 1;
         pay(who, amount * (mult + 1));
         tell_object(who, "你贏了" + chinese_number(amount * mult) + "兩黃金。\n");
         winners += ({ who->name(1) + "(" + capitalize(who->query("id")) + ")" });
