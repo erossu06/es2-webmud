@@ -9,7 +9,7 @@
 //   台上只剩最後一人，3 tick 後送回小看台並全頻宣告勝者，再過 3 tick 接受下一場報名。
 //
 // 戰績：每打飛一人算一勝、也算一場；被打飛（或斷線、自行離台）只記一場。
-// 玩家身上記 arena/bouts、arena/wins；排行榜另存 data/daemon/arena.o，司馬牙將查詢。
+// 玩家身上記 arena/bouts、arena/wins；排行與門派對戰另存 data/daemon/arena.o，小看台的榜單與司馬牙將查詢。
 // 免死的掛鉤在 std/race/humanoid.c 的 statistic_exhausted()：房間有 arena_defeat() 就交給房間處理（使用者同意，2026-12-19）。
 
 #include <ansi.h>
@@ -37,6 +37,9 @@ inherit F_SAVE;
 // 排行榜：id -> ({ 名字, 場次, 勝場 })（存檔）
 mapping board = ([]);
 
+// 門派對戰：甲榜名 -> ([ 乙榜名: ({ 場次, 勝場 }) ])，甲的角度（存檔）
+mapping versus = ([]);
+
 static int state = ST_IDLE;
 static int ticks = 0;
 static object *fighters = ({});
@@ -50,6 +53,7 @@ void create()
     seteuid(getuid());
     restore();
     if( !mapp(board) ) board = ([]);
+    if( !mapp(versus) ) versus = ([]);
 }
 
 string query_save_file() { return DATA_DIR + "daemon/arena"; }
@@ -106,8 +110,52 @@ private void start_ticking()
 }
 
 // ------------------------------------------------------------------
-// 戰績
+// 戰績與榜單
 // ------------------------------------------------------------------
+// 小看台兩側的榜單（使用者指示，2026-12-19）：
+//   演武榜：全體勝率前十；職業榜（武者榜…）、門派榜（冷梅榜…）、種族榜（人類榜…）：各自勝率前十；
+//   門派榜另記該門派對上其他門派的勝率最高前三、最低前三（只算真的打飛人的場次）。
+// 排行的人物資料存在 board：id -> ({ 名字, 場次, 勝場, 職業, 門派, 種族 })，每次記場次時更新。
+
+#define CLASS_BOARDS ([ "武者榜": "fighter", "道士榜": "taoist", "盜賊榜": "thief", "書生榜": "scholar", \
+    "方士榜": "alchemist", "軍人榜": "soldier", "和尚榜": "monk", "平民榜": "commoner" ])
+#define CLASS_ORDER ({ "武者榜", "道士榜", "盜賊榜", "書生榜", "方士榜", "軍人榜", "和尚榜", "平民榜" })
+
+#define RACE_BOARDS ([ "人類榜": "human", "阿修羅榜": "ashura", "夜叉榜": "yaksa", "巫首榜": "malik", \
+    "刑天榜": "headless", "雨師妾榜": "rainner", "無腸榜": "woochan", "釘靈榜": "dingling", \
+    "焦僥榜": "jiaojao", "厭火榜": "yenhold", "黑齒榜": "blackteeth", "人類族榜": "avatar" ])
+#define RACE_ORDER ({ "人類榜", "阿修羅榜", "夜叉榜", "巫首榜", "刑天榜", "雨師妾榜", "無腸榜", \
+    "釘靈榜", "焦僥榜", "厭火榜", "黑齒榜", "人類族榜" })
+
+// 門派榜：榜名 -> ({ 門派名稱, 門派代碼… })（龍圖丹派新舊兩個代碼併在一起）。
+#define FACTION_BOARDS ([ \
+    "冷梅榜": ({ "冷梅莊", "fighter.lunmay" }), "虎刀榜": ({ "虎刀門", "fighter.tiger" }), \
+    "封山榜": ({ "封山派", "fighter.fonxan" }), "哭笑榜": ({ "哭笑門", "fighter.huge" }), \
+    "雪吟榜": ({ "雪吟莊", "fighter.snow" }), "古劍榜": ({ "古劍派", "fighter.au-chan" }), \
+    "玄天榜": ({ "玄天派", "scholar.sky" }), "步玄榜": ({ "步玄派", "scholar.myst" }), \
+    "瑯夷榜": ({ "瑯夷派", "thief.longye" }), "隱教榜": ({ "隱教", "thief.yin" }), \
+    "朱衣榜": ({ "朱衣派", "taoist.fire" }), "素衣榜": ({ "素衣派", "taoist.freeze" }), \
+    "玄衣榜": ({ "玄衣派", "taoist.storm" }), "紫衣榜": ({ "紫衣派", "taoist.thunder" }), \
+    "幻霧榜": ({ "幻霧觀", "mao-shan.fog" }), "隱風榜": ({ "隱風觀", "mao-shan.wind" }), \
+    "靈雲榜": ({ "靈雲觀", "mao-shan.cloud" }), "武陀榜": ({ "武陀灸堂", "alchemist.wu" }), \
+    "龍圖榜": ({ "龍圖丹派", "alchemist.dragon", "alchemist.longtu" }), \
+    "振武榜": ({ "振武軍營", "soldier.ber" }), "武威榜": ({ "武威軍營", "soldier.wuwei" }) ])
+#define FACTION_ORDER ({ "冷梅榜", "虎刀榜", "封山榜", "哭笑榜", "雪吟榜", "古劍榜", "玄天榜", "步玄榜", \
+    "瑯夷榜", "隱教榜", "朱衣榜", "素衣榜", "玄衣榜", "紫衣榜", "幻霧榜", "隱風榜", "靈雲榜", \
+    "武陀榜", "龍圖榜", "振武榜", "武威榜" })
+
+#define MATCH_SHOW  3
+
+// 門派代碼 -> 門派榜名；沒有門派回 0。
+string faction_board(string code)
+{
+    mapping fb = FACTION_BOARDS;
+
+    if( !stringp(code) ) return 0;
+    foreach(string name, string *v in fb)
+        if( member_array(code, v[1..]) >= 0 ) return name;
+    return 0;
+}
 
 private void add_record(object ob, int win)
 {
@@ -117,7 +165,25 @@ private void add_record(object ob, int win)
     id = ob->query("id");
     ob->add("arena/bouts", 1);
     if( win ) ob->add("arena/wins", 1);
-    board[id] = ({ ob->query("name"), ob->query("arena/bouts"), ob->query("arena/wins") });
+    board[id] = ({ ob->query("name"), ob->query("arena/bouts"), ob->query("arena/wins"),
+        ob->query_class(), ob->query("custom_faction"), ob->query_race() });
+    save();
+}
+
+// 打飛一人：兩邊都有門派、而且不同門派，才記門派對戰。
+private void add_versus(object winner_ob, object loser_ob)
+{
+    string a = faction_board(winner_ob->query("custom_faction"));
+    string b = faction_board(loser_ob->query("custom_faction"));
+
+    if( !a || !b || a == b ) return;
+    if( !mapp(versus[a]) ) versus[a] = ([]);
+    if( !mapp(versus[b]) ) versus[b] = ([]);
+    if( !arrayp(versus[a][b]) ) versus[a][b] = ({ 0, 0 });
+    if( !arrayp(versus[b][a]) ) versus[b][a] = ({ 0, 0 });
+    versus[a][b][0]++;
+    versus[a][b][1]++;
+    versus[b][a][0]++;
     save();
 }
 
@@ -126,6 +192,14 @@ int query_rate(int bouts, int wins)
 {
     if( bouts < 1 ) return -1;
     return wins * 1000 / bouts;
+}
+
+string rate_str(int bouts, int wins)
+{
+    int r = query_rate(bouts, wins);
+
+    if( r < 0 ) return "-";
+    return sprintf("%d.%d%%", r / 10, r % 10);
 }
 
 private int sort_rank(string a, string b)
@@ -137,13 +211,18 @@ private int sort_rank(string a, string b)
     return strcmp(a, b);
 }
 
-// 排行前十：({ ({ id, 名字, 場次, 勝場 }), ... })
-mixed *query_top()
+// 排行前十：({ ({ id, 名字, 場次, 勝場 }), ... })。
+// field 3 職業、4 門派代碼、5 種族；value 是要比對的值（門派是代碼陣列）；field 0 表示全體。
+varargs mixed *query_top(int field, mixed value)
 {
     string *ids;
     mixed *out = ({});
 
     ids = filter_array(keys(board), (: arrayp(board[$1]) && board[$1][1] >= RANK_MIN :));
+    if( field )
+        ids = filter_array(ids, (: sizeof(board[$1]) > $(field)
+            && (arrayp($(value)) ? member_array(board[$1][$(field)], $(value)) >= 0
+                                 : board[$1][$(field)] == $(value)) :));
     ids = sort_array(ids, (: sort_rank :));
     if( sizeof(ids) > RANK_SIZE ) ids = ids[0..RANK_SIZE-1];
     foreach(string id in ids)
@@ -152,6 +231,92 @@ mixed *query_top()
 }
 
 int query_rank_min() { return RANK_MIN; }
+
+// 排行表的文字（司馬牙將和榜單共用）。
+string top_text(string title, mixed *top)
+{
+    string msg = HIY + title + NOR "（打滿" + chinese_number(RANK_MIN) + "場才上榜）\n";
+
+    if( !sizeof(top) ) return msg + "  榜上還沒有人打滿場數。\n";
+    msg += "  名次  " + cjk_align("名字", 6, 16) + "    場次    勝場    勝率\n";
+    for( int i = 0; i < sizeof(top); i++ )
+        msg += sprintf("  %4d  %s  %6d  %6d  %6s\n", i + 1,
+            cjk_align(top[i][1] + "(" + capitalize(top[i][0]) + ")", 6, 16),
+            top[i][2], top[i][3], rate_str(top[i][2], top[i][3]));
+    return msg;
+}
+
+private int sort_versus(mixed *a, mixed *b)
+{
+    int ra = query_rate(a[1], a[2]), rb = query_rate(b[1], b[2]);
+
+    if( ra != rb ) return rb - ra;
+    if( a[1] != b[1] ) return b[1] - a[1];
+    return strcmp(a[0], b[0]);
+}
+
+// 門派對戰：({ ({ 對手榜名, 場次, 勝場 }), ... })，勝率高的在前。
+mixed *query_versus(string name)
+{
+    mixed *list = ({});
+
+    if( !mapp(versus[name]) ) return list;
+    foreach(string other, int *v in versus[name])
+        list += ({ ({ other, v[0], v[1] }) });
+    return sort_array(list, (: sort_versus :));
+}
+
+private string versus_lines(mixed *list)
+{
+    mapping fb = FACTION_BOARDS;
+    string msg = "";
+
+    foreach(mixed *v in list)
+        msg += sprintf("    對%s  %s  %6s\n", cjk_align(fb[v[0]][0], 4, 0),
+            cjk_align("共" + chinese_number(v[1]) + "場、勝" + chinese_number(v[2]) + "場", 12, 0),
+            rate_str(v[1], v[2]));
+    return msg;
+}
+
+// 榜單說明（look 榜單）。
+string index_text()
+{
+    return "看台兩側的榜單分成好幾類，上榜都得在擂台上打滿" + chinese_number(RANK_MIN) + "場：\n"
+        + "  正中一張大紅榜是演武榜 (look 演武榜)，列出勝率最高的十位好手。\n"
+        + "  職業榜：" + implode(CLASS_ORDER, "、") + "。\n"
+        + "  門派榜：" + implode(FACTION_ORDER[0..6], "、") + "、\n"
+        + "          " + implode(FACTION_ORDER[7..13], "、") + "、\n"
+        + "          " + implode(FACTION_ORDER[14..], "、") + "。\n"
+        + "          門派榜另記本門對上其他門派勝率最高與最低的三派。\n"
+        + "  種族榜：" + implode(RACE_ORDER[0..5], "、") + "、\n"
+        + "          " + implode(RACE_ORDER[6..], "、") + "。\n";
+}
+
+// 各榜的內容；不是榜名回 0。
+string board_text(string name)
+{
+    mapping cb = CLASS_BOARDS, rb = RACE_BOARDS, fb = FACTION_BOARDS;
+    mixed *list;
+    string msg;
+
+    if( name == "榜單" || name == "各種榜單" || name == "各式榜單" ) return index_text();
+    if( name == "演武榜" ) return top_text("武威營擂台演武榜", query_top());
+    if( cb[name] ) return top_text("武威營擂台" + name, query_top(3, cb[name]));
+    if( rb[name] ) return top_text("武威營擂台" + name, query_top(5, rb[name]));
+    if( !fb[name] ) return 0;
+
+    msg = top_text("武威營擂台" + name, query_top(4, fb[name][1..]));
+    list = query_versus(name);
+    msg += "\n" + fb[name][0] + "對上其他門派";
+    if( !sizeof(list) ) return msg + "，還沒有勝負紀錄。\n";
+    msg += "勝率最高：\n" + versus_lines(list[0..MATCH_SHOW-1]);
+    if( sizeof(list) > MATCH_SHOW ) {
+        list = list[MATCH_SHOW..];
+        if( sizeof(list) > MATCH_SHOW ) list = list[<MATCH_SHOW..];
+        msg += fb[name][0] + "對上其他門派勝率最低：\n" + versus_lines(list);
+    }
+    return msg;
+}
 
 // ------------------------------------------------------------------
 // 人物狀態
@@ -274,6 +439,7 @@ int defeat(object ob, object killer)
     add_record(ob, 0);
     if( objectp(killer) && killer != ob && is_fighter(killer) ) {
         add_record(killer, 1);
+        add_versus(killer, ob);
         broadcast(who_str(ob) + "在武威營擂台上被" + who_str(killer) + "打飛出場！");
     } else
         broadcast(who_str(ob) + "在武威營擂台上落敗出場！");

@@ -96,6 +96,7 @@ def test_stand_legacy_text():
     t = long_of(A / 'stand.c')
     assert t.startswith('這兒是擂台前的看台, 前邊的木牆上貼著比武大會的規定')
     assert '維持擂台的秩序' in t and '制序' not in t
+    assert t.endswith('看台兩側的木板上貼滿了琳琅滿目的各式榜單，紅紙黑字，密密麻麻寫著歷來擂台好手的名號與戰績。')
     s = read(A / 'stand.c')
     assert 'npc/chang" : 1' in s and 'npc/si_ma" : 1' in s
 
@@ -133,3 +134,18 @@ def test_web_map():
     ids = {n['id'] for n in g['nodes'] if n['id'].startswith('/d/arena/')}
     assert len(ids) == 19
     assert any(e['from'] == '/d/qiaoyin_east/fork' and e['to'] == '/d/arena/path' for e in g['edges'])
+
+
+def test_boards():
+    # 榜單（使用者指示，2026-12-19）
+    s = read(MUD / 'daemon/misc/arena_d.c')
+    for name in ['演武榜', '武者榜', '道士榜', '盜賊榜', '書生榜', '方士榜', '軍人榜', '和尚榜', '平民榜',
+                 '冷梅榜', '虎刀榜', '封山榜', '哭笑榜', '雪吟榜', '古劍榜', '玄天榜', '步玄榜', '瑯夷榜',
+                 '隱教榜', '朱衣榜', '素衣榜', '玄衣榜', '紫衣榜', '幻霧榜', '隱風榜', '靈雲榜', '武陀榜',
+                 '龍圖榜', '振武榜', '武威榜', '人類榜', '阿修羅榜', '夜叉榜', '巫首榜', '刑天榜',
+                 '雨師妾榜', '無腸榜', '釘靈榜', '焦僥榜', '厭火榜', '黑齒榜', '人類族榜']:
+        assert f'"{name}"' in s, name
+    assert '#define MATCH_SHOW  3' in s and 'add_versus(killer, ob);' in s
+    assert '(look 演武榜)' in s
+    st = read(A / 'stand.c')
+    assert 'ARENA_D->board_text(arg)' in st and 'replace_program' not in st
