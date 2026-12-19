@@ -7,6 +7,7 @@ inherit F_CLEAN_UP;
 // 幫眾一律由巫師以 clanset 發放（docs/CLAN_HALL.md，使用者指示 2026-12-06）：
 // 長老收人（accept）暫時關閉，程式保留；日後要開放，把 0 改成 1。
 #define ACCEPT_OPEN 0
+#define CLAN_D "/daemon/misc/clan_d"
 
 varargs int clan_line(string msg,int emote);
 
@@ -76,8 +77,11 @@ int main(object me, string arg)
 	}
 	if( strsrch(target, "\x1b") != -1 || strsrch(target, "\n") != -1 )
 	    return notify_fail("暱稱裡不能夾帶顏色或換行。\n");
-	foreach( string ch in explode(target, "") )
-	    w += (strlen(ch) > 1) ? 2 : 1;
+	// 波浪號統一成全形「～」；希臘字母、框線、°、×這類在網頁上寬度不一的符號不收，
+	// 否則幫派成員列表會對不齊（2026-12-19）。
+	if( !(target = CLAN_D->clean_nick(target)) )
+	    return notify_fail("暱稱裡有些符號在網頁上寬窄不一﹐會讓幫派名單對不齊﹐請換掉。\n");
+	w = CLAN_D->nick_width(target);
 	if( w > 16 )
 	    return notify_fail("暱稱太長了﹐最多八個中文字（英文字母算半個）。\n");
 	me->set("clan/nick", target);
