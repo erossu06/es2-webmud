@@ -1,7 +1,7 @@
 // /d/arena/npc/chang.c — 擂台仲裁官 張副將（Chang the Arbitrator），坐鎮武威營擂台小看台。
 // 舊站人物（es2tips〈自動擂台比武〉），流程照使用者指示（2026-12-19）：
 //   跟他提「比武」：台上沒人比武時說每場五兩黃金，交錢就開一局（第一個人開局、全頻廣播）；
-//   候戰中交錢就一起上台；開打後說台上還有幾人在比武、請等待。
+//   候場中交錢就一起在看台候著，開打才一起送上台；開打後說台上還有幾人在比武、請等待。
 // 比武流程見 /daemon/misc/arena_d.c；區域文件見 docs/AREA_ARENA.md。
 
 #include <npc.h>
@@ -51,10 +51,10 @@ void accept_inquiry(object who, string key)
     }
     switch( ARENA_D->query_state() ) {
     case 0:
-        command("say 擂台比武每場收" + fee_str() + "，交給本將就替你開一局，送你上台候戰。");
+        command("say 擂台比武每場收" + fee_str() + "，交給本將就替你開一局，在看台候著，鑼聲一響再送你上台。");
         break;
     case 1:
-        command("say 這一局正在等人上台，交" + fee_str() + "給本將就能一起上去。");
+        command("say 這一局正在等人報名，交" + fee_str() + "給本將，開打時一起送上去。");
         break;
     case 2:
     case 3:
@@ -79,7 +79,7 @@ int accept_object(object who, object ob)
     if( block = ARENA_D->query_join_block(who) ) {
         switch( block ) {
         case "joined":
-            command("say 你已經報過名了，台上候著便是。");
+            command("say 你已經報過名了，在看台候著便是。");
             break;
         case "cooling":
             command("say 這一場剛分出勝負，稍候片刻再來。");
@@ -94,7 +94,7 @@ int accept_object(object who, object ob)
         command("say 一場不多不少，就收" + fee_str() + "。");
         return 0;
     }
-    // 等交錢的訊息先出來，再送上台。
+    // 等交錢的訊息先出來，再記名候場。
     call_out("send_up", 0, who);
     return 1;
 }

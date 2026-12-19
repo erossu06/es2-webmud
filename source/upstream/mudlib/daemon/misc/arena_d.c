@@ -2,9 +2,10 @@
 // NEW（使用者指示，2026-12-19；設計見 docs/AREA_ARENA.md）。
 //
 // 流程：
-//   閒置 → 第一位玩家把五兩黃金交給張副將，開新局、全頻廣播，玩家立刻傳上擂台候戰；
-//   候戰 60 tick（台上不准動手），期間繳錢的人一起上台；
-//   時間到台上兩人以上就開打，只剩一人就取消、退錢、不記場次；
+//   閒置 → 第一位玩家把五兩黃金交給張副將，開新局、全頻廣播，玩家留在小看台候場；
+//   候場 60 tick，期間繳錢的人一起候場；
+//   時間到看台上候場的人兩人以上，才一起傳上擂台（16 格各自隨機）開打；只剩一人就取消、退錢、不記場次。
+//   （使用者指示，2026-12-19：給錢時在看台，開打才進場。擂台本身從不設非戰區。）
 //   開打後被打倒（形體歸零）不會死，傳回小看台、精氣神形體回滿；斷線的人扛回小看台、精氣神剩上限十分之一；
 //   台上只剩最後一人，3 tick 後送回小看台並全頻宣告勝者，再過 3 tick 接受下一場報名。
 //
@@ -17,7 +18,7 @@
 inherit F_SAVE;
 
 #define ST_IDLE     0
-#define ST_WAIT     1   // 候戰：台上不准動手
+#define ST_WAIT     1   // 候場：繳了錢的人在小看台等
 #define ST_FIGHT    2   // 開打
 #define ST_END      3   // 只剩一人，等 3 tick 送下台
 #define ST_COOL     4   // 宣告勝者後再等 3 tick 才收下一場
@@ -47,6 +48,11 @@ static mapping fatigue0 = ([]);     // 上台時的疲勞（id -> 值），被�
 static object winner;
 
 void tick();
+private void tick_work();
+private void to_stand(object ob, string msg_stand);
+private void clear_feud(object ob);
+private void start_ticking();
+int is_ring(object env);
 
 void create()
 {
@@ -54,11 +60,28 @@ void create()
     restore();
     if( !mapp(board) ) board = ([]);
     if( !mapp(versus) ) versus = ([]);
+    // 比武管理重新載入時，舊的一局已經作廢；擂台沒有出口，台上的人一律送回小看台。
+    call_out("rescue_ring", 0);
+}
+
+void rescue_ring()
+{
+    foreach(object u in users())
+        if( is_ring(environment(u)) && !wizardp(u) ) {
+            clear_feud(u);
+            to_stand(u, "兩名小兵領著" + u->name() + "走下擂台。\n");
+            tell_object(u, "張副將傳令散場，小兵把你領下了擂台。\n");
+        }
 }
 
 string query_save_file() { return DATA_DIR + "daemon/arena"; }
 
-int query_state() { return state; }
+// 查狀態時順便看看計時有沒有在跑；萬一斷了（例如出錯）就接上，不讓一局卡住。
+int query_state()
+{
+    if( state != ST_IDLE && find_call_out("tick") < 0 ) start_ticking();
+    return state;
+}
 int query_fee() { return FEE; }
 int query_ticks() { return ticks; }
 
@@ -75,8 +98,6 @@ int is_ring(object env)
     return objectp(env) && strsrch(base_name(env), RING_DIR + "ring") == 0;
 }
 
-// 擂台房間載入時問一下：候戰中台上不准動手。
-int query_no_fight() { return state == ST_WAIT; }
 
 private string who_str(object ob)
 {
@@ -91,16 +112,6 @@ private object *in_game_users()
 private void broadcast(string msg)
 {
     message("channel:event", YEL + msg + "\n" NOR, in_game_users());
-}
-
-private void set_rings_no_fight(int flag)
-{
-    foreach(string r in RINGS) {
-        object room = find_object(RING_DIR + r);
-        if( !room ) continue;
-        if( flag ) room->set("no_fight", 1);
-        else room->delete("no_fight");
-    }
 }
 
 private void start_ticking()
@@ -385,6 +396,7 @@ private void to_stand(object ob, string msg_stand)
 // 現在能不能報名：0 可以；其他是不行的原因。
 string query_join_block(object who)
 {
+    query_state();
     if( state == ST_FIGHT || state == ST_END )
         return "fighting";
     if( state == ST_COOL ) return "cooling";
@@ -394,8 +406,6 @@ string query_join_block(object who)
 
 int join(object who)
 {
-    string room;
-
     if( query_join_block(who) ) return 0;
 
     if( state == ST_IDLE ) {
@@ -404,27 +414,56 @@ int join(object who)
         fighters = ({});
         fatigue0 = ([]);
         winner = 0;
-        set_rings_no_fight(1);
         broadcast("武威營擂台開局了！" + who_str(who)
-            + "已經登上擂台候戰，有意較量的好手請速往喬陰東郊的擂台小看台報名！");
+            + "已經在擂台小看台候場，有意較量的好手請速往喬陰東郊的擂台小看台報名！");
         start_ticking();
     }
 
     fighters += ({ who });
-    fatigue0[who->query("id")] = who->query_stat_current("fatigue");
+    tell_object(who, "張副將提筆在名冊上記下你的名號：「在看台候著，鑼聲一響就送你上台。」\n");
+    message("vision", "張副將提筆在名冊上記下" + who->name() + "的名號。\n", environment(who), who);
+    return 1;
+}
 
-    room = RING_DIR + RINGS[random(sizeof(RINGS))];
-    message_vision("兩名小兵領著$N走下看台，從擂台邊的小門送上了擂台。\n", who);
+// 開打時把候場的人送上擂台，隨機散在各格（使用者指示，2026-12-19）：
+// 先洗牌，盡量一人一格，超過 16 人才有人同格。
+private void send_to_ring(object who, string room)
+{
+
+    fatigue0[who->query("id")] = who->query_stat_current("fatigue");
+    if( environment(who) == find_object(STAND) )
+        message_vision("兩名小兵領著$N走下看台，從擂台邊的小門送上了擂台。\n", who);
+    else if( environment(who) )
+        message_vision("兩名武威營小兵匆匆趕到，說擂台鑼響了，不由分說把$N架走。\n", who);
     if( who->is_busy() ) who->start_busy(0);
     who->move(room);
     message("vision", who->name() + "被小兵領上了擂台。\n", environment(who), who);
-    return 1;
 }
 
 // ------------------------------------------------------------------
 // 擂台上被打倒（形體歸零）：由擂台房間的 arena_defeat() 轉過來。
 // 回傳 1 表示已經處理，不會真的死。
 // ------------------------------------------------------------------
+
+// 被打出場的全頻廣播敘述（使用者指示，2026-12-19）：$K 出手的人，$V 被打出場的人。
+#define KO_MSG ({ \
+    "武威營擂台上，$K一招正中$V胸口，$V整個人倒飛出去，重重摔在台板上，被小兵抬下了擂台！", \
+    "武威營擂台上，$V一個疏神，被$K搶進中宮，連退七八步撞斷了欄杆，就此打飛出場！", \
+    "武威營擂台上，$K攻勢如潮，$V左支右絀，終於招架不住，被打得仰天跌倒，爬不起身！", \
+    "武威營擂台上，$V和$K硬拚一記，只聽得一聲悶響，$V踉蹌倒地，被小兵架下了擂台！", \
+})
+#define LOSE_MSG ({ \
+    "武威營擂台上，$V力竭倒地，再也爬不起來，被小兵抬下了擂台！", \
+    "武威營擂台上，$V腳下一軟，栽倒在台板上，落敗出場！", \
+})
+
+private string knockout_msg(object ob, object killer)
+{
+    string msg = KO_MSG[random(sizeof(KO_MSG))];
+
+    msg = replace_string(msg, "$K", who_str(killer));
+    return replace_string(msg, "$V", who_str(ob));
+}
 
 int defeat(object ob, object killer)
 {
@@ -446,9 +485,9 @@ int defeat(object ob, object killer)
     if( objectp(killer) && killer != ob && is_fighter(killer) ) {
         add_record(killer, 1);
         add_versus(killer, ob);
-        broadcast(who_str(ob) + "在武威營擂台上被" + who_str(killer) + "打飛出場！");
+        broadcast(knockout_msg(ob, killer));
     } else
-        broadcast(who_str(ob) + "在武威營擂台上落敗出場！");
+        broadcast(replace_string(LOSE_MSG[random(sizeof(LOSE_MSG))], "$V", who_str(ob)));
     return 1;
 }
 
@@ -463,30 +502,36 @@ private void check_fighters()
         if( !interactive(f) ) {
             fighters -= ({ f });
             clear_feud(f);
-            if( state == ST_WAIT ) {
-                to_stand(f, 0);
-                continue;
-            }
+            if( state == ST_WAIT ) continue;
             drop_tenth(f);
             to_stand(f, "兩名小兵扛著一尊長得像" + f->name() + "的雕像走上看台，往角落一放。\n");
             add_record(f, 0);
             broadcast("一尊長得像" + who_str(f) + "的雕像被從武威營擂台上扛了下來。");
             continue;
         }
+        // 候場時離開小看台也照樣算數，開打時不管人在哪裡都拉上台（使用者指示，2026-12-19）。
+        if( state == ST_WAIT ) continue;
         if( !is_ring(environment(f)) ) {
             fighters -= ({ f });
             clear_feud(f);
-            if( state == ST_WAIT ) continue;
             add_record(f, 0);
-            broadcast(who_str(f) + "在武威營擂台上落敗出場！");
+            broadcast("武威營擂台上，" + who_str(f) + "一個失足跌下擂台，落敗出場！");
         }
     }
 }
 
 private void start_fight()
 {
+    string *cells = ({});
+
     state = ST_FIGHT;
-    set_rings_no_fight(0);
+    foreach(object f in fighters) {
+        int k;
+        if( !sizeof(cells) ) cells = copy(RINGS);
+        k = random(sizeof(cells));
+        send_to_ring(f, RING_DIR + cells[k]);
+        cells -= ({ cells[k] });
+    }
     broadcast("武威營擂台比武開打！" + chinese_number(sizeof(fighters))
         + "位好手在台上一決高下！");
     foreach(object f in fighters)
@@ -498,16 +543,13 @@ private void cancel()
     object gold;
 
     foreach(object f in query_fighters()) {
-        clear_feud(f);
-        to_stand(f, "兩名小兵領著" + f->name() + "走下擂台。\n");
-        tell_object(f, "候了半天都沒人上台，張副將讓小兵把你領下擂台，退還了報名的五兩黃金。\n");
+        tell_object(f, "候了半天都沒有人來報名，張副將取消了這一局，退還了報名的五兩黃金。\n");
         gold = new("/obj/money/gold");
         gold->set_amount(FEE / 10000);
         if( !gold->move(f) ) gold->move(environment(f));
     }
     fighters = ({});
     fatigue0 = ([]);
-    set_rings_no_fight(0);
     state = ST_IDLE;
 }
 
@@ -515,6 +557,7 @@ private void send_winner()
 {
     if( objectp(winner) && is_ring(environment(winner)) ) {
         clear_feud(winner);
+        restore_full(winner);       // 勝者下台也補滿（使用者指示，2026-12-19）
         message_vision("$N在擂台上環顧四周，台上已經沒有人能和$N對陣了。\n", winner);
         to_stand(winner, "兩名小兵簇擁著" + winner->name() + "走下擂台，看台上爆出一片叫好聲。\n");
         tell_object(winner, "兩名小兵簇擁著你走下擂台，看台上爆出一片叫好聲。\n");
@@ -526,15 +569,24 @@ private void send_winner()
     winner = 0;
 }
 
+// 每 tick 的工作包在 catch 裡，萬一出錯也不會讓這一局卡死。
 void tick()
 {
+    mixed err;
+
     if( state == ST_IDLE ) return;
+    err = catch(tick_work());
+    if( err ) log_file("arena", ctime(time()) + " tick: " + err + "\n");
+    if( state != ST_IDLE ) call_out("tick", 2);
+}
+
+private void tick_work()
+{
 
     switch( state ) {
     case ST_WAIT:
         check_fighters();
         if( !sizeof(fighters) ) {
-            set_rings_no_fight(0);
             state = ST_IDLE;
             return;
         }
@@ -567,5 +619,4 @@ void tick()
         state = ST_IDLE;
         return;
     }
-    call_out("tick", 2);
 }
