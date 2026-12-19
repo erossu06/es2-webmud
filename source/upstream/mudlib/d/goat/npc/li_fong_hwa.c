@@ -147,7 +147,7 @@ void say_advice(object who, int i)
 void approve(object who)
 {
     if( !still_here(who) ) { delete_temp(ASKING); return; }
-    command("emote 掩嘴輕笑﹐眼波在" + who->name() + "身上轉了一圈。");
+    message_vision(CYN "$N掩嘴輕笑﹐眼波在$n身上轉了一圈。\n" NOR, this_object(), who, 1);   // 看的人是自己就顯示「你」
     call_out("say_advice", TICK, who, 0);
 }
 
@@ -212,7 +212,7 @@ int accept_apprentice(object me)
     ||  (stringp(faction) && faction != "")
     ||  (stringp(title) && strsrch(title, "瑯夷") != -1)
     ||  !me->query(TOKEN_MARK) ) {
-        command("emote 笑吟吟地望著" + me->name() + "﹐一句話也沒說。");
+        message_vision(CYN "$N笑吟吟地望著$n﹐一句話也沒說。\n" NOR, this_object(), me, 1);
         return 0;
     }
     return 1;
