@@ -14,9 +14,9 @@
 #include <npc.h>
 inherit F_VILLAGER;
 
-// 開路的開關：0 = 測試中（北大街還沒開路），1 = 已開路。
+// 開路的開關：0 = 測試中（北大街還沒開路），1 = 已開路（2026-12-19 開路，使用者指示）。
 // 測試中 gamble 廣播只送到巫師 cuteming 的畫面、閒置 1 分鐘就停業；開路後全服廣播、閒置 10 分鐘停業。
-#define ROAD_OPEN       0
+#define ROAD_OPEN       1
 #define TEST_WIZARD     "cuteming"
 
 #define GOLD_VALUE      10000           // 一兩黃金 = 10000 文

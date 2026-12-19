@@ -1572,6 +1572,13 @@
       "y": -1
     },
     {
+      "id": "/d/qiaoyin/gamble",
+      "label": "金錢賭坊",
+      "area": "喬陰縣",
+      "x": -1,
+      "y": -1
+    },
+    {
       "id": "/d/qiaoyin/north_street3",
       "label": "北大街",
       "area": "喬陰縣",
@@ -7930,6 +7937,18 @@
       "from": "/d/qiaoyin/mid_lane2",
       "to": "/d/qiaoyin/west_street3",
       "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/qiaoyin/gamble",
+      "to": "/d/qiaoyin/north_street3",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/qiaoyin/north_street3",
+      "to": "/d/qiaoyin/gamble",
+      "direction": "west",
       "resolved": true
     },
     {

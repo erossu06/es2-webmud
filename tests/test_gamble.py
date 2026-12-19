@@ -38,10 +38,11 @@ def test_dealer_rules():
     assert 'pay_money(amount * GOLD_VALUE, 1)' in s and 'if( !interactive(who) ) continue;' in s
 
 
-def test_road_not_open_yet():
-    # 測試期間北大街不開往西的出口；開路時記得改這裡、ROAD_OPEN 與地圖。
-    assert '"west"' not in read(MUD / 'd/qiaoyin/north_street3.c')
-    assert '#define ROAD_OPEN       0' in read(NPC)
+def test_road_open():
+    # 2026-12-19 測試完畢開路：北大街往西接賭坊，gamble 公告改全服。
+    assert '"west" : __DIR__"gamble"' in read(MUD / 'd/qiaoyin/north_street3.c')
+    assert '西邊一家賭坊垂著藍布簾子' in read(MUD / 'd/qiaoyin/north_street3.c')
+    assert '#define ROAD_OPEN       1' in read(NPC)
 
 
 def test_gamble_channel():
