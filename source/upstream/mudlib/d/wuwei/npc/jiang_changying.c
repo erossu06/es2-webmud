@@ -31,6 +31,9 @@ void create()
 
 int accept_fight() { return 0; }
 
+// 村民檔與官兵檔都有 accept_kill()，明確指定用官兵版本（被殺時求援、同伴互助），避免編譯警告。
+void accept_kill(object ob) { soldier::accept_kill(ob); }
+
 int accept_info(object ob, string type)
 {
     return type == "skills";
