@@ -23,7 +23,7 @@ def exits(path):
 
 def test_rooms_and_npcs():
     rooms = sorted(p.stem for p in Q.glob('*.c'))
-    assert len(rooms) == 36   # 2026-12-19 金錢賭坊（gambling_house）
+    assert len(rooms) == 36   # 2026-12-19 金錢賭坊（gamble）
     assert len(list((Q / 'npc').glob('*.c'))) == 21   # 2026-12-19 莊家冷面鬼手（gamer）   # 2026-11-23 NPC 歸位（docs/NPC_ITEM_PLACEMENT.md）：六位舊站 NPC、市井無賴搬進來，野狗搬到 /d/npc
     for r in rooms:
         s = read(Q / (r + '.c'))
@@ -35,7 +35,7 @@ def test_rooms_and_npcs():
 
 
 # 金錢賭坊測試期先不開路：北大街還沒有往西的出口，賭坊只留往東回北大街的單向出口（使用者決定，2026-12-19）。
-GAMBLE_NOT_OPEN = {('gambling_house', 'east')}
+GAMBLE_NOT_OPEN = {('gamble', 'east')}
 
 
 def test_exits_are_two_way_and_linked():

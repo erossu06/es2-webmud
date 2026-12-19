@@ -4,7 +4,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 MUD = ROOT / 'source' / 'upstream' / 'mudlib'
-ROOM = MUD / 'd/qiaoyin/gambling_house.c'
+ROOM = MUD / 'd/qiaoyin/gamble.c'
 NPC = MUD / 'd/qiaoyin/npc/gamer.c'
 
 
@@ -27,7 +27,7 @@ def test_dealer_rules():
     assert 'set_name("冷面鬼手", ({ "gamer" }));' in s
     assert 'set("nickname", "逼機王");' in s and 'set("title", "金錢賭坊老闆");' in s
     for d in ('#define MIN_BET         1', '#define MAX_BET         50', '#define MAX_PLAYERS     10',
-              '#define JOIN_SECONDS    30', '#define MAX_THROWS      3', '#define TEST_WIZARD     "cuteming"',
+              '#define JOIN_SECONDS    (ROAD_OPEN ? 30 : 5)', '#define MAX_THROWS      3', '#define TEST_WIZARD     "cuteming"',
               '#define IDLE_SECONDS    (ROAD_OPEN ? 600 : 60)'):
         assert d in s, d
     assert 'message("channel:gamble"' in s

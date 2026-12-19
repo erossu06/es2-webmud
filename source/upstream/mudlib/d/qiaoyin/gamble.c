@@ -1,4 +1,4 @@
-// /d/qiaoyin/gambling_house.c — 喬陰縣（J8）：金錢賭坊（十八仔，設計見 docs/GAMBLE_EIGHTEEN.md）。
+// /d/qiaoyin/gamble.c — 喬陰縣（J8）：金錢賭坊（十八仔，設計見 docs/GAMBLE_EIGHTEEN.md）。
 //
 // 使用者決定（2026-12-19）：位置在北大街（north_street3）西邊，但測試沒問題前先不開路，
 // 北大街不加 west；巫師用 goto 進來，east 單向回北大街。非戰區、不可偷竊。
