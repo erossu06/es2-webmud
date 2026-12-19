@@ -7,6 +7,7 @@
 void init()
 {
     ::init();
+    ARENA_D->query_state();     // 有人上台時順便確認比武計時沒有中斷
     add_action("do_quit", "quit");
 }
 

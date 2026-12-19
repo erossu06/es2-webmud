@@ -167,3 +167,4 @@ def test_wait_on_stand():
     assert 'no_fight' not in d and 'no_fight' not in read(A / 'ring.h')
     assert 'foreach(object f in fighters) {' in d and 'send_to_ring(f, RING_DIR + cells[k]);' in d
     assert 'void rescue_ring()' in d and 'catch(tick_work())' in d
+    assert 'find_call_out("tick") < 0' in d and 'ARENA_D->query_state();' in read(A / 'ring.h')

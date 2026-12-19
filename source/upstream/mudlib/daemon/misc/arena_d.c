@@ -51,6 +51,7 @@ void tick();
 private void tick_work();
 private void to_stand(object ob, string msg_stand);
 private void clear_feud(object ob);
+private void start_ticking();
 int is_ring(object env);
 
 void create()
@@ -75,7 +76,12 @@ void rescue_ring()
 
 string query_save_file() { return DATA_DIR + "daemon/arena"; }
 
-int query_state() { return state; }
+// 查狀態時順便看看計時有沒有在跑；萬一斷了（例如出錯）就接上，不讓一局卡住。
+int query_state()
+{
+    if( state != ST_IDLE && find_call_out("tick") < 0 ) start_ticking();
+    return state;
+}
 int query_fee() { return FEE; }
 int query_ticks() { return ticks; }
 
@@ -390,6 +396,7 @@ private void to_stand(object ob, string msg_stand)
 // 現在能不能報名：0 可以；其他是不行的原因。
 string query_join_block(object who)
 {
+    query_state();
     if( state == ST_FIGHT || state == ST_END )
         return "fighting";
     if( state == ST_COOL ) return "cooling";
