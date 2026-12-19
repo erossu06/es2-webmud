@@ -9,7 +9,8 @@ int main(object me, string arg)
     string *tuned_ch;
     // 可以用 tune 開關、但玩家不能主動發聲的廣播頻道（例如全服公告 event）。
     // 這類頻道沒有「講話」指令，無法靠對它講話打開，所以要在這裡特別處理。
-    string *broadcast_ch = ({ "event" });
+    // gamble：金錢賭坊的開業、停業與輸贏公告（使用者指示，2026-12-19）。
+    string *broadcast_ch = ({ "event", "gamble" });
 
     tuned_ch = me->link()->query("channels");
     if( !arg ) {
@@ -46,7 +47,8 @@ int help(object me)
 你目前收聽中的頻道﹐如果指定了頻道﹐原來收聽中的就會關掉﹐反之打開。
 
 如果你對一個沒有收聽中的頻道講話﹐會自動將它打開。
-像 event（全服公告）這類不能講話的頻道﹐直接用 tune event 就能開關。
+像 event（全服公告）、gamble（賭坊公告）這類不能講話的頻道﹐
+直接用 tune event、tune gamble 就能開關。
 要對一個頻道講話﹐只要用﹕
 
 <頻道名稱> <訊息> ....

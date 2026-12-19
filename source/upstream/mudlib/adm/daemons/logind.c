@@ -721,7 +721,8 @@ private void get_name (string arg, object ob, object user) {
         ob->set ("creation_time", time());
         // default open chat and rumor channel -- by dragoon
         // event：全服公告頻道，新玩家預設收聽（使用者指示，2026-11-01）。
-        ob->set ("channels", ({ "chat", "rumor", "event" }));
+        // gamble：金錢賭坊公告頻道，新玩家預設收聽（使用者指示，2026-12-19）。
+        ob->set ("channels", ({ "chat", "rumor", "event", "gamble" }));
     }
 
     mapping opts = ([
@@ -883,6 +884,17 @@ varargs void enter_world(object ob, object user, int silent) {
         if( member_array("event", chs) == -1 )
             user->link()->set("channels", chs + ({ "event" }));
         user->link()->set("event_channel_migrated", 1);
+    }
+
+    // gamble 頻道一次性遷移（使用者指示，2026-12-19）：金錢賭坊的公告頻道是新加的，
+    // 既有玩家第一次登入時補上 gamble（預設收聽）；之後玩家自己 tune gamble 關掉不會再被打開。
+    if( objectp(user->link())
+    &&  !user->link()->query("gamble_channel_migrated") ) {
+        chs = user->link()->query("channels");
+        if( !pointerp(chs) ) chs = ({});
+        if( member_array("gamble", chs) == -1 )
+            user->link()->set("channels", chs + ({ "gamble" }));
+        user->link()->set("gamble_channel_migrated", 1);
     }
 
     ob->delete ("reincarnating");   // 已經轉世進入遊戲

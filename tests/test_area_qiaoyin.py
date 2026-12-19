@@ -23,8 +23,8 @@ def exits(path):
 
 def test_rooms_and_npcs():
     rooms = sorted(p.stem for p in Q.glob('*.c'))
-    assert len(rooms) == 35
-    assert len(list((Q / 'npc').glob('*.c'))) == 20   # 2026-11-23 NPC 歸位（docs/NPC_ITEM_PLACEMENT.md）：六位舊站 NPC、市井無賴搬進來，野狗搬到 /d/npc
+    assert len(rooms) == 36   # 2026-12-19 金錢賭坊（gambling_house）
+    assert len(list((Q / 'npc').glob('*.c'))) == 21   # 2026-12-19 莊家冷面鬼手（gamer）   # 2026-11-23 NPC 歸位（docs/NPC_ITEM_PLACEMENT.md）：六位舊站 NPC、市井無賴搬進來，野狗搬到 /d/npc
     for r in rooms:
         s = read(Q / (r + '.c'))
         assert 'set("map/area", "喬陰縣");' in s, r
@@ -34,10 +34,14 @@ def test_rooms_and_npcs():
             assert (MUD / (ob.lstrip('/') + '.c')).exists(), (r, ob)
 
 
+# 金錢賭坊測試期先不開路：北大街還沒有往西的出口，賭坊只留往東回北大街的單向出口（使用者決定，2026-12-19）。
+GAMBLE_NOT_OPEN = {('gambling_house', 'east')}
+
+
 def test_exits_are_two_way_and_linked():
     for p in Q.glob('*.c'):
         for d, t in exits(p).items():
-            if t.startswith('/'):
+            if t.startswith('/') or (p.stem, d) in GAMBLE_NOT_OPEN:
                 continue
             assert exits(Q / (t + '.c')).get(OPP[d]) == p.stem, (p.stem, d, t)
     assert exits(Q / 'ngate.c')['north'] == '/d/oldpine/highway'
@@ -76,7 +80,7 @@ def test_no_command_hints_in_descriptions():
 def test_web_map():
     g = json.loads(read(ROOT / 'web/world_static_map.json'))
     ids = [n for n in g['nodes'] if n['id'].startswith('/d/qiaoyin/')]
-    assert len(ids) == 35 and {n['area'] for n in ids} == {'喬陰縣'}
+    assert len(ids) == 35 and {n['area'] for n in ids} == {'喬陰縣'}   # 金錢賭坊開路後才加進地圖
     assert any(n['id'] == '/d/qiaoyin/inn2' and n.get('layer') == '二樓' for n in ids)
     assert any(e['from'] == '/d/oldpine/highway' and e['to'] == '/d/qiaoyin/ngate' for e in g['edges'])
     assert any(e['from'] == '/d/wutang/three_way' and e['to'] == '/d/qiaoyin/highway' for e in g['edges'])
