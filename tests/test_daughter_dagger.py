@@ -49,8 +49,20 @@ def test_quest_npcs():
     assert '"小雪雪"' in s and '"武功"' in s and '/obj/money/gold' in s
     for say in re.findall(r'"say ([^"]*)"', s):
         assert '\\n' not in say
+    assert '"功夫"' in s and 'call_out("tell_rat_timid", PAUSE, who);' in s
+    assert 'who->set_temp(Q_ASKED, 1);' in s.split('void tell_rat_ask')[1].split('int accept_object')[0]
+    assert 'who->delete_temp(Q_ASKED);' in s.split('int accept_object')[1].split('void drop_tendon')[0]
+    assert '女兒村的匕法不適合妳，妳學了也練不來。' in s and '還是讓我給" + you(who) + "點報酬答謝吧。' in s
     r = read('d/chin/npc/golden_rat.c')
     assert '({ "小雪雪", "女兒村", "語小梅" })' in r and 'bound_rat' in r
+    assert '#define WAIT        10' in r and '（你或許該提提語小梅來的地方）' in r
+    assert '（你或許可以說出牠主人的名字來吸引牠）' in r
+
+
+def test_old_ox_whistle_rules():
+    s = read('d/chin/r14.c')
+    assert 'hour >= 9 && hour < 15' in s and 'Q_ASKED' in s
+    assert 'if( !objectp(ox) ) ox_spawned = 0;' in s
 
 
 def test_help_files():
