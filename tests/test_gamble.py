@@ -55,3 +55,20 @@ def test_gamble_channel():
 def test_help():
     h = read(MUD / 'docs/help/gamble.txt')
     assert 'bet <兩數>' in h and 'tune gamble' in h
+
+
+def test_duel():
+    # 玩家對賭（2026-12-19）
+    s = read(NPC)
+    for d in ('#define DUEL_MIN        50', '#define DUEL_MAX        500', '#define SIDE_MIN        1',
+              '#define SIDE_MAX        10', '#define DUEL_SECONDS    30'):
+        assert d in s, d
+    assert 'add_action("do_gamble", "gamble")' in s and 'add_action("do_accept", "accept")' in s
+    assert '攜帶銀兩不足，賭局不成立。' in s
+    assert '(total[side] + amount) * 2 > duel_stake' in s
+    assert 'duel_banned' in s
+    assert 'away_duelists()' in s and '"替你"' in s
+    # 付款滿一百兩付金元寶
+    assert '#define SYCEE_OB        "/obj/money/sycee"' in s
+    h = read(MUD / 'docs/help/gamble.txt')
+    assert 'gamble <兩數> with <對象>' in h and 'for 莊' in h and '金元寶' in h
