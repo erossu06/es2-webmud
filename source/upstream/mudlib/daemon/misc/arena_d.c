@@ -145,7 +145,6 @@ private void start_ticking()
     "武陀榜", "龍圖榜", "振武榜", "武威榜" })
 
 #define MATCH_SHOW  3
-#define BAR_CELLS   20
 
 // 門派代碼 -> 門派榜名；沒有門派回 0。
 string faction_board(string code)
@@ -234,17 +233,7 @@ varargs mixed *query_top(int field, mixed value)
 int query_rank_min() { return RANK_MIN; }
 
 // 排行表的文字（司馬牙將和榜單共用）。
-// 勝率長條：20 格，依勝率顯示實心格，其餘空心格（使用者指示，2026-12-19）。
-string rate_bar(int bouts, int wins)
-{
-    int r = query_rate(bouts, wins), n;
-
-    if( r < 0 ) r = 0;
-    n = (r * BAR_CELLS + 500) / 1000;
-    return repeat_string("■", n) + repeat_string("□", BAR_CELLS - n);
-}
-
-// 排行表的文字（司馬牙將和榜單共用）。每行：名次、名字(Id)、勝率、勝率長條；
+// 排行表的文字（司馬牙將和榜單共用）。每行：名次、名字(Id)、勝率（使用者嫌長條刺眼，拿掉，2026-12-19）；
 // 前三名整行比照 score 的精、氣、神配色：HIY、HIR、HIB，之後不上色（使用者指示，2026-12-19）。
 string top_text(string title, mixed *top)
 {
@@ -253,10 +242,10 @@ string top_text(string title, mixed *top)
 
     if( !sizeof(top) ) return msg + "  榜上還沒有人打滿場數。\n";
     for( int i = 0; i < sizeof(top); i++ ) {
-        // 一行 78 格：名字欄全形 5 格＋半形 14 格，長條 20 格佔 40。
-        string line = sprintf(" %2d  %s %6s  %s", i + 1,
+        // 名字欄全形 5 格＋半形 14 格，勝率靠右 6 格。
+        string line = sprintf(" %2d  %s %6s", i + 1,
             cjk_align(top[i][1] + "(" + capitalize(top[i][0]) + ")", 5, 14),
-            rate_str(top[i][2], top[i][3]), rate_bar(top[i][2], top[i][3]));
+            rate_str(top[i][2], top[i][3]));
         msg += (i < sizeof(colors) ? colors[i] + line + NOR : line) + "\n";
     }
     return msg;
