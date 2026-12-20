@@ -226,9 +226,9 @@ static int function_visible (int origin, int func_flags) {
  */
 static int apply_low (const char *fun, object_t* ob, int num_arg) {
 
-  if (!ob || (ob->flags & O_DESTRUCTED))
+  if (!ob || (ob->flags & O_DESTRUCTED) || !ob->prog)
     {
-      debug_error ("apply_low: object is destructed\n");
+      debug_error ("apply_low: object is destructed or has no program\n");
       return 0;
     }
   if (num_arg < 0)
